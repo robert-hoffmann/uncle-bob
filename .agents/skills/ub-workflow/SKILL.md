@@ -59,12 +59,14 @@ secondary document to be applied correctly.
 5. Surface a short promotion note when the lane changes so the user can see
    why direct bounded work or a lightweight spec is no longer the smallest safe
    surface.
-6. For initiatives, make `prd.md` self-contained before generating
-   `roadmap.md`.
-7. Treat `roadmap.md` as the durable post-plan artifact.
-8. Do not prepare sprint content, initialize sprint folders, or begin sprint
-   execution until `roadmap_ready: pass`.
-9. Prepare each sprint as a standalone `sprint.md` before the sprint begins.
+6. For initiatives, make `prd.md` self-contained before shaping the
+   compact `roadmap.md` candidate queue.
+7. Treat `roadmap.md` as the current-position and candidate-queue capsule, not
+   as a full historical ledger.
+8. Do not prepare future sprint content, initialize sprint folders, or begin
+   sprint execution until `roadmap_ready: pass`; only the active or next sprint
+   needs execution-ready detail.
+9. Prepare each sprint as a standalone `sprint.md` before that sprint begins.
 10. Sprint execution never starts from placeholder-only sprint shells.
 11. In `reviewed` mode, after sprint closeout, a request like `ok lets move on`
    or `Start the next sprint.` opens the next sprint preview only.
@@ -75,6 +77,19 @@ secondary document to be applied correctly.
    prompt.
 14. End every initiative with a final audit and a retained note, then stop for
     human review before archive.
+15. When a host repository defines a stricter workflow overlay, follow the
+    host overlay for artifact names, helper-file policy, context budgets,
+    evidence indexes, and read/write discipline.
+16. For markdown context-management overlays, discoveries, sprint previews,
+    closeouts, final audits, and transitions should record context receipts;
+    new sprint packs should include an evidence index; broad writebacks should
+    name the owner truth that changed.
+17. Project evolution mode defaults to `forward-only` unless a host repository
+    records a reviewed compatibility-preserving decision.
+18. In forward-only mode, contract, schema, API, package-layout,
+    runtime-boundary, host/gateway, import-boundary, or architecture work must
+    inventory every repo-owned impacted implementation and convert, remove, or
+    explicitly operator-defer each item before closeout.
 
 ## Initiative Lifecycle
 
@@ -207,6 +222,11 @@ canonical internal templates for this skill.
 Use `scripts/scaffold_initiative.py` when deterministic scaffold creation is
 preferred over manual copying.
 
+If the host repository forbids initiative-local helper `README.md` or
+`AGENTS.md` files, do not use the scaffold helper until its generated files
+can satisfy that overlay. Apply the allowed templates manually or through a
+host-approved wrapper instead.
+
 Rules:
 
 1. Bootstrap `./.ub-workflows/` when it is missing instead of asking the user
@@ -256,30 +276,37 @@ Rules:
    new initiative as soon as the work clearly needs a PRD, roadmap, or staged
    execution model.
 7. Copy a source PRD into `./prd.md` without rewriting it.
-8. Generate the full roadmap in one pass before sprint execution starts.
+8. Shape `roadmap.md` as a compact current-position and candidate-queue
+   capsule before sprint execution starts.
 9. Surface a review checklist before `roadmap_ready: pass` can be set.
-10. Prepare each planned sprint as a standalone execution-ready `sprint.md`.
-11. Initialize sprint folders only after roadmap approval and in a way that
-    preserves prepared sprint content.
+10. Prepare only the active or next sprint as a standalone execution-ready
+    `sprint.md`; leave later candidates provisional until current truth is
+    refreshed.
+11. Initialize sprint folders only when their sprint is active or next, unless
+    the operator explicitly requests bulk materialization.
 12. Execute only the active sprint according to the active interaction mode,
-    updating `roadmap.md`, `README.md`, `rollup.md`, `decision-log.md`, and
-    `closeout.md` as state changes.
+    updating broader artifacts only when their owned facts change.
 13. Treat validation, documentation synchronization, and completion evidence
     as gating conditions for both sprint closeout and initiative completion.
-14. Archive only when the user explicitly asks for it and the completion
+14. Apply the Project Evolution Gate before sprint start and closeout whenever
+    contract, schema, API, package-layout, runtime-boundary, host/gateway,
+    import-boundary, or architecture work affects existing repo-owned
+    implementations.
+15. Archive only when the user explicitly asks for it and the completion
     controls pass.
 
 ## Repository Defaults
 
 1. Treat `./.ub-workflows/specs/` as the default home for lightweight specs.
-2. Treat `roadmap.md` as the smallest live progress document for an
-   initiative.
-3. Keep roadmap sprint entries rich enough to prevent omissions: path, goal,
-   dependencies, validation focus, subtasks, and evidence folder.
+2. Treat `roadmap.md` as the initiative current-position and candidate-queue
+   capsule.
+3. Keep active or next sprint entries rich enough to prevent omissions: path,
+   goal, dependencies, validation focus, subtasks, and evidence folder. Later
+   candidates stay provisional until refreshed from current truth.
 4. Treat sprint preparation as a distinct lifecycle phase; do not treat
    initialized directories or placeholder sprint shells as execution-ready.
 5. Treat sprint `decision-log.md` as the default sprint-memory surface and
-   `rollup.md` as the initiative-level carry-forward surface.
+   `rollup.md` as the compact cross-sprint durable-summary surface.
 6. Keep `research/` and `exceptions/` visibly secondary to the main workflow
    artifacts.
 7. Treat roadmap approval and archive readiness as human-owned checkpoints.
@@ -292,6 +319,11 @@ Rules:
 11. Bias planning-heavy bounded work toward lightweight specs, and bias
     clearly multi-phase or cross-cutting work toward initiatives earlier than a
     purely minimal reading would.
+12. Treat `contract rollout` as the sprint outcome type for contract or
+    architecture changes that govern existing repo-owned implementations.
+13. Treat `reference extension` as sample or fixture proof only; if repo-owned
+    implementations are governed by the same new contract, the sprint must
+    become or include a `contract rollout`.
 
 ## Output Requirements
 
@@ -316,10 +348,10 @@ When using this skill for non-trivial workflow work, include:
 - The current initiative-level gate is explicit.
 - Discovery and PRD readiness are explicit before roadmap generation.
 - The PRD is self-contained before roadmap generation.
-- The roadmap is the durable approved planning artifact before sprint
-  initialization begins.
+- The roadmap is the approved current-position and candidate-queue capsule
+  before sprint preparation begins.
 - `roadmap_ready: pass` is set only after explicit human approval.
-- Sprint content is prepared before sprint execution begins.
+- The active or next sprint content is prepared before that sprint begins.
 - Sprint execution never starts without an explicit user request.
 - Sprint execution never starts from a placeholder-only sprint shell.
 - `reviewed` and `flow` pause after sprint execution; `auto` and

@@ -41,6 +41,22 @@ REPLACE_SPRINT_EXECUTION_SLICES
 3. Use pending handoff notes only when the previous sprint closeout can still
  change what this sprint should assume.
 
+## Project Evolution Gate
+
+1. Record project evolution mode. Default to `forward-only` unless a reviewed
+   compatibility-preserving decision exists.
+2. If this sprint touches a contract, schema, API, package layout, plugin
+   architecture, runtime boundary, host/gateway boundary, import boundary, or
+   architecture decision, list every repo-owned impacted implementation.
+3. In forward-only mode, every impacted implementation must be converted,
+   removed, or explicitly operator-deferred before closeout.
+4. Use `contract rollout` when a new or changed contract governs existing
+   repo-owned implementations. Use `reference extension` only when no current
+   repo-owned implementation is governed by the new contract.
+5. Do not use `where practical`, `selected packages`, `in scope`,
+   `transitional`, or `preserve fallback` unless paired with a concrete
+   inventory item and explicit operator deferral.
+
 ## Chosen Path
 
 Write the sprint-specific implementation path here before execution begins.
@@ -62,11 +78,16 @@ begins.
 
 1. Roadmap validation focus: REPLACE_SPRINT_VALIDATION_FOCUS.
 2. Save sprint evidence under `REPLACE_SPRINT_EVIDENCE_FOLDER`.
-3. Add concrete commands or checks for this sprint.
-4. Add the documentation or synchronized-artifact checks required before this
- sprint can close.
-5. Add TG001-TG005 or equivalent deterministic test-signal checks when tests
- will change.
+3. Prepare `REPLACE_SPRINT_EVIDENCE_FOLDER/index.md` as the first-stop
+   evidence router.
+4. Add concrete commands or checks for this sprint.
+5. Add the documentation or synchronized-artifact checks required before this
+   sprint can close.
+6. Add TG001-TG005 or equivalent deterministic test-signal checks when tests
+   will change.
+7. If the Project Evolution Gate is triggered, add full-inventory validation
+   proving every impacted repo-owned implementation was converted, removed, or
+   explicitly operator-deferred.
 
 ## Mode-Specific Start Checkpoint
 
@@ -101,6 +122,20 @@ begins.
 11. Record the expected post-execution reporting shape so the closeout can
    recover it without relying on chat history.
 
+## Context Receipt
+
+Record the smallest artifact set loaded for the reviewed preview or sprint
+start. Include loaded artifacts, skipped surfaces, source-pack fanout, evidence
+files opened, and budget exceptions when the host overlay defines context
+budgets.
+
+## Evidence Index Expectation
+
+This sprint should create or update `REPLACE_SPRINT_EVIDENCE_FOLDER/index.md`
+when validation, live smoke, audit, or command evidence is produced. The index
+should summarize evidence, point to focused files, state redaction posture, and
+name the closeout or broader artifact that consumed the proof.
+
 ## Reviewability Check
 
 1. Confirm each execution slice is independently understandable.
@@ -110,6 +145,8 @@ begins.
    materially affect planning or review.
 4. Confirm the sprint plan is richer than the roadmap without simply copying
    roadmap content verbatim.
+5. Confirm triggered Project Evolution Gate work has an impact inventory and
+   cannot close from sample-only or fixture-only proof.
 
 ## Exit Criteria
 
@@ -117,6 +154,8 @@ begins.
 2. The final validation requirements are explicit.
 3. The documentation or synchronized-artifact completion requirement is
  explicit.
+4. Triggered Project Evolution Gate inventory items are all converted, removed,
+   or explicitly operator-deferred.
 
 ## Final Audit Checklist
 
@@ -143,7 +182,15 @@ This sprint is done only when all of the following are true:
 2. known in-scope issues are documented
 3. required validation is run or explicitly deferred
 4. relevant documentation and synchronized artifacts are updated or explicitly marked unchanged
-5. validation evidence is recorded and traceable
-6. governance bridge requirements are satisfied or explicitly marked not applicable
-7. closeout is current and resumable
-8. decision-log is current enough for the next sprint or final audit to trust it
+5. validation evidence is recorded and traceable through
+   `REPLACE_SPRINT_EVIDENCE_FOLDER/index.md` when evidence exists
+6. context receipt and broader writeback expectations are satisfied when the
+   host overlay requires them
+7. governance bridge requirements are satisfied or explicitly marked not
+   applicable
+8. triggered Project Evolution Gate inventory items are converted, removed, or
+   explicitly operator-deferred
+9. compatibility-preserving paths have a reviewed reason, removal path when
+   temporary, and tests proving both old and new behavior
+10. closeout is current and resumable
+11. decision-log is current enough for the next sprint or final audit to trust it

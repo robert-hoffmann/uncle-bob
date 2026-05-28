@@ -121,16 +121,20 @@ After scaffolding:
 
 1. replace `./prd.md` with the real initiative PRD when it is not already copied yet
 2. review or refine `./prd.md` until `prd_ready: pass`
-3. generate the full `roadmap.md` in one pass from the PRD
-4. approve the roadmap and record `roadmap_ready: pass` in the initiative `README.md`
-5. ensure the roadmap lists every implementation sprint plus the final audit item
-6. run `prepare-sprints` to render roadmap-derived sprint PRDs before any sprint begins
+3. shape `roadmap.md` as a compact current-position and candidate-queue
+   capsule from the PRD
+4. approve the roadmap and record `roadmap_ready: pass` in the initiative
+   `README.md`
+5. ensure the roadmap includes active or next sprint routing, provisional
+   candidates, and a visible final audit candidate
+6. prepare only the active or next sprint before it begins, unless the operator
+   explicitly asks for bulk sprint materialization
 7. review the rendered execution slices so acceptance, verification, and
    dependencies are explicit before implementation begins
 8. treat a prepared or initialized sprint set as pre-execution state until the
    active sprint is explicitly started
 9. keep sprint-time decisions in each sprint `decision-log.md` and summarize
-   cross-sprint carry-forward in `rollup.md`
+   durable cross-sprint carry-forward in `rollup.md` only when it changes
 10. treat `research/` as supportive discovery and `exceptions/` as bounded
    exception records instead of default note buckets
 11. run `init-sprints` when you need directory-only materialization or

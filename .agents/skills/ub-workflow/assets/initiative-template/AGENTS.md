@@ -6,40 +6,47 @@ Applies to this initiative root and its descendants.
 
 ## Local Rules
 
-- `roadmap.md` is the smallest live progress document for the initiative.
-- `rollup.md` is the readable cross-sprint summary, not a replacement for
-  sprint-local truth.
-- Read `roadmap.md` first when resuming work.
+- `README.md` owns live phase, gate, blockers, and next action.
+- `roadmap.md` owns current position, active or next sprint routing, candidate
+  queue, dependency posture, and evidence-folder pointers.
+- `rollup.md` owns compact cross-sprint durable truth, not sprint chronology.
+- Read `README.md` first when resuming work, then `roadmap.md`.
 - Treat each sprint's `sprint.md` as a standalone sprint PRD.
 - Treat each sprint's `decision-log.md` as the running sprint-level memory
   surface.
 - Do not assume the master `prd.md` must be open to execute a sprint.
-- Treat `roadmap.md` as the durable planning artifact after PRD work is done.
-- Keep sprint execution sequential unless the roadmap explicitly says otherwise.
-- End the roadmap with a mandatory final audit step.
+- Keep sprint execution sequential unless the roadmap explicitly says
+  otherwise.
+- Keep a final audit candidate visible in the roadmap until initiative
+  completion.
 - Keep `research/` supportive and bounded; do not use it as a general sprint
   note store.
 - Keep `exceptions/` for explicit exception records only.
 
 ## Resume Order
 
-1. `./roadmap.md`
-2. `./rollup.md`
-3. the latest sprint `closeout.md`
-4. the active or next sprint `sprint.md`
-5. the active sprint `decision-log.md` when it materially affects execution
-6. `./README.md`
+1. `./README.md`
+2. `./roadmap.md`
+3. `./rollup.md` only when cross-sprint durable truth is needed
+4. the latest sprint `closeout.md`
+5. the active or next sprint `sprint.md`
+6. the active sprint `decision-log.md` when it materially affects execution
 7. `./prd.md` only if needed for additional initiative-level context
 
 ## Update Discipline
 
-- Update `roadmap.md` after every meaningful sprint state change.
-- Update `rollup.md` when a sprint materially changes cross-sprint direction,
-  assumptions, or validation posture.
-- Update `README.md` when blockers, phase, or next step changes.
+- Update `roadmap.md` only when current position, active or next sprint
+  routing, candidate ordering, dependency posture, or evidence-folder pointers
+  changed.
+- Update `rollup.md` only when a sprint materially changes cross-sprint
+  durable truth, major risks, deferrals, or validation posture.
+- Update `README.md` when blockers, phase, gate, or next step changes.
 - Keep the active sprint's `decision-log.md` current during execution.
-- Keep the active sprint's `closeout.md` current before stopping work.
+- Keep the active sprint's `closeout.md` and evidence current before stopping
+  work.
 - Do not create sprint folders until `roadmap_ready: pass`.
 - Create sprint folders from the canonical `ub-workflow` sprint template only
-  when initializing the approved roadmap.
-- Record the user's follow-up audit or refactor decision before closing the initiative.
+  for the active or next sprint unless the operator explicitly requests bulk
+  materialization.
+- Record the user's follow-up audit or refactor decision before closing the
+  initiative.

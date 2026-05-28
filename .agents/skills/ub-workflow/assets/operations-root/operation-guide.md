@@ -110,7 +110,7 @@ release gates.
 | Gate                   | Meaning                                                                  | Allowed States            |
 | ---------------------- | ------------------------------------------------------------------------ | ------------------------- |
 | `prd_ready`            | The PRD is execution-ready and sprint planning may begin                 | `pass`, `fail`, `blocked` |
-| `roadmap_ready`        | The roadmap is execution-ready and sprint preparation may begin           | `pass`, `fail`, `blocked` |
+| `roadmap_ready`        | The compact candidate queue is approved for next-sprint preparation       | `pass`, `fail`, `blocked` |
 | `sprint_content_ready` | The sprint pack is execution-ready and sprint start readiness may begin  | `pass`, `fail`, `blocked` |
 | `sprint_start_ready`   | Context refreshed; reviewed-mode post-preview approval is recorded       | `pass`, `fail`, `blocked` |
 | `sprint_closeout`      | A sprint has enough evidence and handoff detail to pause or continue     | `pass`, `fail`, `blocked` |
@@ -127,6 +127,24 @@ State intent:
 - `fail`: the work was evaluated and one or more required controls failed
 - `blocked`: required controls cannot be satisfied yet because prerequisites,
   evidence, or approvals are missing
+
+## Project Evolution Gate
+
+Project evolution mode defaults to `forward-only` unless a reviewed decision
+declares compatibility-preserving mode.
+
+For contract, schema, API, package-layout, plugin architecture,
+runtime-boundary, host/gateway, import-boundary, or architecture work:
+
+1. list every repo-owned impacted implementation before sprint start;
+2. use `contract rollout` when a new or changed contract governs existing
+   repo-owned implementations;
+3. block closeout until each impacted implementation is converted, removed, or
+   explicitly operator-deferred;
+4. reject shims, fallback loaders, transitional allowlists, and legacy
+   preservation paths as forward-only completion evidence;
+5. require a reviewed reason, removal path when temporary, and old/new
+   behavior tests for compatibility-preserving mode.
 <!-- #endregion Operating Model -->
 
 <!-- #region Canonical Layout -->

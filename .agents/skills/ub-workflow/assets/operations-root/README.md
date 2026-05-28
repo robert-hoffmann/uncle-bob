@@ -6,8 +6,8 @@ repository operations root.
 Start with `operation-guide.md` for the durable workflow SOP, then open the
 initiative root you want to work on.
 
-Use each initiative's `roadmap.md` as the small live progress document when
-resuming work.
+Use each initiative's `README.md` for live phase and next action, then
+`roadmap.md` for current position and active or next sprint routing.
 
 If you want to bootstrap a new initiative quickly, use
 `uv run python .agents/skills/ub-workflow/scripts/scaffold_initiative.py create --prd-source <path-to-prd>`, replacing `uv run python` with the host repository's local Python runner when `uv` is unavailable.

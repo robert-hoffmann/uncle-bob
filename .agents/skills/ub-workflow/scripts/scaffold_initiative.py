@@ -621,21 +621,21 @@ def build_initiative_placeholder_map(
         gate_state = "pass"
     has_prd_source = prd_source is not None
     validation_note = (
-        "This scaffold is valid for PRD review and refinement. The source PRD was copied into `./prd.md` as-is. Review or refine it until `prd_ready: pass`, then generate a durable `roadmap.md` before any sprint directories are initialized."
+        "This scaffold is valid for PRD review and refinement. The source PRD was copied into `./prd.md` as-is. Review or refine it until `prd_ready: pass`, then shape a compact `roadmap.md` candidate queue before the active or next sprint is initialized."
         if has_prd_source and not args.prd_imported
         else (
-            "This scaffold is valid for roadmap planning. Generate the full ordered roadmap next, review it, and set `roadmap_ready: pass` before running `prepare-sprints` or `init-sprints`."
+            "This scaffold is valid for roadmap planning. Shape the compact candidate queue next, review it, and set `roadmap_ready: pass` before preparing the active or next sprint."
             if args.prd_imported
             else "This scaffold is valid for PRD authoring, but `./prd.md` still needs the real master PRD before roadmap generation can begin."
         )
     )
     next_action = (
-        "Review or refine `./prd.md`, then generate `roadmap.md`. Do not initialize sprint directories until `roadmap_ready: pass`."
+        "Review or refine `./prd.md`, then shape `roadmap.md`. Do not initialize sprint directories until `roadmap_ready: pass`."
         if has_prd_source and not args.prd_imported
         else (
-            "Generate `roadmap.md` from `./prd.md`, review it, and set `roadmap_ready: pass` before preparing or initializing any sprint artifacts under `./sprints/`."
+            "Shape `roadmap.md` from `./prd.md`, review it, and set `roadmap_ready: pass` before preparing or initializing the active or next sprint under `./sprints/`."
             if args.prd_imported
-            else "Import the master PRD into `./prd.md`, then generate and approve `roadmap.md` before initializing any sprint directories under `./sprints/`."
+            else "Import the master PRD into `./prd.md`, then shape and approve `roadmap.md` before initializing sprint directories under `./sprints/`."
         )
     )
 
@@ -1281,12 +1281,12 @@ def command_init_sprints(args: argparse.Namespace) -> int:
     normalized_gate = current_gate.strip("`") if current_gate else ""
     phase = "Roadmap approved, sprint initialization complete"
     gate = "`roadmap_ready: pass`"
-    validation_baseline = "The master PRD, full ordered roadmap, and all planned sprint folders are now in place."
+    validation_baseline = "The master PRD, compact roadmap candidate queue, and materialized sprint folders are now in place."
     documentation_status = "No sprint-specific documentation updates are required yet because execution has not started."
     if normalized_gate == "sprint_content_ready: pass":
         phase = "Sprint set initialized, sprint pack ready for execution review"
         gate = "`sprint_content_ready: pass`"
-        validation_baseline = "The sprint pack is prepared and all planned sprint folders are now in place."
+        validation_baseline = "The sprint pack is prepared and the materialized sprint folders are now in place."
         documentation_status = "Sprint PRDs are prepared and execution has not started yet."
 
     refresh_initiative_readme_for_sprints(

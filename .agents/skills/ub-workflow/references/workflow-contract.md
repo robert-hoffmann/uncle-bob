@@ -74,6 +74,30 @@ Promotion visibility:
    the smallest safe surface, and explain why the chosen lane is sufficient
    without over-escalating
 
+## Project Evolution Gate
+
+Project evolution mode defaults to `forward-only` unless the host repository
+records a reviewed compatibility-preserving decision.
+
+In forward-only mode:
+
+1. contract, schema, API, package-layout, runtime-boundary, host/gateway,
+   import-boundary, plugin architecture, or architecture work must inventory
+   every repo-owned impacted implementation before sprint start
+2. closeout is blocked until each impacted item is converted, removed, or
+   explicitly operator-deferred
+3. shims, fallback loaders, transitional allowlists, and legacy preservation
+   paths are not valid completion evidence
+4. wording such as `where practical`, `selected packages`, `in scope`,
+   `transitional`, or `preserve fallback` must be paired with a concrete
+   inventory item and explicit operator deferral
+5. `minimal safe work` must not mean sample-proof-only work when current
+   implementations already exist under the same contract
+
+Compatibility-preserving mode requires a reviewed reason, a removal path when
+the compatibility path is temporary, and tests proving both old and new
+behavior.
+
 ## Lifecycle
 
 Execute work through these phases:
@@ -81,9 +105,9 @@ Execute work through these phases:
 1. research and discovery
 2. PRD authoring and readiness
 3. initiative scaffold and baseline setup
-4. roadmap generation and approval
-5. sprint-content preparation
-6. sprint materialization and start readiness
+4. roadmap candidate-queue shaping and approval
+5. active or next sprint-content preparation
+6. active or next sprint materialization and start readiness
 7. ordered sprint execution
 8. sprint closeout and review pause
 9. final audit and review pause
@@ -97,7 +121,7 @@ Use these workflow gates:
 | ---------------------- | --------------------------------------------------------------- | ------------------------- | ----------------------------- |
 | `research_ready`       | Discovery is grounded enough to support a durable PRD           | `pass`, `fail`, `blocked` | shared workflow gate          |
 | `prd_ready`            | The PRD is execution-ready and roadmap work can start           | `pass`, `fail`, `blocked` | shared workflow gate          |
-| `roadmap_ready`        | The roadmap is execution-ready and approved for downstream work | `pass`, `fail`, `blocked` | human-owned review checkpoint |
+| `roadmap_ready`        | The compact candidate queue is approved for next-step preparation | `pass`, `fail`, `blocked` | human-owned review checkpoint |
 | `sprint_content_ready` | The sprint pack has execution-ready sprint PRDs                 | `pass`, `fail`, `blocked` | shared workflow gate          |
 | `sprint_start_ready`   | The next sprint can begin after context refresh when needed     | `pass`, `fail`, `blocked` | optional shared start gate    |
 | `sprint_closeout`      | The active sprint is safe to pause, hand off, or close          | `pass`, `fail`, `blocked` | shared workflow gate          |
@@ -326,20 +350,23 @@ No files were edited in this pre-sprint evaluation step.
    decomposition, roadmap sequencing, or staged execution.
 8. When lane promotion happens, surface a short promotion note that explains
    why the prior lane is no longer the smallest safe surface.
-9. Treat `roadmap.md` as the durable post-plan artifact.
-10. Generate the full roadmap in one pass.
+9. Treat `roadmap.md` as the compact current-position and candidate-queue
+   capsule.
+10. Shape the roadmap around current truth, candidate order, dependency
+    posture, and active or next sprint routing.
 11. Surface the roadmap review checklist and wait for explicit human approval
-   before setting `roadmap_ready: pass`.
-12. Do not prepare sprint content, initialize sprint folders, or begin sprint
-   execution until `roadmap_ready: pass`.
-13. Prepare each planned sprint as a standalone execution-ready `sprint.md`
-   before Sprint 01 or any later sprint begins.
+    before setting `roadmap_ready: pass`.
+12. Do not prepare future sprint content, initialize sprint folders, or begin
+    sprint execution until `roadmap_ready: pass`.
+13. Prepare only the active or next sprint as a standalone execution-ready
+    `sprint.md` before that sprint begins.
 14. During sprint preparation, expand roadmap subtasks into richer execution
     slices in the sprint plan rather than leaving the sprint as a flat checklist.
 15. Use named pending handoff markers only in sprint fields that legitimately
-   depend on prior closeout truth.
-16. Materialize or repair sprint folders only after roadmap approval and in a
-   way that preserves the prepared sprint content.
+    depend on prior closeout truth.
+16. Materialize or repair sprint folders only for the active or next sprint by
+    default, preserving prepared sprint content. Bulk materialization is an
+    explicit operator choice, not the default.
 17. When a fresh or resumed sprint needs additional context refresh, record that
    checkpoint explicitly before advancing `sprint_start_ready: pass`.
 18. In `reviewed` mode, surface a distinct pre-sprint preview checkpoint before
@@ -368,37 +395,42 @@ No files were edited in this pre-sprint evaluation step.
     work.
 25. Resolve and honor the active interaction mode before execution begins.
 26. For initiative sprint execution, every mode requires the same readiness
-    prerequisites: approved roadmap, prepared sprint pack, execution-ready
-    current sprint, and no unresolved blockers preventing safe execution.
+    prerequisites: approved roadmap, prepared active or next sprint pack,
+    execution-ready current sprint, and no unresolved blockers preventing safe
+    execution.
 27. Use each sprint's `decision-log.md` as the running sprint-level memory
-    surface and use `rollup.md` as the readable initiative-level carry-forward
-    summary.
+    surface and use `rollup.md` as the compact cross-sprint durable-summary
+    capsule.
 28. Keep `research/` supportive and cross-sprint in character, and keep
     `exceptions/` bounded and explicit instead of treating either folder as a
     generic note dump.
-29. Update `roadmap.md`, the initiative `README.md`, and `rollup.md` whenever
-    state changes materially affect later resume work.
-30. Keep the active sprint's `decision-log.md` and `closeout.md` current before
-    pausing.
-31. When the active mode surfaces post-execution reporting, write a recoverable
+29. Update broader artifacts only when their owned facts change: `roadmap.md`
+    for current position or candidate routing, `README.md` for phase/blocker
+    resume state, and `rollup.md` for cross-sprint durable truth.
+30. For triggered forward-only work, keep the impact inventory current in the
+    sprint plan or decision log, and do not close until every item is
+    converted, removed, or explicitly operator-deferred.
+31. Keep the active sprint's `decision-log.md`, `closeout.md`, and evidence
+    current before pausing.
+32. When the active mode surfaces post-execution reporting, write a recoverable
     post-execution summary into `closeout.md` before the workflow pauses or
     advances.
     In `reviewed` mode, treat that report itself as the pause boundary.
-32. Materialize newly introduced additive workflow files in existing sprint
+33. Materialize newly introduced additive workflow files in existing sprint
     folders from the canonical `ub-workflow` sprint template when it evolves,
     without overwriting prepared sprint content.
-33. `reviewed` and `flow` stop after every sprint closeout so the human can
+34. `reviewed` and `flow` stop after every sprint closeout so the human can
     review before the next sprint begins.
-34. `auto` may continue after sprint closeout unless a hard blocker, material
+35. `auto` may continue after sprint closeout unless a hard blocker, material
     ambiguity, repo-truth conflict, or later-sprint-shaping decision requires
     interruption.
-35. `continuous` / `yolo` may continue without routine user-facing reporting,
+36. `continuous` / `yolo` may continue without routine user-facing reporting,
     but must abort or pause when a major blocker or conflict requires explicit
     user resolution, and that interruption must be documented clearly.
-36. End the roadmap with a final audit step, then stop for explicit review
-    before `archive_ready: pass` or any archive action.
-37. Treat the number of implementation sprints as PRD-driven; the roadmap can
-    contain `Sprint 01` through `Sprint NN` before the final audit.
+37. Keep a final audit candidate visible in the roadmap, then stop for
+    explicit review before `archive_ready: pass` or any archive action.
+38. Treat the number of implementation sprints as evidence-driven; later
+    candidates stay provisional until refreshed from current truth.
 
 ## Operations Root Bootstrap
 
@@ -420,14 +452,14 @@ When the initiative state is partial or inconsistent, prefer the smallest correc
    it
 3. initiative exists without a copied or refined `./prd.md`: import or
    complete the PRD before planning continues
-4. initiative exists without a finished roadmap: complete `roadmap.md` before
-   preparing sprint content or initializing sprints
+4. initiative exists without an approved roadmap capsule: complete
+   `roadmap.md` before preparing sprint content or initializing the next sprint
 5. roadmap exists but is not yet approved: keep sprint preparation and sprint
    initialization blocked and finish roadmap review first
-6. roadmap exists without prepared sprint content: prepare the sprint pack
-   before execution continues
+6. roadmap exists without prepared active or next sprint content: prepare that
+   sprint pack before execution continues
 7. sprint folders exist but the active or next `sprint.md` is still a
-   placeholder shell: block execution and complete sprint preparation first
+   placeholder shell: block execution and complete that sprint preparation first
 8. later sprint start depends on prior closeout truth: read the prior
    `closeout.md` and replace any named pending handoff markers that are now
    resolvable
@@ -441,13 +473,13 @@ When the initiative state is partial or inconsistent, prefer the smallest correc
 
 When resuming inside one initiative root, read in this order:
 
-1. `./roadmap.md`
-2. `./rollup.md` when it exists
-3. the most relevant prior sprint `closeout.md` when one exists
-4. the active or next sprint `sprint.md`
-5. the active sprint `decision-log.md` when one exists and the sprint is in
+1. `./README.md` for phase, gate, blockers, and next action
+2. `./roadmap.md` for current position and active or next sprint routing
+3. `./rollup.md` only when cross-sprint durable truth is needed
+4. the most relevant prior sprint `closeout.md` when one exists
+5. the active or next sprint `sprint.md`
+6. the active sprint `decision-log.md` when one exists and the sprint is in
    progress
-6. `./README.md`
 7. `./prd.md` only if initiative-level context is still missing
 
 When resuming a lightweight spec root, read `./spec.md` first.
@@ -456,13 +488,15 @@ When resuming a lightweight spec root, read `./spec.md` first.
 
 Before stopping work, ensure:
 
-1. `README.md` reflects the current phase and next action
-2. `roadmap.md` reflects current status and the next action
+1. `README.md` reflects the current phase and next action when those fields
+   changed
+2. `roadmap.md` reflects current position and active or next sprint routing
+   when those fields changed
 3. the active or next sprint has an execution-ready `sprint.md` before any
    sprint start, or the active sprint has an up-to-date `closeout.md` when
    execution has already begun
-4. `rollup.md` reflects any cross-sprint decision, validation, or deferral
-   changes that materially affect later work
+4. `rollup.md` reflects cross-sprint decisions, validation, or deferrals only
+   when they materially affect later work
 5. the active sprint's `decision-log.md` is current enough to explain the
    running state
 6. any generated evidence is stored with the active sprint
@@ -476,10 +510,12 @@ The final audit must confirm at minimum:
 
 1. roadmap scope was actually executed
 2. no material work was silently skipped
-3. synchronized docs, tests, and related artifacts are current where applicable
-4. required validation has been run or explicitly deferred
-5. the user was asked about follow-up audits or refactors
-6. the retained note reflects the final state
-7. `rollup.md` reflects the final cross-sprint summary
-8. archive readiness was surfaced explicitly for human review before any
+3. triggered Project Evolution Gate inventories were closed or explicitly
+   operator-deferred
+4. synchronized docs, tests, and related artifacts are current where applicable
+5. required validation has been run or explicitly deferred
+6. the user was asked about follow-up audits or refactors
+7. the retained note reflects the final state
+8. `rollup.md` reflects the final cross-sprint summary
+9. archive readiness was surfaced explicitly for human review before any
    archive action

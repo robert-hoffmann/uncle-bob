@@ -1,5 +1,25 @@
 # Sprint Closeout
 
+## Canonical Outcome
+
+Replace with the one-line outcome token when broad artifacts need to reference
+this result, or `not applicable`.
+
+## Evidence Pointer
+
+Replace with `evidence/index.md` and any focused evidence files that materially
+shape resume, audit, or transition.
+
+## Context Receipt
+
+Replace with the loaded artifacts, skipped surfaces, source-pack fanout,
+evidence files opened, and budget exceptions for the closeout.
+
+## Broader Writeback Decisions
+
+Replace with a table naming each broad artifact considered, whether it changed,
+and the owner-truth reason for every update.
+
 ## environment_note
 
 Replace with the runtime and environment context for this sprint.
@@ -51,8 +71,10 @@ Minimum questions to answer:
 3. Are the required project quality gates green, including TG001-TG005 checks
    when tests changed?
 4. Are the relevant docs and synchronized artifacts updated or explicitly unchanged?
-5. Is the validation evidence recorded?
-6. Is `decision-log.md` current, and was `rollup.md` updated or explicitly left unchanged when warranted?
+5. Is the validation evidence recorded through `evidence/index.md` when evidence exists?
+6. Is the context receipt current when the host overlay requires one?
+7. Are broader writeback decisions explicit for changed and high-risk unchanged artifacts?
+8. Is `decision-log.md` current, and was `rollup.md` updated or explicitly left unchanged when warranted?
 
 ## handoff_note
 

@@ -1,34 +1,34 @@
-# Initiative Rollup
+# Initiative Rollup Capsule
 
 Status: not started
 
 ## Purpose
 
-Use this file as the readable cross-sprint summary for the initiative.
+Use this file as the compact cross-sprint durable-summary capsule for the
+initiative.
 
-Keep raw sprint proof in each sprint's `./evidence/` folder, keep sprint
-execution intent in each `./sprint.md`, keep running sprint decisions in each
-`./decision-log.md`, and use this file to summarize the parts a future reader
-should not have to reconstruct by opening every sprint directory in order.
+Keep raw sprint proof in each sprint's `./evidence/` folder, execution intent
+in each `./sprint.md`, and running sprint decisions in each `./decision-log.md`.
+Use this file only for durable truth a future reader should not have to
+reconstruct from every sprint directory.
 
 ## Current Snapshot
 
-- Read `./README.md` for the live phase, gate, and next-step state.
-- Read `./roadmap.md` for the ordered sprint checklist and dependency chain.
-- Update this file whenever a sprint materially changes later-sprint
-  assumptions, direction, or validation posture.
+- Read `./README.md` for live phase, gate, blockers, and next step.
+- Read `./roadmap.md` for current position and active or next sprint routing.
+- Update this file only when a sprint materially changes cross-sprint durable
+  truth, direction, risks, deferrals, or validation posture.
+
+## Durable Truth
+
+- Record durable product or initiative truth that later work should preserve.
+- Point to the owning sprint artifact when detail matters.
 
 ## Major Decisions
 
-- Record the cross-sprint decisions that later work should preserve.
+- Record cross-sprint decisions that later work should preserve.
 - Summarize why the decision mattered and point to the owning sprint artifact
   when that adds useful detail.
-
-## Sprint Highlights
-
-- Summarize each active or completed sprint in a few lines.
-- Point to the relevant sprint `decision-log.md`, `closeout.md`, and
-  `evidence/` folder when a later reader needs deeper traceability.
 
 ## Cross-Sprint Risks And Deferrals
 
@@ -37,16 +37,23 @@ should not have to reconstruct by opening every sprint directory in order.
 - Keep sprint-local issues in the owning sprint unless they materially affect
   later work.
 
-## Validation And Evidence Rollup
+## Validation Rollup
 
-- Summarize the major initiative-level validation signals and where they live.
-- Point to the owning sprint `evidence/` folders instead of copying raw logs
-  into this file.
+- Summarize major initiative-level validation signals and where they live.
+- Point to owning sprint `evidence/` folders instead of copying raw logs into
+  this file.
 
-## Research And Exceptions Pointers
+## Historical Lookup
 
-- Use `./research/` only for supportive discovery worth retaining across
-  sprints.
-- Use `./exceptions/` only for explicit bounded exception records.
-- Keep routine sprint reasoning out of those folders; put it in sprint
-  `decision-log.md` files and this `rollup.md` instead.
+- Sprint scope: `./sprints/*/sprint.md`
+- Sprint decisions: `./sprints/*/decision-log.md`
+- Sprint result: `./sprints/*/closeout.md`
+- Sprint validation detail: `./sprints/*/evidence/`
+- Supportive discovery: `./research/`
+- Exceptions: `./exceptions/`
+
+## Update Rules
+
+Do not add routine sprint chronology here. Update this file only when
+cross-sprint durable truth, major decisions, risks, deferrals, or validation
+posture changed.

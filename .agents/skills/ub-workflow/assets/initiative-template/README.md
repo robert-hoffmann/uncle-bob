@@ -20,15 +20,15 @@
 
 ## Resume Here
 
-1. Read `./roadmap.md`.
-2. Read `./rollup.md` for the readable cross-sprint summary when it exists.
-3. Read the latest sprint `closeout.md` if execution has already started.
-4. Read the active or next sprint `sprint.md`.
-5. Read the active sprint `decision-log.md` when you need the running sprint
+1. Read `./README.md` for phase, gate, blockers, and next action.
+2. Read `./roadmap.md` for current position and active or next sprint routing.
+3. Read `./rollup.md` only when cross-sprint durable truth is needed.
+4. Read the latest sprint `closeout.md` if execution has already started.
+5. Read the active or next sprint `sprint.md`.
+6. Read the active sprint `decision-log.md` when you need the running sprint
    decision history.
-6. Read `./README.md` if you need the root summary.
-7. Review or generate `./roadmap.md` first, then initialize sprint artifacts
-   only after `roadmap_ready: pass`.
+7. Review or generate `./roadmap.md` first, then initialize only the active or
+   next sprint artifacts after `roadmap_ready: pass`.
 
 ## Validation Pointers
 

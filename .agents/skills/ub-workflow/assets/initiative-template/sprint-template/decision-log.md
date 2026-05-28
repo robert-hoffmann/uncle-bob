@@ -24,8 +24,9 @@ the sprint is active.
 
 ## Evidence Pointers
 
-- Link to the most relevant files under `./evidence/`, touched files, or other
-  workflow artifacts when those links improve traceability.
+- Link to `./evidence/index.md` first when evidence exists, then to the most
+  relevant focused files under `./evidence/`, touched files, or other workflow
+  artifacts when those links improve traceability.
 
 ## Carry Forward
 
