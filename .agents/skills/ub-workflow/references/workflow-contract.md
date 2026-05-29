@@ -80,12 +80,19 @@ to choose between approaches; or when a preview cannot honestly prove that the
 registered candidate is still the right next slice.
 
 Before a reviewed sprint preview claims discovery is unnecessary, run
-Discovery Triage. Record one of these outcomes:
+Discovery Triage as a fail-closed Routing Preflight. Record the trigger
+categories considered before choosing preview. Trigger categories include
+autonomy, authority, runtime-boundary, policy, evidence, interoperability,
+agent-behavior changes, agent loops, harnesses, loop continuation, goal
+judgment, budgets, and checkpoints. Record one of these outcomes:
 
 1. `preview_ok`: the route is already decided and the preview can revalidate
-   freshness, scope, risks, validation, and the approval boundary;
+   freshness, scope, risks, validation, and the approval boundary because any
+   triggered evidence cannot change route, contract, scope, validation,
+   runtime boundary, or implementation path;
 2. `discovery_required`: external evidence or path selection may change the
-   route;
+   route, contract, scope, validation, runtime boundary, or implementation
+   path;
 3. `operator_decision_needed`: the blocking choice is product appetite,
    scope, or priority rather than research alone;
 4. `not_triggered`: outside evidence was considered and is not relevant, with
@@ -93,10 +100,13 @@ Discovery Triage. Record one of these outcomes:
 
 For autonomy, authority, runtime-boundary, policy, evidence,
 interoperability, or agent-behavior changes, outside evidence is presumed
-relevant unless triage records a concrete reason why it is not. Portable
-outside evidence includes industry standards, best practices, official docs,
-current primary research, analogous systems, and relevant source packs.
-Repository overlays may add project-specific evidence sources and triggers.
+relevant unless triage records a concrete reason why it is not. Agent loops,
+harnesses, loop continuation, goal judgment, budgets, and checkpoints are
+portable trigger examples, not a requirement that all sprints run discovery.
+Portable outside evidence includes industry standards, best practices,
+official docs, current primary research, analogous systems, and relevant source
+packs. Repository overlays may add project-specific evidence sources and
+triggers.
 
 Use a reviewed sprint preview when the route is already registered and the
 task is to revalidate freshness, scope, risks, validation, and the approval

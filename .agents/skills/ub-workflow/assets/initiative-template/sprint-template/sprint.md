@@ -17,6 +17,18 @@ REPLACE_SPRINT_OBJECTIVE
 
 - Accepted discovery or reviewed preview: REPLACE_SPRINT_SOURCE
 
+## Routing Preflight
+
+- Trigger categories considered: Replace with autonomy, authority,
+  runtime-boundary, policy, evidence, interoperability, agent-behavior changes,
+  agent loops, harnesses, loop continuation, goal judgment, budgets,
+  checkpoints, or `none`.
+- Triggered categories: Replace with the triggered categories, or `none`.
+- Fail-closed result: Replace with `discovery_required` when triggered
+  evidence may change route, contract, scope, validation, runtime boundary, or
+  implementation path; use `preview_ok` only when the route is already decided
+  and trigger evidence cannot change those decisions.
+
 ## Discovery Triage
 
 - Outcome: Replace with `preview_ok`, `discovery_required`,

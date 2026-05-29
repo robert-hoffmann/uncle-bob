@@ -145,12 +145,17 @@ Record the promotion reason in the artifact that now owns the work.
     evidence must pass fresh discovery or preview before execution. Use
     discovery when route-changing uncertainty exists; use reviewed preview
     only when a registered candidate is being freshly revalidated for start.
-16. Discovery Triage runs before a reviewed sprint preview claims discovery is
-    unnecessary. Record `preview_ok`, `discovery_required`,
-    `operator_decision_needed`, or `not_triggered`; for autonomy, authority,
-    runtime-boundary, policy, evidence, interoperability, or agent-behavior
-    changes, outside evidence is presumed relevant unless the triage records a
-    concrete reason why it is not.
+16. Discovery Triage is a fail-closed Routing Preflight, not a preview
+    appendix. Before choosing a reviewed preview, record trigger categories and
+    one outcome: `preview_ok`, `discovery_required`,
+    `operator_decision_needed`, or `not_triggered`. Trigger categories include
+    autonomy, authority, runtime-boundary, policy, evidence,
+    interoperability, agent-behavior changes, agent loops, harnesses, loop
+    continuation, goal judgment, budgets, and checkpoints. If triggered
+    evidence may change route, contract, scope, validation, runtime boundary,
+    or implementation path, record `discovery_required`; `preview_ok` is valid
+    only when the route is already decided and trigger evidence cannot change
+    those decisions. Use `not_triggered` only with a concrete reason.
 17. Discovery-driven sequence changes must be promoted into the owning
     `roadmap.md` before acceptance; closeout-driven next-route changes must be
     promoted before sprint closeout.

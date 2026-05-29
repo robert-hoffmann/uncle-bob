@@ -175,20 +175,21 @@ Minimum sections:
 
 1. objective;
 2. accepted discovery or reviewed preview source;
-3. discovery triage before claiming discovery is unnecessary;
-4. why preview instead of discovery when the source is a reviewed preview;
-5. product increment contribution;
-6. bet framing;
-7. exact scope;
-8. execution slices;
-9. affected areas;
-10. Project Evolution Gate when triggered;
-11. validation plan;
-12. Live Validation Matrix;
-13. user or operator evidence status;
-14. reviewed-mode start checkpoint when active;
-15. context receipt;
-16. exit criteria.
+3. fail-closed Routing Preflight before choosing preview;
+4. discovery triage before claiming discovery is unnecessary;
+5. why preview instead of discovery when the source is a reviewed preview;
+6. product increment contribution;
+7. bet framing;
+8. exact scope;
+9. execution slices;
+10. affected areas;
+11. Project Evolution Gate when triggered;
+12. validation plan;
+13. Live Validation Matrix;
+14. user or operator evidence status;
+15. reviewed-mode start checkpoint when active;
+16. context receipt;
+17. exit criteria.
 
 When `sprint.md` uses words like `smallest`, `narrow`, or `only as needed`,
 the artifact must make clear that they mean the smallest objective-complete
