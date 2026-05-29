@@ -74,9 +74,29 @@ Use discovery when the route needs a decision. Discovery is required when
 current evidence may change sequence, scope, appetite, product direction,
 contract shape, runtime boundary, or the recommended path; when path-shaping
 questions are unresolved; when previous closeout learning changes the route;
-when standards, donor, source-pack, user, or operator evidence is needed to
-choose between approaches; or when a preview cannot honestly prove that the
+when standards, best practices, official docs, current primary research,
+analogous-system evidence, source-pack, user, or operator evidence is needed
+to choose between approaches; or when a preview cannot honestly prove that the
 registered candidate is still the right next slice.
+
+Before a reviewed sprint preview claims discovery is unnecessary, run
+Discovery Triage. Record one of these outcomes:
+
+1. `preview_ok`: the route is already decided and the preview can revalidate
+   freshness, scope, risks, validation, and the approval boundary;
+2. `discovery_required`: external evidence or path selection may change the
+   route;
+3. `operator_decision_needed`: the blocking choice is product appetite,
+   scope, or priority rather than research alone;
+4. `not_triggered`: outside evidence was considered and is not relevant, with
+   a concrete reason.
+
+For autonomy, authority, runtime-boundary, policy, evidence,
+interoperability, or agent-behavior changes, outside evidence is presumed
+relevant unless triage records a concrete reason why it is not. Portable
+outside evidence includes industry standards, best practices, official docs,
+current primary research, analogous systems, and relevant source packs.
+Repository overlays may add project-specific evidence sources and triggers.
 
 Use a reviewed sprint preview when the route is already registered and the
 task is to revalidate freshness, scope, risks, validation, and the approval
@@ -84,9 +104,9 @@ boundary before start. If preview work uncovers route-changing uncertainty,
 stop the preview and promote the question to discovery before implementation.
 
 Discovery must record current repo truth, user or operator evidence status,
-relevant standards or research, relevant donor/source comparison when useful,
-options, recommendation, risks, validation expectations, and a user decision
-slot.
+relevant standards or research, relevant source-pack or analogous-system
+comparison when useful, options, recommendation, risks, validation
+expectations, and a user decision slot.
 
 Discovery acceptance is incomplete when the discovery changes future sequence
 but the owning `roadmap.md` still lacks that insertion, split, reroute, or
@@ -189,14 +209,15 @@ Non-trivial previews use this order:
 
 1. `What Repo Truth Says`
 2. `Inference`
-3. `Why Preview Instead Of Discovery`
-4. `User Or Operator Evidence`
-5. `Forecast Impact` when sequence changes
-6. `Product Increment Contribution`
-7. `Implementation Paths`
-8. `Recommendation`
-9. `Questions That Change The Sprint Path`
-10. `Approval Boundary`
+3. `Discovery Triage`
+4. `Why Preview Instead Of Discovery`
+5. `User Or Operator Evidence`
+6. `Forecast Impact` when sequence changes
+7. `Product Increment Contribution`
+8. `Implementation Paths`
+9. `Recommendation`
+10. `Questions That Change The Sprint Path`
+11. `Approval Boundary`
 
 A later explicit approval starts the sprint directly and does not trigger a
 second start prompt.

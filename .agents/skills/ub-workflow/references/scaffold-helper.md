@@ -35,10 +35,11 @@ uv run python .agents/skills/ub-workflow/scripts/check_scaffold_placeholders.py 
    or a wave root.
 6. `prepare-sprint` creates only the next sprint by default and includes the
    required closeout `Outcome And Learning Review` section plus a
-   Product Increment Contribution prompt, user or operator evidence status,
-   closeout Forecast Delta, claim-to-proof `evidence/index.md` scaffold,
-   decision-latency mini-retro prompt, retro evidence check, and evidence
-   `.gitignore` for generated runtime scratch state.
+   Discovery Triage prompt, Product Increment Contribution prompt, explicit
+   user or operator evidence status, closeout Forecast Delta, claim-to-proof
+   `evidence/index.md` scaffold, decision-latency mini-retro prompt, retro
+   evidence check, and evidence `.gitignore` for generated runtime scratch
+   state.
 7. `prepare-sprint --all` is the explicit bulk materialization path.
 8. `archive-initiative` moves a completed initiative to wave-local `archive/`.
 9. Helpers remove `.gitkeep` when a canonical folder receives real content and

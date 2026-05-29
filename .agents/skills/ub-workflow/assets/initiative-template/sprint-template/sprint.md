@@ -17,12 +17,27 @@ REPLACE_SPRINT_OBJECTIVE
 
 - Accepted discovery or reviewed preview: REPLACE_SPRINT_SOURCE
 
+## Discovery Triage
+
+- Outcome: Replace with `preview_ok`, `discovery_required`,
+  `operator_decision_needed`, or `not_triggered`.
+- Outside evidence trigger: Replace with relevant standards, best practices,
+  official docs, current primary research, analogous systems, source packs,
+  user evidence, or operator evidence; use `not triggered` only with a
+  concrete reason.
+- Trigger-presumed check: Replace with whether autonomy, authority,
+  runtime-boundary, policy, evidence, interoperability, or agent-behavior
+  changes are in scope.
+- Promotion rule: If triage outcome is `discovery_required` or
+  `operator_decision_needed`, do not start implementation; create discovery or
+  get the operator decision first.
+
 ## Why Preview Instead Of Discovery
 
-- Routing trigger: Replace with why discovery is not required, or promote this
-  candidate to discovery before implementation.
-- Discovery trigger check: Replace with route-changing uncertainties, or
-  `none`.
+- Routing trigger: Replace with why the triage outcome permits preview, or
+  promote this candidate to discovery before implementation.
+- Discovery trigger check: Replace with remaining route-changing
+  uncertainties, or `none`.
 - Promotion rule: If preview work finds sequence, scope, appetite, product
   direction, contract, runtime-boundary, or path-selection uncertainty, stop
   and create discovery before start.

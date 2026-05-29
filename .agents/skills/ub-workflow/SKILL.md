@@ -145,66 +145,72 @@ Record the promotion reason in the artifact that now owns the work.
     evidence must pass fresh discovery or preview before execution. Use
     discovery when route-changing uncertainty exists; use reviewed preview
     only when a registered candidate is being freshly revalidated for start.
-16. Discovery-driven sequence changes must be promoted into the owning
+16. Discovery Triage runs before a reviewed sprint preview claims discovery is
+    unnecessary. Record `preview_ok`, `discovery_required`,
+    `operator_decision_needed`, or `not_triggered`; for autonomy, authority,
+    runtime-boundary, policy, evidence, interoperability, or agent-behavior
+    changes, outside evidence is presumed relevant unless the triage records a
+    concrete reason why it is not.
+17. Discovery-driven sequence changes must be promoted into the owning
     `roadmap.md` before acceptance; closeout-driven next-route changes must be
     promoted before sprint closeout.
-17. Each wave and initiative records qualitative Outcome Signals for product
+18. Each wave and initiative records qualitative Outcome Signals for product
     or user value, delivery flow, quality or stability, and context or evidence
     cost. These are routing signals, not a metrics ledger.
-18. Each initiative and sprint records lightweight bet framing: appetite,
+19. Each initiative and sprint records lightweight bet framing: appetite,
     success evidence, circuit breaker, non-goals, and deferral path.
-19. Waves and initiatives use Appetite-Boxed forecasting by default: forecast
+20. Waves and initiatives use Appetite-Boxed forecasting by default: forecast
     counts are not commitments, sequence expansion is not automatic
     adaptation, and adding work requires the agent to present options,
     tradeoffs, and a recommended path for explicit operator decision.
-20. Wave and initiative charters record Forecast And Appetite; roadmaps record
+21. Wave and initiative charters record Forecast And Appetite; roadmaps record
     Forecast Control; discoveries and reviewed previews record Forecast Impact
     when they change sequence.
-21. Sprint previews record Product Increment Contribution as `direct`,
+22. Sprint previews record Product Increment Contribution as `direct`,
     `enabling`, or `audit`; enabling sprints must name the visible increment
     they unblock and why a direct slice is not viable.
-22. Two consecutive enabling or prerequisite sprints trigger a route review:
+23. Two consecutive enabling or prerequisite sprints trigger a route review:
     propose shipping a vertical proof, cutting/deferring scope, rerouting, or
     explicitly buying more enabling work.
-23. Major capability candidates decompose prerequisite risks and the first
+24. Major capability candidates decompose prerequisite risks and the first
     usable product increment before acceptance.
-24. In reviewed mode, a request to move on opens a preview only; execution
+25. In reviewed mode, a request to move on opens a preview only; execution
     starts only after a later explicit approval.
-25. New sprint packs include `decision-log.md`, `closeout.md`, and
+26. New sprint packs include `decision-log.md`, `closeout.md`, and
     `evidence/index.md`.
-26. `evidence/index.md` is the T4 claim-to-proof router. It records validated
+27. `evidence/index.md` is the T4 claim-to-proof router. It records validated
     claims, evidence files, required objective gates, optional or
     not-triggered gates, redaction posture, promotion targets, and read policy
     without becoming a narrative closeout.
-27. Generated runtime state under sprint evidence (any
+28. Generated runtime state under sprint evidence (any
     project-specific scratch directory) is local scratch by default.
     Commit only reviewed no-secret evidence files or an explicitly
     approved export.
-28. Sprint closeout includes a required outcome and learning review with four
+29. Sprint closeout includes a required outcome and learning review with four
     prompts: what did this sprint achieve, how did it make the project better,
     what could have been done better, and whether the learning changes the
     next route, stays local, or suggests a workflow improvement.
-29. Sprint closeout records Forecast Delta: planned versus actual, hidden
+30. Sprint closeout records Forecast Delta: planned versus actual, hidden
     prerequisite discovered, remaining forecast impact, and whether roadmap,
     index, or status were updated.
-30. Material closeout claims must be backed by `evidence/index.md`. Required
+31. Material closeout claims must be backed by `evidence/index.md`. Required
     objective proof cannot be deferred while closing the original objective as
     passed; missing or failing required proof keeps the sprint active or
     blocked until the operator explicitly changes scope or the proof passes.
-31. Sprint closeout includes a focused mini-retro: process friction, evidence
+32. Sprint closeout includes a focused mini-retro: process friction, evidence
     cost, context cost, decision latency, workflow adjustment if needed, and a
     retro evidence check covering objective signal, controllability, and
     repeated friction.
-32. Repeated or structural workflow friction is promoted into this skill;
+33. Repeated or structural workflow friction is promoted into this skill;
     one-off repo friction stays local.
-33. Project evolution mode defaults to `forward-only` unless a host records a
+34. Project evolution mode defaults to `forward-only` unless a host records a
     reviewed compatibility-preserving decision.
-34. When the active evolution mode requires forward migration, broad boundary
+35. When the active evolution mode requires forward migration, broad boundary
     changes must include an impact inventory and must update, remove, or
     explicitly defer each affected owned surface before closeout.
-35. Source packs are retained context, not execution authorization, live state,
+36. Source packs are retained context, not execution authorization, live state,
     or backlog.
-36. Trace tokens are owner-only lookup anchors. Use triggered T3 initiative
+37. Trace tokens are owner-only lookup anchors. Use triggered T3 initiative
     `index.md` trace routes before broad workflow search, and do not add trace
     tokens to discoveries, sprint packs, closeouts, decision logs, or evidence
     indexes.

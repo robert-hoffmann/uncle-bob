@@ -155,8 +155,9 @@ Minimum sections:
 2. context receipt;
 3. repo truth;
 4. user or operator evidence status;
-5. outside research or standards when relevant;
-6. donor/source comparison when relevant;
+5. outside research, standards, official docs, current primary research, or
+   best-practice comparison when relevant;
+6. source-pack or analogous-system comparison when relevant;
 7. options;
 8. recommendation;
 9. forecast impact when sequence changes;
@@ -174,19 +175,20 @@ Minimum sections:
 
 1. objective;
 2. accepted discovery or reviewed preview source;
-3. why preview instead of discovery when the source is a reviewed preview;
-4. product increment contribution;
-5. bet framing;
-6. exact scope;
-7. execution slices;
-8. affected areas;
-9. Project Evolution Gate when triggered;
-10. validation plan;
-11. Live Validation Matrix;
-12. user or operator evidence status;
-13. reviewed-mode start checkpoint when active;
-14. context receipt;
-15. exit criteria.
+3. discovery triage before claiming discovery is unnecessary;
+4. why preview instead of discovery when the source is a reviewed preview;
+5. product increment contribution;
+6. bet framing;
+7. exact scope;
+8. execution slices;
+9. affected areas;
+10. Project Evolution Gate when triggered;
+11. validation plan;
+12. Live Validation Matrix;
+13. user or operator evidence status;
+14. reviewed-mode start checkpoint when active;
+15. context receipt;
+16. exit criteria.
 
 When `sprint.md` uses words like `smallest`, `narrow`, or `only as needed`,
 the artifact must make clear that they mean the smallest objective-complete
