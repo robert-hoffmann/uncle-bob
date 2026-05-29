@@ -188,6 +188,12 @@ Minimum sections:
 14. context receipt;
 15. exit criteria.
 
+When `sprint.md` uses words like `smallest`, `narrow`, or `only as needed`,
+the artifact must make clear that they mean the smallest objective-complete
+vertical slice. Every named owned surface, required evidence gate, and exit
+criterion remains in scope unless the operator explicitly changes the
+objective.
+
 ## `decision-log.md`
 
 Minimum sections:

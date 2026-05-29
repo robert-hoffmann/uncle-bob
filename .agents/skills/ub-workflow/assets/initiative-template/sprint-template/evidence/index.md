@@ -1,3 +1,12 @@
+---
+artifact_id          : REPLACE_EVIDENCE_INDEX_ARTIFACT_ID
+artifact_type        : evidence_index
+status               : draft
+context_tier         : T4
+updated_at           : REPLACE_UPDATED_AT
+summary_budget_lines : 100
+---
+
 # Evidence Index
 
 ## State

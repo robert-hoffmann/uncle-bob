@@ -1,3 +1,12 @@
+---
+artifact_id          : REPLACE_DECISION_LOG_ARTIFACT_ID
+artifact_type        : sprint_decision_log
+status               : draft
+context_tier         : T3
+updated_at           : REPLACE_UPDATED_AT
+summary_budget_lines : 140
+---
+
 # Sprint Decision Log
 
 ## Purpose

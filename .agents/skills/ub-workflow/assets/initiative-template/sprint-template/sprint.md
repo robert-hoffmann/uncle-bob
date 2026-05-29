@@ -1,3 +1,12 @@
+---
+artifact_id          : REPLACE_SPRINT_ARTIFACT_ID
+artifact_type        : sprint_plan
+status               : draft
+context_tier         : T3
+updated_at           : REPLACE_UPDATED_AT
+summary_budget_lines : 480
+---
+
 # Sprint: REPLACE_SPRINT_TITLE
 
 ## Objective
@@ -36,6 +45,13 @@ REPLACE_SPRINT_OBJECTIVE
 ## Scope
 
 1. Replace with exact scope.
+
+## Scope Completion Rule
+
+When this sprint uses words like `smallest`, `narrow`, or `only as needed`,
+they mean the smallest objective-complete vertical slice. Every named owned
+surface, required evidence gate, and exit criterion remains in scope unless
+the operator explicitly changes the objective.
 
 ## Execution Slices
 

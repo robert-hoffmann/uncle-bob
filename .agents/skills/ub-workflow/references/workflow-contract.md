@@ -251,6 +251,12 @@ for the accepted sprint objective and exit criteria. Avoid unrelated expansion,
 but do not cut, defer, or split required proof just to preserve scope or
 budget.
 
+Scope-control words like `smallest`, `narrow`, and `only as needed` mean the
+smallest objective-complete vertical slice. They do not authorize stopping at
+the first green focused test, skipping a named repo-owned surface, or omitting
+required evidence. If the smallest objective-complete slice no longer fits the
+accepted sprint, ask the operator to cut scope, reroute, block, or buy more.
+
 A sprint closes as passed only when every required objective gate has fresh
 named passing evidence after the final relevant change. Smoke tests,
 orientation scans, or partial deterministic proof cannot stand in for a

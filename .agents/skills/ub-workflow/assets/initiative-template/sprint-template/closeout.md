@@ -1,3 +1,12 @@
+---
+artifact_id          : REPLACE_CLOSEOUT_ARTIFACT_ID
+artifact_type        : sprint_closeout
+status               : draft
+context_tier         : T3
+updated_at           : REPLACE_UPDATED_AT
+summary_budget_lines : 220
+---
+
 # Sprint Closeout
 
 ## Outcome Summary

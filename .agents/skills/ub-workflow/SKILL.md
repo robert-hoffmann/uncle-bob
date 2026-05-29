@@ -229,6 +229,13 @@ for the accepted sprint objective and exit criteria. Avoid unrelated expansion,
 but do not cut, defer, or split required proof just to preserve scope or
 budget.
 
+When a sprint, preview, or closeout uses words like `smallest`, `narrow`, or
+`only as needed`, interpret them as the smallest objective-complete vertical
+slice, not the smallest patch that makes the first focused test pass. Every
+repo-owned affected surface named by the sprint scope, every required evidence
+gate, and every exit criterion remains in scope unless the operator explicitly
+changes the objective.
+
 ## Load References By Trigger
 
 - `[phase:lifecycle-detail]` Read `references/workflow-contract.md` for

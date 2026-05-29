@@ -462,7 +462,7 @@ def command_create_source_pack(args: argparse.Namespace) -> int:
         "status               : retained\n"
         "context_tier         : T3\n"
         f"updated_at           : {pack_date}\n"
-        "summary_budget_lines : 16\n"
+        "summary_budget_lines : 120\n"
         "---\n\n"
         f"# Source Pack: {args.slug.replace('-', ' ').title()}\n\n"
         "## Status\n\nStatus: retained context.\n"
@@ -512,7 +512,14 @@ def command_prepare_sprint(args: argparse.Namespace) -> int:
         sprint_root = sprints_root / f"{wave_id}-{initiative_id}-s{number:02d}-{sprint_slug}"
         ensure_empty(sprint_root)
         remove_gitkeep(sprints_root)
+        sprint_id = f"{wave_id}-{initiative_id}-s{number:02d}"
+        today = datetime.now(tz=timezone.utc).date().isoformat()
         replacements = {
+            "REPLACE_SPRINT_ARTIFACT_ID": sprint_root.name,
+            "REPLACE_DECISION_LOG_ARTIFACT_ID": f"{sprint_id}-decision-log",
+            "REPLACE_CLOSEOUT_ARTIFACT_ID": f"{sprint_id}-closeout",
+            "REPLACE_EVIDENCE_INDEX_ARTIFACT_ID": f"{sprint_id}-evidence-index",
+            "REPLACE_UPDATED_AT": today,
             "REPLACE_SPRINT_TITLE": candidate.replace("-", " ").title(),
             "REPLACE_SPRINT_OBJECTIVE": f"Deliver {candidate.replace('-', ' ')}.",
             "REPLACE_SPRINT_SOURCE": "accepted discovery or reviewed preview pending",
