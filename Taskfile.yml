@@ -7,7 +7,6 @@ vars:
   YAML_TARGETS: >-
     Taskfile.yml .pre-commit-config.yaml .yamllint.yaml .github/workflows/*.yml
     .agents/skills/ub-governance/references/high-risk-paths.yaml
-    .agents/skills/ub-workflow/assets/initiative-template/exceptions/exception-template.yaml
 
 tasks:
   sync:
