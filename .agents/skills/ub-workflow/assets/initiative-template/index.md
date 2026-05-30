@@ -23,6 +23,7 @@ No durable direction has been proved yet.
 
 | ID | Type | Status | Path | Read Trigger |
 | --- | --- | --- | --- | --- |
+| options | options board | active | `options.md` | initiative-local insertion or closeout check |
 | pending | discovery | pending | `discoveries/` | first accepted discovery |
 | pending | sprint | pending | `sprints/` | first sprint closeout |
 

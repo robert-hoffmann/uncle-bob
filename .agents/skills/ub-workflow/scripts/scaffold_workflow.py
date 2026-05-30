@@ -3,7 +3,7 @@
 
 import argparse
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 import re
 import shutil
@@ -54,6 +54,35 @@ DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 MACHINE_PLACEHOLDER_RE = re.compile(r"\bREPLACE_[A-Z0-9_]+\b")
 HUMAN_PLACEHOLDER_RE = re.compile(r"Replace with\b")
 CODE_FENCE_RE = re.compile(r"^\s*(```|~~~)")
+OPTION_HEADING_RE = re.compile(r"^(?P<marks>#{2,3})\s+(?P<title>.+?)\s*$")
+OPTION_FIELD_RE = re.compile(r"^-\s+(?P<label>[A-Za-z ]+):")
+OPTION_DATE_RE = re.compile(r"^-\s+Last reviewed:\s+(?P<date>\d{4}-\d{2}-\d{2})\.")
+STATUS_ACTIVE_INITIATIVE_RE = re.compile(r"^- Active initiative:\s+`(?P<path>[^`]+)`\.?\s*$")
+STATUS_INITIATIVE_ROADMAP_RE = re.compile(r"^- Initiative roadmap:\s+`(?P<path>[^`]+)`\.?\s*$")
+REQUIRED_OPTION_FIELDS = {
+    "Assignment confidence",
+    "Evidence links",
+    "Last reviewed",
+    "Promotion trigger",
+    "Revalidation rule",
+    "Suggested home",
+    "Why it matters",
+}
+FORBIDDEN_OPTION_LANE_PREFIXES = (
+    "archive",
+    "archived",
+    "closed",
+    "completed",
+    "done",
+)
+PRODUCT_OPTION_MARKERS = (
+    "W12",
+    "W13",
+    "First-Party Context Compaction",
+    "Memory Provider",
+    "External AgentRuntime",
+    "AgentHarness",
+)
 
 
 @dataclass(frozen=True)
@@ -65,6 +94,25 @@ class PlaceholderFinding:
     severity: str
     marker: str
     line_text: str
+
+
+@dataclass(frozen=True)
+class OptionCard:
+    file_path: Path
+    line_number: int
+    title: str
+    fields: frozenset[str]
+    last_reviewed: date | None
+
+
+@dataclass(frozen=True)
+class OptionsFinding:
+    workflow_root: Path
+    file_path: Path
+    line_number: int | None
+    category: str
+    severity: str
+    message: str
 
 
 def slugify(value: str) -> str:
@@ -127,6 +175,68 @@ def refresh_gitkeep(container: Path) -> None:
         remove_gitkeep(container)
     else:
         add_gitkeep(container)
+
+
+def discover_workflow_root(scan_root: Path) -> Path:
+    root = scan_root.resolve()
+    if root.name == ".ub-workflows" and (root / "status.md").exists():
+        return root
+    if (root / ".ub-workflows" / "status.md").exists():
+        return root / ".ub-workflows"
+    for candidate in root.parents:
+        if candidate.name == ".ub-workflows" and (candidate / "status.md").exists():
+            return candidate
+        nested = candidate / ".ub-workflows"
+        if (nested / "status.md").exists():
+            return nested
+    raise ValueError(f"Unable to find .ub-workflows root from {scan_root}")
+
+
+def path_from_workflow_root(workflow_root: Path, raw_path: str) -> Path:
+    candidate = Path(raw_path)
+    if candidate.is_absolute():
+        return candidate
+    return workflow_root / candidate
+
+
+def active_initiative_root(workflow_root: Path) -> Path | None:
+    status_path = workflow_root / "status.md"
+    if not status_path.exists():
+        return None
+    for line in status_path.read_text(encoding="utf-8").splitlines():
+        match = STATUS_ACTIVE_INITIATIVE_RE.match(line.strip())
+        if match:
+            return path_from_workflow_root(workflow_root, match.group("path"))
+    return None
+
+
+def active_initiative_roadmap(workflow_root: Path) -> Path | None:
+    status_path = workflow_root / "status.md"
+    if status_path.exists():
+        for line in status_path.read_text(encoding="utf-8").splitlines():
+            match = STATUS_INITIATIVE_ROADMAP_RE.match(line.strip())
+            if match:
+                return path_from_workflow_root(workflow_root, match.group("path"))
+    initiative_root = active_initiative_root(workflow_root)
+    return initiative_root / "roadmap.md" if initiative_root else None
+
+
+def option_board_paths(workflow_root: Path, *, include_history: bool = False) -> list[Path]:
+    paths = [workflow_root / "options.md"]
+    active_root = active_initiative_root(workflow_root)
+    if active_root is not None:
+        paths.append(active_root / "options.md")
+    if include_history:
+        paths.extend(sorted((workflow_root / "waves").glob("w??-*/initiatives/i??-*/options.md")))
+    seen: set[Path] = set()
+    unique_paths: list[Path] = []
+    for path in paths:
+        resolved = path.resolve()
+        if resolved in seen:
+            continue
+        seen.add(resolved)
+        unique_paths.append(path)
+    return unique_paths
 
 
 def render(text: str, replacements: dict[str, str]) -> str:
@@ -236,6 +346,8 @@ def build_root_agents_section() -> str:
         "- For non-trivial source work, read `SOURCE_ATLAS.md` and then the nearest "
         "relevant folder `AGENTS.md`.\n"
         "- Use `.ub-workflows/vision.md` when product direction matters.\n"
+        "- Use `.ub-workflows/options.md` for wave or initiative transition, "
+        "future-work lookup, or option promotion.\n"
         "- Use `.ub-workflows/WORKFLOW_ATLAS.md` for workflow-artifact routing.\n"
         "- Use `.ub-workflows/SOURCE_PACK_ATLAS.md` before opening retained source "
         "packs.\n"
@@ -286,6 +398,32 @@ def command_bootstrap(args: argparse.Namespace) -> int:
         "or an explicit product decision.\n",
         encoding="utf-8",
     )
+    (ops_root / "options.md").write_text(
+        "# Product Options Board\n\n"
+        "This board preserves curated product-level, future-wave, and "
+        "unknown-owner options before commitment. It is not a backlog ledger, "
+        "completion history, or execution authorization surface.\n\n"
+        "Order is document order within each horizon lane. Order means current "
+        "review preference, not delivery commitment.\n\n"
+        "## Board Rules\n\n"
+        "- Keep cards compact; move deep context into source packs, discoveries, "
+        "or owner artifacts.\n"
+        "- Remove a card after it is promoted, rejected, merged, or completed and "
+        "the receiving artifact records the durable trace.\n"
+        "- Revalidate every card before activation; stale cards are not executable.\n"
+        "- If this file becomes hard to scan quickly, prune, merge, or move context "
+        "back into source packs before adding more cards.\n"
+        "- During wave or initiative transition, review this board plus unresolved "
+        "local initiative options before selecting the next route.\n\n"
+        "## Next Wave Candidate\n\nNo active cards.\n\n"
+        "## Probable Later Wave\n\nNo active cards.\n\n"
+        "## Unassigned Product Option\n\nNo active cards.\n\n"
+        "## Update Rules\n\n"
+        "Add only options that are likely to matter after context loss and do not "
+        "yet belong in a committed roadmap. Remove cards once the receiving "
+        "artifact owns the trace.\n",
+        encoding="utf-8",
+    )
     (ops_root / "status.md").write_text(
         "# Workflow Status\n\n"
         "## Current Product Posture\n\nReplace with current posture.\n\n"
@@ -305,8 +443,9 @@ def command_bootstrap(args: argparse.Namespace) -> int:
         "project-local workflow artifacts to their owning files.\n\n"
         "## Owners\n\n"
         "- `vision.md`: product north star.\n"
+        "- `options.md`: curated product-level, future-wave, and unknown-owner options before commitment.\n"
         "- `status.md`: current posture, active pointers, WIP, blockers, and next action.\n"
-        "- `waves/wNN-*/`: wave, initiative, forecast, discovery, sprint, and evidence owners.\n"
+        "- `waves/wNN-*/`: wave, initiative, local options, forecast, discovery, sprint, and evidence owners.\n"
         "- `source-packs/YYYY-MM-DD-*/`: retained context only.\n",
         encoding="utf-8",
     )
@@ -553,7 +692,14 @@ def command_archive_initiative(args: argparse.Namespace) -> int:
 
 def generated_artifact_paths(workflow_root: Path) -> list[Path]:
     candidates: list[Path] = []
-    for name in ("wave.md", "initiative.md", "roadmap.md", "index.md", "retained-note.md"):
+    for name in (
+        "wave.md",
+        "initiative.md",
+        "options.md",
+        "roadmap.md",
+        "index.md",
+        "retained-note.md",
+    ):
         path = workflow_root / name
         if path.exists():
             candidates.append(path)
@@ -655,6 +801,312 @@ def format_placeholder_summary(workflow_root: Path, findings: list[PlaceholderFi
             rel = finding.file_path
         lines.append(
             f"- {finding.severity} {finding.category}: {rel.as_posix()}:{finding.line_number} -> {finding.marker}"
+        )
+    return "\n".join(lines)
+
+
+def collect_option_cards(path: Path) -> list[OptionCard]:
+    cards: list[OptionCard] = []
+    lines = path.read_text(encoding="utf-8").splitlines()
+    current_title: str | None = None
+    current_line = 0
+    current_fields: set[str] = set()
+    current_reviewed: date | None = None
+
+    def finish_card() -> None:
+        nonlocal current_fields, current_line, current_reviewed, current_title
+        if current_title is None:
+            return
+        cards.append(
+            OptionCard(
+                file_path=path,
+                line_number=current_line,
+                title=current_title,
+                fields=frozenset(current_fields),
+                last_reviewed=current_reviewed,
+            )
+        )
+        current_title = None
+        current_line = 0
+        current_fields = set()
+        current_reviewed = None
+
+    for line_number, line in enumerate(lines, start=1):
+        match = OPTION_HEADING_RE.match(line)
+        if not match:
+            field_match = OPTION_FIELD_RE.match(line)
+            if current_title is not None and field_match:
+                current_fields.add(field_match.group("label").strip())
+            date_match = OPTION_DATE_RE.match(line)
+            if current_title is not None and date_match:
+                current_reviewed = date.fromisoformat(date_match.group("date"))
+            continue
+        level = len(match.group("marks"))
+        if level == 2:
+            finish_card()
+            continue
+        finish_card()
+        current_title = match.group("title").strip()
+        current_line = line_number
+    finish_card()
+    return cards
+
+
+def collect_option_board_findings(
+    workflow_root: Path,
+    path: Path,
+    *,
+    today: date,
+    stale_days: int,
+) -> list[OptionsFinding]:
+    findings: list[OptionsFinding] = []
+    if not path.exists():
+        findings.append(
+            OptionsFinding(
+                workflow_root=workflow_root,
+                file_path=path,
+                line_number=None,
+                category="missing-options-board",
+                severity="required",
+                message=f"missing options board: {path.as_posix()}",
+            )
+        )
+        return findings
+
+    lines = path.read_text(encoding="utf-8").splitlines()
+    for line_number, line in enumerate(lines, start=1):
+        match = OPTION_HEADING_RE.match(line)
+        if not match or len(match.group("marks")) != 2:
+            continue
+        normalized = match.group("title").strip().lower()
+        if normalized.startswith(FORBIDDEN_OPTION_LANE_PREFIXES):
+            findings.append(
+                OptionsFinding(
+                    workflow_root=workflow_root,
+                    file_path=path,
+                    line_number=line_number,
+                    category="forbidden-options-lane",
+                    severity="required",
+                    message=f"forbidden options-board archive lane: {match.group('title')}",
+                )
+            )
+
+    for card in collect_option_cards(path):
+        missing_fields = sorted(REQUIRED_OPTION_FIELDS - card.fields)
+        findings.extend(
+            [
+                OptionsFinding(
+                    workflow_root=workflow_root,
+                    file_path=card.file_path,
+                    line_number=card.line_number,
+                    category="missing-option-field",
+                    severity="required",
+                    message=f"option card `{card.title}` is missing `{field_name}`",
+                )
+                for field_name in missing_fields
+            ]
+        )
+        if card.last_reviewed is None:
+            continue
+        age_days = (today - card.last_reviewed).days
+        if age_days > stale_days:
+            findings.append(
+                OptionsFinding(
+                    workflow_root=workflow_root,
+                    file_path=card.file_path,
+                    line_number=card.line_number,
+                    category="stale-option-review",
+                    severity="advisory",
+                    message=(
+                        f"option card `{card.title}` was last reviewed "
+                        f"{age_days} day(s) ago"
+                    ),
+                )
+            )
+    return findings
+
+
+def options_review_routing_present(workflow_root: Path) -> bool:
+    for relative in ("AGENTS.md", "WORKFLOW_ATLAS.md", "status.md"):
+        path = workflow_root / relative
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8").lower()
+        if "options.md" in text and "transition" in text:
+            return True
+    return False
+
+
+def collect_historical_backlog_findings(workflow_root: Path) -> list[OptionsFinding]:
+    findings: list[OptionsFinding] = []
+    for path in sorted((workflow_root / "source-packs").glob("**/*.md")):
+        for line_number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            if "backlog" in line.lower() or "wishlist" in line.lower():
+                findings.append(
+                    OptionsFinding(
+                        workflow_root=workflow_root,
+                        file_path=path,
+                        line_number=line_number,
+                        category="historical-backlog-language",
+                        severity="advisory",
+                        message="retained source-pack wording mentions backlog or wishlist",
+                    )
+                )
+    return findings
+
+
+def collect_product_option_visibility_findings(workflow_root: Path) -> list[OptionsFinding]:
+    root_options = workflow_root / "options.md"
+    root_text = root_options.read_text(encoding="utf-8") if root_options.exists() else ""
+    initiative_root = active_initiative_root(workflow_root)
+    if initiative_root is None or not initiative_root.exists():
+        return []
+
+    findings: list[OptionsFinding] = []
+    for path in (initiative_root / "roadmap.md", initiative_root / "index.md"):
+        if not path.exists():
+            continue
+        text = path.read_text(encoding="utf-8")
+        findings.extend(
+            [
+                OptionsFinding(
+                    workflow_root=workflow_root,
+                    file_path=path,
+                    line_number=None,
+                    category="product-option-only-local",
+                    severity="advisory",
+                    message=f"product-level marker `{marker}` appears locally but not in root options",
+                )
+                for marker in PRODUCT_OPTION_MARKERS
+                if marker in text and marker not in root_text
+            ]
+        )
+    return findings
+
+
+def collect_workflow_options_findings(
+    scan_root: Path,
+    *,
+    mode: str = "normal",
+    stale_days: int = 45,
+    include_history: bool = False,
+    today: date | None = None,
+) -> list[OptionsFinding]:
+    workflow_root = discover_workflow_root(scan_root)
+    current_day = today or datetime.now(tz=timezone.utc).date()
+    findings: list[OptionsFinding] = []
+
+    root_options = workflow_root / "options.md"
+    if not root_options.exists():
+        findings.append(
+            OptionsFinding(
+                workflow_root=workflow_root,
+                file_path=root_options,
+                line_number=None,
+                category="missing-root-options",
+                severity="required",
+                message="missing root options board",
+            )
+        )
+
+    initiative_root = active_initiative_root(workflow_root)
+    if initiative_root is not None:
+        initiative_options = initiative_root / "options.md"
+        if not initiative_options.exists():
+            findings.append(
+                OptionsFinding(
+                    workflow_root=workflow_root,
+                    file_path=initiative_options,
+                    line_number=None,
+                    category="missing-initiative-options",
+                    severity="required",
+                    message="active initiative is missing local options board",
+                )
+            )
+
+    roadmap = active_initiative_roadmap(workflow_root)
+    if roadmap and roadmap.exists() and "## Later Candidate Queue" in roadmap.read_text(
+        encoding="utf-8"
+    ):
+        findings.append(
+            OptionsFinding(
+                workflow_root=workflow_root,
+                file_path=roadmap,
+                line_number=None,
+                category="later-candidate-queue",
+                severity="required",
+                message="active roadmap contains `## Later Candidate Queue`",
+            )
+        )
+
+    for path in option_board_paths(workflow_root, include_history=include_history):
+        findings.extend(
+            collect_option_board_findings(
+                workflow_root,
+                path,
+                today=current_day,
+                stale_days=stale_days,
+            )
+        )
+
+    if mode in {"transition", "terminal-audit"} and not options_review_routing_present(
+        workflow_root
+    ):
+        findings.append(
+            OptionsFinding(
+                workflow_root=workflow_root,
+                file_path=workflow_root / "AGENTS.md",
+                line_number=None,
+                category="missing-transition-routing",
+                severity="required",
+                message="transition mode requires root options review routing",
+            )
+        )
+
+    if mode in {"closeout", "terminal-audit"} and initiative_root is not None:
+        initiative_options = initiative_root / "options.md"
+        if initiative_options.exists():
+            findings.extend(
+                [
+                    OptionsFinding(
+                        workflow_root=workflow_root,
+                        file_path=card.file_path,
+                        line_number=card.line_number,
+                        category="unresolved-local-option",
+                        severity="required",
+                        message=f"local option `{card.title}` remains unresolved for {mode}",
+                    )
+                    for card in collect_option_cards(initiative_options)
+                ]
+            )
+
+    findings.extend(collect_product_option_visibility_findings(workflow_root))
+    findings.extend(collect_historical_backlog_findings(workflow_root))
+    return findings
+
+
+def format_options_summary(workflow_root: Path, findings: list[OptionsFinding]) -> str:
+    required = sum(1 for finding in findings if finding.severity == "required")
+    advisory = len(findings) - required
+    if not findings:
+        return (
+            "options summary: no options-board findings under "
+            f"{workflow_root.as_posix()}"
+        )
+    lines = [
+        "options summary: "
+        f"{required} required, {advisory} advisory finding(s) under "
+        f"{workflow_root.as_posix()}"
+    ]
+    for finding in findings:
+        try:
+            rel = finding.file_path.relative_to(workflow_root)
+        except ValueError:
+            rel = finding.file_path
+        suffix = "" if finding.line_number is None else f":{finding.line_number}"
+        lines.append(
+            f"- {finding.severity} {finding.category}: "
+            f"{rel.as_posix()}{suffix} -> {finding.message}"
         )
     return "\n".join(lines)
 

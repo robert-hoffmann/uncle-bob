@@ -20,10 +20,11 @@ topology change.
 Required root files:
 
 1. `vision.md`
-2. `status.md`
-3. `WORKFLOW_ATLAS.md`
-4. `SOURCE_PACK_ATLAS.md`
-5. `AGENTS.md`
+2. `options.md`
+3. `status.md`
+4. `WORKFLOW_ATLAS.md`
+5. `SOURCE_PACK_ATLAS.md`
+6. `AGENTS.md`
 
 Operations-root files should be compact. Detailed workflow rules belong in
 this skill; repo overlays should point here instead of copying the whole
@@ -44,6 +45,30 @@ Minimum sections:
 4. capability pillars;
 5. evidence questions;
 6. change rule.
+
+## Root `options.md`
+
+Minimum sections:
+
+1. board rules;
+2. next-wave candidate lane;
+3. probable-later-wave lane;
+4. unassigned product option lane;
+5. update rules.
+
+Every active option card must include:
+
+1. suggested home;
+2. assignment confidence;
+3. evidence links;
+4. why it matters;
+5. promotion trigger;
+6. revalidation rule;
+7. last reviewed date.
+
+Options boards are not ledgers. Do not add `Done`, `Completed`, `Closed`, or
+archive-style lanes. Remove option cards after promotion, rejection, merge, or
+completion once the receiving artifact owns the durable trace.
 
 ## `status.md`
 
@@ -96,6 +121,19 @@ Minimum sections:
 11. current status;
 12. index pointers.
 
+## Initiative `options.md`
+
+Minimum sections:
+
+1. board rules;
+2. possible initiative insertion lane;
+3. deferred-to-product-options lane;
+4. update rules.
+
+Every active local option card uses the same fields as root option cards.
+Before initiative closeout, every local option must be promoted, moved to root
+options, rejected, or removed as obsolete.
+
 ## `roadmap.md`
 
 Minimum sections:
@@ -104,7 +142,7 @@ Minimum sections:
 2. current position;
 3. forecast control;
 4. active or next sprint route;
-5. adaptive plan or candidate queue;
+5. adaptive plan, candidate route, or options pointer;
 6. sequence changes;
 7. revalidation rules;
 8. pre-audit continuation window;

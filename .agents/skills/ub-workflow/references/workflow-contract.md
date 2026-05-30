@@ -7,7 +7,7 @@ Use this reference for the detailed product-agile workflow contract.
 The portable hierarchy is:
 
 ```text
-Product Vision -> Outcome Waves -> Initiatives -> Discoveries -> Sprints
+Product Vision -> Product Options -> Outcome Waves -> Initiatives -> Discoveries -> Sprints
 ```
 
 The model is not a full Scrum, SAFe, Shape Up, or Kanban implementation. It
@@ -21,6 +21,9 @@ context recovery, evidence, and adaptive delivery.
 - Root `SOURCE_ATLAS.md` owns source-code routing, initial source scan output,
   local source boundaries, and source-route maintenance rules.
 - `vision.md` owns the adaptable product north star.
+- Root `options.md` owns curated product-level, future-wave, and unknown-owner
+  options before commitment. It is not a backlog ledger, completion history,
+  or execution authorization surface.
 - `status.md` owns current product posture, wave sequencing, active pointers,
   WIP state, blockers, candidate tracks, retained-context routes, and next
   allowed action.
@@ -31,6 +34,9 @@ context recovery, evidence, and adaptive delivery.
   research.
 - `initiatives/iNN-*/initiative.md` owns the initiative bet, outcome signals,
   scope, durable decisions, and compact index pointers.
+- `initiatives/iNN-*/options.md` owns possible initiative-local insertions
+  before closeout. Product-level or later-wave options move to root
+  `options.md`.
 - `initiatives/iNN-*/roadmap.md` owns the adaptive strategy map, active or
   next sprint route, candidate sequence, insertion points, and revalidation
   rules.
@@ -47,6 +53,37 @@ context recovery, evidence, and adaptive delivery.
   gate status, redaction posture, promotion targets, and read policy.
 - Root or wave `source-packs/YYYY-MM-DD-*/` own retained research and doctrine.
 
+## Options Validation And Transition Rituals
+
+Run options validation whenever work crosses a commitment boundary:
+
+1. wave activation;
+2. initiative activation or closeout;
+3. option promotion into roadmap or discovery;
+4. terminal audit;
+5. sprint preview pulled from an option.
+
+Before wave activation, review root `options.md`, relevant source-pack
+readmes, and unresolved local options from the closing initiative. Promote,
+park, merge, or reject options before creating the activation discovery.
+
+Before initiative closeout, run closeout-mode options validation. Every local
+option must be promoted to roadmap, moved to root options, rejected, or
+removed as obsolete before closeout can pass.
+
+Before terminal audit, run terminal-audit-mode options validation. The audit
+must prove that roadmaps and options boards do not hide required unfinished
+work.
+
+Before sprint preview from an option, revalidate the option against current
+repo truth. Use discovery when route, scope, contract, validation, runtime
+boundary, or appetite may change. Use reviewed preview only when the route is
+already decided and the preview is just freshness and approval-boundary work.
+
+Structural workflow changes that affect artifact ownership, lifecycle gates,
+scaffold output, transition policy, or recovery context require a compact
+workflow-improvement discovery or equivalent accepted decision record.
+
 ## WIP Policy
 
 Default WIP is constrained dual-track:
@@ -54,8 +91,9 @@ Default WIP is constrained dual-track:
 1. one active delivery sprint per active initiative;
 2. one active discovery per active initiative;
 3. one wave-level discovery only during activation, transition, or reroute;
-4. no global backlog;
-5. no sprint execution from a stale candidate queue entry.
+4. options boards are pre-commitment memory, not delivery commitments or
+   execution queues;
+5. no sprint execution from a stale option or candidate entry.
 
 If a repository chooses more WIP, the active status artifact must record the
 reason, owner, and stop condition.
@@ -202,8 +240,8 @@ Every initiative and non-trivial sprint records:
 4. `non-goals`: what must not sneak into the bet;
 5. `deferral path`: where useful not-now work will live.
 
-Bet framing is not a second governance system. It prevents candidate queues
-from becoming invisible backlog commitments.
+Bet framing is not a second governance system. It prevents roadmap candidates
+and options boards from becoming invisible backlog commitments.
 
 ## Reviewed-Mode Preview
 

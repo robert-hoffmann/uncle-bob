@@ -43,6 +43,9 @@ No insertions, splits, reroutes, or deferrals yet.
   the discovery.
 - Promote closeout-driven next-route changes into this roadmap before closing
   the sprint.
+- Keep product-level future-wave options in root `options.md`; keep
+  initiative-local possible insertions in local `options.md` until promoted,
+  moved, rejected, or removed.
 
 ## Update Rules
 

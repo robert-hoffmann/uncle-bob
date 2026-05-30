@@ -5,7 +5,7 @@ This guide summarizes the portable `ub-workflow` operating model.
 ## Model
 
 ```text
-Product Vision -> Outcome Waves -> Initiatives -> Discoveries -> Sprints
+Product Vision -> Product Options -> Outcome Waves -> Initiatives -> Discoveries -> Sprints
 ```
 
 ## WIP
@@ -26,10 +26,22 @@ reroute.
 7. Close with evidence, outcome and learning review, Forecast Delta,
    mini-retro, and next action.
 
-## No Backlog
+## Options Boards
 
-Future work lives in candidate queues or dated source packs. Promote, park, or
-remove stale candidates instead of accumulating a global backlog.
+Future work may live in root or initiative-local options boards before
+commitment. Options are ordered by document order within horizon lanes, but
+they are not delivery commitments, status ledgers, or execution queues.
+
+Remove an option after it is promoted, rejected, merged, or completed and the
+receiving artifact owns the durable trace. Do not maintain a `Done` lane in
+options boards.
+
+Run `scripts/check_workflow_options.py` during wave activation, initiative
+closeout, terminal audit, option promotion, and sprint preview from an option.
+
+Structural workflow changes that affect artifact ownership, lifecycle gates,
+scaffold output, transition policy, or recovery context need a compact
+accepted workflow-improvement decision record.
 
 ## Source Routing
 

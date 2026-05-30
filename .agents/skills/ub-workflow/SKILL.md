@@ -25,7 +25,7 @@ chooses another root.
 The normalized model is product-agile hybrid:
 
 ```text
-Product Vision -> Outcome Waves -> Initiatives -> Discoveries -> Sprints
+Product Vision -> Product Options -> Outcome Waves -> Initiatives -> Discoveries -> Sprints
 ```
 
 The model combines:
@@ -35,8 +35,8 @@ The model combines:
    initiatives carry current outcomes;
 3. Scrum-like sprint execution: one sprint goal, inspect/adapt, and explicit
    start approval when reviewed mode is active;
-4. Kanban-style flow controls: explicit policies, WIP limits, feedback loops,
-   and stale-candidate revalidation;
+4. Kanban-style flow controls: explicit policies, WIP limits, pre-commitment
+   options, feedback loops, and stale-candidate revalidation;
 5. Shape Up influence: lightweight bet framing, appetite, circuit breakers,
    and no backlog sludge;
 6. appetite-boxed forecast calibration: candidate counts are forecasts, and
@@ -51,6 +51,7 @@ PROJECT_ROOT/
   .ub-workflows/
     AGENTS.md
     vision.md
+    options.md
     status.md
     WORKFLOW_ATLAS.md
     SOURCE_PACK_ATLAS.md
@@ -71,6 +72,7 @@ PROJECT_ROOT/
           .gitkeep
           iNN-initiative-slug/
             initiative.md
+            options.md
             roadmap.md
             index.md
             discoveries/
@@ -105,8 +107,8 @@ recovered without unrelated expansion:
 1. direct bounded work: a small single-session change with no durable planning
    surface needed;
 2. wave/initiative workflow: multi-session, staged, risky, product-shaping,
-   or cross-cutting work that needs discovery, candidate queues, sprints,
-   closeouts, and resumable evidence.
+   or cross-cutting work that needs options boards, discovery, roadmaps,
+   sprints, closeouts, and resumable evidence.
 
 Promote lanes when the current lane no longer provides enough durable surface
 to finish and prove the accepted objective.
@@ -118,34 +120,55 @@ Record the promotion reason in the artifact that now owns the work.
 2. Keep repository overlays thin: project facts, current pointers, local
    validation commands, domain boundaries, and repository-specific constraints.
 3. `vision.md` owns the adaptable product north star.
-4. `status.md` owns current product posture, wave sequencing, active pointers,
+4. Root `options.md` owns curated product-level, future-wave, and
+   unknown-owner options before commitment. It is not a backlog ledger,
+   completion history, or execution authorization surface.
+5. `status.md` owns current product posture, wave sequencing, active pointers,
    blockers, WIP state, candidate tracks, retained-context routes, and next
    allowed action.
-5. `SOURCE_ATLAS.md` owns project-root source routing. Bootstrap seeds it with
+6. `SOURCE_ATLAS.md` owns project-root source routing. Bootstrap seeds it with
    a one-time scan; later updates are event-based when source boundaries move.
-6. Root `AGENTS.md` owns the local agent overlay. Bootstrap creates or patches
+7. Root `AGENTS.md` owns the local agent overlay. Bootstrap creates or patches
    only a small managed workflow-routing section.
-7. A workflow-root guide, split product/live-state startup files, and a root
+8. A workflow-root guide, split product/live-state startup files, and a root
    specs lane are not canonical workflow surfaces.
-8. Outcome waves are adaptive product slices; they may split, merge, grow, or
+9. Outcome waves are adaptive product slices; they may split, merge, grow, or
    shrink through reviewed discovery.
-9. Initiatives are thematic wave-local bets; they may pause and resume.
-10. Discoveries are normal upstream steering work, not exceptional ceremony.
-11. Discoveries and sprint previews record user or operator evidence status as
+10. Initiatives are thematic wave-local bets; they may pause and resume.
+11. Initiative-local `options.md` owns possible insertions before that
+    initiative closes. Product-level or later-wave options move to root
+    `options.md`.
+12. Discoveries are normal upstream steering work, not exceptional ceremony.
+13. Discoveries and sprint previews record user or operator evidence status as
     `used`, `not triggered`, or `deferred` so technical work still states
     whether real-user or operator feedback shaped the decision.
-12. Sprints are delivery slices pulled from accepted discovery or a reviewed
+14. Sprints are delivery slices pulled from accepted discovery or a reviewed
     sprint preview.
-13. Default WIP is constrained dual-track: one active delivery sprint and one
+15. Default WIP is constrained dual-track: one active delivery sprint and one
     active discovery per active initiative; wave discovery is active only for
     activation, transition, or reroute.
-14. Future work lives in wave or initiative candidate queues, or in dated
-    source packs. Do not create a global backlog.
-15. Revalidate candidates on touch: any candidate not prepared from current
+16. Future work may live in root or initiative-local options boards before
+    commitment. Options are ordered by document order within horizon lanes, but
+    are not delivery commitments, status ledgers, or execution queues.
+17. Remove an option after it is promoted, rejected, merged, or completed and
+    the receiving artifact owns the durable trace. Do not maintain a `Done`
+    lane in options boards.
+18. Before activating a new wave or initiative, review root options and
+    unresolved local options from the closing initiative.
+19. Before closing an initiative, promote, move, reject, or remove every local
+    option. Do not archive completed cards in the options board itself.
+20. Run options validation at wave or initiative transition, option promotion,
+    initiative closeout, terminal audit, and when a sprint preview is pulled
+    from an option.
+21. Reusable workflow-system changes that affect artifact ownership,
+    lifecycle gates, scaffold output, transition policy, or recovery context
+    require a compact workflow-improvement discovery or equivalent accepted
+    decision record.
+22. Revalidate candidates on touch: any candidate not prepared from current
     evidence must pass fresh discovery or preview before execution. Use
     discovery when route-changing uncertainty exists; use reviewed preview
     only when a registered candidate is being freshly revalidated for start.
-16. Discovery Triage is a fail-closed Routing Preflight, not a preview
+23. Discovery Triage is a fail-closed Routing Preflight, not a preview
     appendix. Before choosing a reviewed preview, record trigger categories and
     one outcome: `preview_ok`, `discovery_required`,
     `operator_decision_needed`, or `not_triggered`. Trigger categories include
@@ -156,66 +179,66 @@ Record the promotion reason in the artifact that now owns the work.
     or implementation path, record `discovery_required`; `preview_ok` is valid
     only when the route is already decided and trigger evidence cannot change
     those decisions. Use `not_triggered` only with a concrete reason.
-17. Discovery-driven sequence changes must be promoted into the owning
+24. Discovery-driven sequence changes must be promoted into the owning
     `roadmap.md` before acceptance; closeout-driven next-route changes must be
     promoted before sprint closeout.
-18. Each wave and initiative records qualitative Outcome Signals for product
+25. Each wave and initiative records qualitative Outcome Signals for product
     or user value, delivery flow, quality or stability, and context or evidence
     cost. These are routing signals, not a metrics ledger.
-19. Each initiative and sprint records lightweight bet framing: appetite,
+26. Each initiative and sprint records lightweight bet framing: appetite,
     success evidence, circuit breaker, non-goals, and deferral path.
-20. Waves and initiatives use Appetite-Boxed forecasting by default: forecast
+27. Waves and initiatives use Appetite-Boxed forecasting by default: forecast
     counts are not commitments, sequence expansion is not automatic
     adaptation, and adding work requires the agent to present options,
     tradeoffs, and a recommended path for explicit operator decision.
-21. Wave and initiative charters record Forecast And Appetite; roadmaps record
+28. Wave and initiative charters record Forecast And Appetite; roadmaps record
     Forecast Control; discoveries and reviewed previews record Forecast Impact
     when they change sequence.
-22. Sprint previews record Product Increment Contribution as `direct`,
+29. Sprint previews record Product Increment Contribution as `direct`,
     `enabling`, or `audit`; enabling sprints must name the visible increment
     they unblock and why a direct slice is not viable.
-23. Two consecutive enabling or prerequisite sprints trigger a route review:
+30. Two consecutive enabling or prerequisite sprints trigger a route review:
     propose shipping a vertical proof, cutting/deferring scope, rerouting, or
     explicitly buying more enabling work.
-24. Major capability candidates decompose prerequisite risks and the first
+31. Major capability candidates decompose prerequisite risks and the first
     usable product increment before acceptance.
-25. In reviewed mode, a request to move on opens a preview only; execution
+32. In reviewed mode, a request to move on opens a preview only; execution
     starts only after a later explicit approval.
-26. New sprint packs include `decision-log.md`, `closeout.md`, and
+33. New sprint packs include `decision-log.md`, `closeout.md`, and
     `evidence/index.md`.
-27. `evidence/index.md` is the T4 claim-to-proof router. It records validated
+34. `evidence/index.md` is the T4 claim-to-proof router. It records validated
     claims, evidence files, required objective gates, optional or
     not-triggered gates, redaction posture, promotion targets, and read policy
     without becoming a narrative closeout.
-28. Generated runtime state under sprint evidence (any
+35. Generated runtime state under sprint evidence (any
     project-specific scratch directory) is local scratch by default.
     Commit only reviewed no-secret evidence files or an explicitly
     approved export.
-29. Sprint closeout includes a required outcome and learning review with four
+36. Sprint closeout includes a required outcome and learning review with four
     prompts: what did this sprint achieve, how did it make the project better,
     what could have been done better, and whether the learning changes the
     next route, stays local, or suggests a workflow improvement.
-30. Sprint closeout records Forecast Delta: planned versus actual, hidden
+37. Sprint closeout records Forecast Delta: planned versus actual, hidden
     prerequisite discovered, remaining forecast impact, and whether roadmap,
     index, or status were updated.
-31. Material closeout claims must be backed by `evidence/index.md`. Required
+38. Material closeout claims must be backed by `evidence/index.md`. Required
     objective proof cannot be deferred while closing the original objective as
     passed; missing or failing required proof keeps the sprint active or
     blocked until the operator explicitly changes scope or the proof passes.
-32. Sprint closeout includes a focused mini-retro: process friction, evidence
+39. Sprint closeout includes a focused mini-retro: process friction, evidence
     cost, context cost, decision latency, workflow adjustment if needed, and a
     retro evidence check covering objective signal, controllability, and
     repeated friction.
-33. Repeated or structural workflow friction is promoted into this skill;
+40. Repeated or structural workflow friction is promoted into this skill;
     one-off repo friction stays local.
-34. Project evolution mode defaults to `forward-only` unless a host records a
+41. Project evolution mode defaults to `forward-only` unless a host records a
     reviewed compatibility-preserving decision.
-35. When the active evolution mode requires forward migration, broad boundary
+42. When the active evolution mode requires forward migration, broad boundary
     changes must include an impact inventory and must update, remove, or
     explicitly defer each affected owned surface before closeout.
-36. Source packs are retained context, not execution authorization, live state,
+43. Source packs are retained context, not execution authorization, live state,
     or backlog.
-37. Trace tokens are owner-only lookup anchors. Use triggered T3 initiative
+44. Trace tokens are owner-only lookup anchors. Use triggered T3 initiative
     `index.md` trace routes before broad workflow search, and do not add trace
     tokens to discoveries, sprint packs, closeouts, decision logs, or evidence
     indexes.
@@ -267,9 +290,10 @@ changes the objective.
   closeout, archive, or completion.
 - `[edge:helper-use]` Read `references/scaffold-helper.md` before using or
   explaining the deterministic helper.
-- `[edge:strict-placeholder-validation]` Read
+- `[edge:strict-placeholder-validation|options-validation]` Read
   `references/placeholder-contract.md` when strict placeholder validation is
-  relevant.
+  relevant. Read `references/validation-and-completion.md` when options-board
+  validation, transition checks, or closeout checks are relevant.
 - `[edge:governance-escalation]` Read `references/governance-bridge.md` only
   when explicit governance mapping is active.
 - `[edge:authoring-conventions]` Read
@@ -280,7 +304,9 @@ changes the objective.
 
 Use `assets/operations-root/` and `assets/initiative-template/` as canonical
 templates. Use `scripts/scaffold_workflow.py` for deterministic bootstrap,
-wave, initiative, discovery, source-pack, sprint, and archive operations.
+wave, initiative, discovery, source-pack, sprint, and archive operations. Use
+`scripts/check_workflow_options.py` for options-board transition, closeout,
+terminal-audit, and stale-card validation.
 
 ## Output Requirements
 

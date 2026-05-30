@@ -11,7 +11,8 @@ A wave is ready when:
    reroute rules;
 2. any activation discovery is accepted;
 3. at least one initiative can be created without relying on chat history;
-4. source-pack routes are explicit when retained research is needed.
+4. root options were reviewed for activation candidates;
+5. source-pack routes are explicit when retained research is needed.
 
 ## Initiative Readiness
 
@@ -23,8 +24,9 @@ An initiative is ready for sprint planning when:
 2. `roadmap.md` has Forecast Control, an adaptive plan, active or next route,
    and revalidation rules;
 3. `index.md` exists as a triggered T3 durable lookup and history surface;
-4. the active or next discovery is accepted or explicitly pending;
-5. WIP state is compatible with the constrained dual-track policy.
+4. `options.md` exists for possible local insertions before closeout;
+5. the active or next discovery is accepted or explicitly pending;
+6. WIP state is compatible with the constrained dual-track policy.
 
 ## Discovery Readiness
 
@@ -40,7 +42,9 @@ A discovery is ready for decision when:
 6. validation expectations are named;
 7. roadmap-changing insertions, splits, reroutes, or deferrals have Forecast
    Impact and have been promoted into the owning `roadmap.md`;
-8. the decision slot is ready for operator acceptance, rejection, or redirect.
+8. option promotions, demotions, or removals are reflected in root or
+   initiative-local `options.md` when relevant;
+9. the decision slot is ready for operator acceptance, rejection, or redirect.
 
 ## Sprint Content Readiness
 
@@ -62,7 +66,9 @@ A discovery is ready for decision when:
    objective proof versus optional, not-triggered, or out-of-scope checks;
 9. user or operator evidence status is `used`, `not triggered`, or `deferred`;
 10. Project Evolution Gate inventory exists when triggered;
-11. placeholders that block execution are resolved.
+11. options-board validation has passed when the sprint is pulled from an
+    option or changes the options route;
+12. placeholders that block execution are resolved.
 
 ## Sprint Start Readiness
 
@@ -101,7 +107,9 @@ A discovery is ready for decision when:
    operator-deferred;
 13. the mini-retro is recorded, including decision latency and retro evidence
     check;
-14. next action is explicit.
+14. local options are promoted, moved, rejected, or removed when the sprint
+    changes initiative closeout posture;
+15. next action is explicit.
 
 If required objective proof is missing, stale, failing, or only shows that a
 non-objective smoke path ran, the sprint does not pass. Continue iterating
@@ -117,11 +125,12 @@ A final audit checks:
 3. bought, parked, cut, and deferred scope is explicit;
 4. evidence and closeouts support claimed outcomes;
 5. broad docs and route maps are current;
-6. candidate queues do not hide required unfinished work;
+6. roadmaps and options boards do not hide required unfinished work;
 7. initiative `index.md` supports lookup of meaningful discoveries, closeouts,
    evidence, and supersession notes;
 8. retained note is ready;
-9. archive readiness is surfaced for human review.
+9. terminal-audit-mode options validation has no required findings;
+10. archive readiness is surfaced for human review.
 
 ## Archive Readiness
 
@@ -130,4 +139,5 @@ Archive only after explicit request and when:
 1. final audit passed;
 2. retained note exists;
 3. initiative roadmap, index, and status reflect completion;
-4. `status.md` no longer points at the initiative as active.
+4. initiative-local options are resolved;
+5. `status.md` no longer points at the initiative as active.
