@@ -221,13 +221,28 @@ Minimum sections:
 8. exact scope;
 9. execution slices;
 10. affected areas;
-11. Project Evolution Gate when triggered;
-12. validation plan;
-13. Live Validation Matrix;
-14. user or operator evidence status;
-15. reviewed-mode start checkpoint when active;
-16. context receipt;
-17. exit criteria.
+11. operational surface preflight when triggered;
+12. Project Evolution Gate when triggered;
+13. validation plan;
+14. Live Validation Matrix;
+15. user or operator evidence status;
+16. reviewed-mode start checkpoint when active;
+17. context receipt;
+18. exit criteria.
+
+Operational surface preflight is triggered when a sprint introduces or changes
+a repo-owned surface that future operators, users, code, tools, agents, or
+integrations may rely on. Operational surfaces include, when present:
+persisted files, caches, logs, queues, databases, generated artifacts,
+configuration, secrets-adjacent state, network endpoints, background jobs,
+scheduled tasks, public API facets, CLI commands, UI routes, plugin extension
+points, telemetry streams, and external integrations. The sprint preview must
+identify the surface owner, lifecycle, visibility, safety policy, validation
+path, and whether an existing inventory, topology, registry, route map, or
+analogous owner document must be updated. If ownership, lifecycle, safety
+policy, validation, or inventory impact is unclear enough to change scope,
+architecture, risk, or acceptance criteria, promote discovery before
+execution.
 
 When `sprint.md` uses words like `smallest`, `narrow`, or `only as needed`,
 the artifact must make clear that they mean the smallest objective-complete

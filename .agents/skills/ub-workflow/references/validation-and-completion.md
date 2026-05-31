@@ -66,9 +66,15 @@ A discovery is ready for decision when:
    objective proof versus optional, not-triggered, or out-of-scope checks;
 9. user or operator evidence status is `used`, `not triggered`, or `deferred`;
 10. Project Evolution Gate inventory exists when triggered;
-11. options-board validation has passed when the sprint is pulled from an
+11. operational surface preflight exists when the sprint introduces or changes
+    a repo-owned operational surface, including owner, lifecycle, visibility,
+    safety policy, validation path, and inventory or topology impact;
+12. unclear operational-surface ownership, lifecycle, safety policy,
+    validation, or inventory impact that may change scope, architecture, risk,
+    or acceptance criteria has been promoted to discovery before execution;
+13. options-board validation has passed when the sprint is pulled from an
     option or changes the options route;
-12. placeholders that block execution are resolved.
+14. placeholders that block execution are resolved.
 
 ## Sprint Start Readiness
 

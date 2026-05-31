@@ -80,6 +80,23 @@ they mean the smallest objective-complete vertical slice. Every named owned
 surface, required evidence gate, and exit criterion remains in scope unless
 the operator explicitly changes the objective.
 
+## Operational Surface Preflight
+
+- Triggered: Replace with `yes` or `no`.
+- Surfaces: Replace with repo-owned operational surfaces introduced or changed,
+  or `none`.
+- Owner and lifecycle: Replace with owner module/artifact and lifecycle, or
+  `not triggered`.
+- Visibility and safety: Replace with user/operator/API visibility plus safety,
+  secrecy, policy, or authority rules, or `not triggered`.
+- Inventory impact: Replace with inventory, topology, registry, route map, or
+  analogous owner document to update, or `none`.
+- Validation path: Replace with tests, checks, live gates, or evidence proving
+  the surface, or `not triggered`.
+- Promotion rule: If ownership, lifecycle, safety policy, validation, or
+  inventory impact may change scope, architecture, risk, or acceptance
+  criteria, promote discovery before execution.
+
 ## Execution Slices
 
 1. Replace with slice objective, acceptance, verification, dependencies, and likely touched areas.

@@ -182,63 +182,68 @@ Record the promotion reason in the artifact that now owns the work.
 24. Discovery-driven sequence changes must be promoted into the owning
     `roadmap.md` before acceptance; closeout-driven next-route changes must be
     promoted before sprint closeout.
-25. Each wave and initiative records qualitative Outcome Signals for product
+25. Sprint previews identify repo-owned operational surfaces when triggered:
+    owner, lifecycle, visibility, safety policy, validation path, and
+    inventory/topology/registry/route-map impact. If uncertainty about those
+    facts may change scope, architecture, risk, or acceptance criteria,
+    promote discovery before execution.
+26. Each wave and initiative records qualitative Outcome Signals for product
     or user value, delivery flow, quality or stability, and context or evidence
     cost. These are routing signals, not a metrics ledger.
-26. Each initiative and sprint records lightweight bet framing: appetite,
+27. Each initiative and sprint records lightweight bet framing: appetite,
     success evidence, circuit breaker, non-goals, and deferral path.
-27. Waves and initiatives use Appetite-Boxed forecasting by default: forecast
+28. Waves and initiatives use Appetite-Boxed forecasting by default: forecast
     counts are not commitments, sequence expansion is not automatic
     adaptation, and adding work requires the agent to present options,
     tradeoffs, and a recommended path for explicit operator decision.
-28. Wave and initiative charters record Forecast And Appetite; roadmaps record
+29. Wave and initiative charters record Forecast And Appetite; roadmaps record
     Forecast Control; discoveries and reviewed previews record Forecast Impact
     when they change sequence.
-29. Sprint previews record Product Increment Contribution as `direct`,
+30. Sprint previews record Product Increment Contribution as `direct`,
     `enabling`, or `audit`; enabling sprints must name the visible increment
     they unblock and why a direct slice is not viable.
-30. Two consecutive enabling or prerequisite sprints trigger a route review:
+31. Two consecutive enabling or prerequisite sprints trigger a route review:
     propose shipping a vertical proof, cutting/deferring scope, rerouting, or
     explicitly buying more enabling work.
-31. Major capability candidates decompose prerequisite risks and the first
+32. Major capability candidates decompose prerequisite risks and the first
     usable product increment before acceptance.
-32. In reviewed mode, a request to move on opens a preview only; execution
+33. In reviewed mode, a request to move on opens a preview only; execution
     starts only after a later explicit approval.
-33. New sprint packs include `decision-log.md`, `closeout.md`, and
+34. New sprint packs include `decision-log.md`, `closeout.md`, and
     `evidence/index.md`.
-34. `evidence/index.md` is the T4 claim-to-proof router. It records validated
+35. `evidence/index.md` is the T4 claim-to-proof router. It records validated
     claims, evidence files, required objective gates, optional or
     not-triggered gates, redaction posture, promotion targets, and read policy
     without becoming a narrative closeout.
-35. Generated runtime state under sprint evidence (any
+36. Generated runtime state under sprint evidence (any
     project-specific scratch directory) is local scratch by default.
     Commit only reviewed no-secret evidence files or an explicitly
     approved export.
-36. Sprint closeout includes a required outcome and learning review with four
+37. Sprint closeout includes a required outcome and learning review with four
     prompts: what did this sprint achieve, how did it make the project better,
     what could have been done better, and whether the learning changes the
     next route, stays local, or suggests a workflow improvement.
-37. Sprint closeout records Forecast Delta: planned versus actual, hidden
+38. Sprint closeout records Forecast Delta: planned versus actual, hidden
     prerequisite discovered, remaining forecast impact, and whether roadmap,
     index, or status were updated.
-38. Material closeout claims must be backed by `evidence/index.md`. Required
+39. Material closeout claims must be backed by `evidence/index.md`. Required
     objective proof cannot be deferred while closing the original objective as
     passed; missing or failing required proof keeps the sprint active or
     blocked until the operator explicitly changes scope or the proof passes.
-39. Sprint closeout includes a focused mini-retro: process friction, evidence
+40. Sprint closeout includes a focused mini-retro: process friction, evidence
     cost, context cost, decision latency, workflow adjustment if needed, and a
     retro evidence check covering objective signal, controllability, and
     repeated friction.
-40. Repeated or structural workflow friction is promoted into this skill;
+41. Repeated or structural workflow friction is promoted into this skill;
     one-off repo friction stays local.
-41. Project evolution mode defaults to `forward-only` unless a host records a
+42. Project evolution mode defaults to `forward-only` unless a host records a
     reviewed compatibility-preserving decision.
-42. When the active evolution mode requires forward migration, broad boundary
+43. When the active evolution mode requires forward migration, broad boundary
     changes must include an impact inventory and must update, remove, or
     explicitly defer each affected owned surface before closeout.
-43. Source packs are retained context, not execution authorization, live state,
+44. Source packs are retained context, not execution authorization, live state,
     or backlog.
-44. Trace tokens are owner-only lookup anchors. Use triggered T3 initiative
+45. Trace tokens are owner-only lookup anchors. Use triggered T3 initiative
     `index.md` trace routes before broad workflow search, and do not add trace
     tokens to discoveries, sprint packs, closeouts, decision logs, or evidence
     indexes.
