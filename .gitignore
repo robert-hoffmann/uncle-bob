@@ -14,9 +14,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Local tmp scratch
+# Local scratch and workflow state
 /tmp
-/.ub-workflows/**
+/.ub-workflows/
 
 # Node/VitePress artifacts
 /dist
