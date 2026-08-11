@@ -41,6 +41,8 @@ on.
   container queries, accessibility, and progressive enhancement.
 - [UB Tailwind](./ub-tailwind): Tailwind setup, CSS-first configuration,
   framework recipes, tokens, and migration guardrails.
+- [UB Rust](./ub-rust): modern Rust, edition and MSRV truth, ownership-first
+  APIs, structured errors, bounded unsafe, and lint policy.
 
 ## References And Progressive Disclosure
 

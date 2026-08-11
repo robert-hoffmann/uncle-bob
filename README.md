@@ -281,6 +281,7 @@ core stack has already shaped the work.
 | ub-vuejs          | Vue workflow for modern SFC authoring, strict TypeScript, current reactivity patterns, and hydration-aware component design. |
 | ub-nuxt           | Nuxt workflow for app-structure detection, runtime/rendering choices, modern framework-native patterns, and migration away from legacy layouts. |
 | ub-tailwind       | Tailwind workflow for environment detection, CSS-first setup, modern directives, upgrade-safe migration, and framework-specific integration. |
+| ub-rust           | Rust workflow for edition and MSRV detection, ownership-first APIs, structured errors, bounded unsafe, and lint-policy validation. |
 
 | Agent             | Description                                                                          |
 | ----------------- | ------------------------------------------------------------------------------------ |

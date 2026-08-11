@@ -1,0 +1,28 @@
+# UB Rust starter lint profile.
+# Merge material for Cargo.toml; not a standalone config file.
+#
+# Workspaces: put these tables under [workspace.lints.rust] and
+# [workspace.lints.clippy] in the root manifest, then add
+# `[lints] workspace = true` to each member crate.
+# Single crates: use them as [lints.rust] and [lints.clippy] directly.
+#
+# Starter only: adapt levels to repo truth before enforcing in CI.
+
+[lints.rust]
+# Keep idiom migration lints visible; priority -1 lets specific
+# lints below override members of this group.
+rust-2018-idioms = { level = "warn", priority = -1 }
+unreachable_pub = "warn"
+unused_must_use = "warn"
+
+[lints.clippy]
+# Baseline correctness/style/complexity/perf groups at warn; specific
+# lints below override members of the groups.
+all = { level = "warn", priority = -1 }
+# High-signal additions beyond the default groups.
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+# Production-path discipline; relax in tests with scoped, justified
+# expect/allow attributes instead of removing the lint.
+unwrap_used = "warn"

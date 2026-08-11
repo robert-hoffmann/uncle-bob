@@ -138,6 +138,10 @@ export default withMermaid({
             text : "UB Tailwind",
             link : "/skills/ub-tailwind",
           },
+          {
+            text : "UB Rust",
+            link : "/skills/ub-rust",
+          },
         ],
       },
       {
