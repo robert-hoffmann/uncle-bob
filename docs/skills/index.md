@@ -41,6 +41,8 @@ on.
   container queries, accessibility, and progressive enhancement.
 - [UB Tailwind](./ub-tailwind): Tailwind setup, CSS-first configuration,
   framework recipes, tokens, and migration guardrails.
+- [UB Go](./ub-go): modern Go, module truth, small interfaces, generics
+  discipline, wrapped errors, structured concurrency, and lint baselines.
 
 ## References And Progressive Disclosure
 
