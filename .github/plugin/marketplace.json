@@ -12,7 +12,7 @@
   "plugins": [
     {
       "name": "uncle-bob",
-      "description": "11 domain skills (workflow, quality, authoring, governance, customizations, CSS, Tailwind, TypeScript, Python, Vue, Nuxt) and 1 custom agent (teacher).",
+      "description": "12 domain skills (workflow, quality, authoring, governance, customizations, CSS, Tailwind, TypeScript, Python, Vue, Nuxt, Go) and 1 custom agent (teacher).",
       "version": "1.0.0",
       "author": {
         "name": "robert-hoffmann",

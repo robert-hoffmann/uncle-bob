@@ -1,0 +1,34 @@
+# UB Go starter profile for golangci-lint.
+# Starter only: adapt enabled linters, exclusions, and settings to repo truth.
+# Requires a golangci-lint major version that uses this config schema
+# (declared by the `version` key below); see
+# references/golangci-config-resolution.md in the ub-go skill.
+version: "2"
+
+linters:
+  # `standard` enables the curated default set (errcheck, govet, ineffassign,
+  # staticcheck, unused). Additions below are high-signal, low-noise picks.
+  default: standard
+  enable:
+    - misspell
+    - nolintlint
+    - revive
+    - unconvert
+    - unparam
+  settings:
+    nolintlint:
+      # Inline suppressions must say which linter and why.
+      require-explanation: true
+      require-specific: true
+  exclusions:
+    # Keep lint noise out of generated code; extend paths to repo truth.
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
