@@ -3,6 +3,7 @@ mcp.json
 
 /.agents/skills/*
 !/.agents/skills/ub-*
+!/.agents/skills/README.md
 
 /.github/agents/*
 !/.github/agents/ub-*

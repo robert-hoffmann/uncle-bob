@@ -66,6 +66,21 @@ test("a missing sidebar route fails even with whitespace before the colon", (t) 
   assert.match(result.stderr, /sidebar\/nav link `\/skills\/retired` has no matching doc page/);
 });
 
+test("the collection README validates links relative to the skills directory", (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "ub-docs-sync-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  writeProject(root, "/skills/ub-example");
+  fs.writeFileSync(path.join(root, ".agents/skills/README.md"), "[Setup](ub-example/setup.md)\n");
+
+  const missing = spawnSync(process.execPath, [script], { cwd: root, encoding: "utf8" });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /ub-example\/setup\.md/);
+
+  fs.writeFileSync(path.join(root, ".agents/skills/ub-example/setup.md"), "# Setup\n");
+  const valid = spawnSync(process.execPath, [script], { cwd: root, encoding: "utf8" });
+  assert.equal(valid.status, 0, valid.stdout + valid.stderr);
+});
+
 test("literal Pages base is valid and a wrong base is rejected", (t) => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), "ub-docs-sync-"));
   t.after(() => fs.rmSync(root, { recursive: true, force: true }));

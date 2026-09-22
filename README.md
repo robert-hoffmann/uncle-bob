@@ -66,6 +66,12 @@ The plugin includes `.github/agents/ub-teacher.agent.md`. The skills CLI install
 skills; it does not promise to install this Copilot custom agent. Other hosts
 need their own agent-profile format. See the [installation guide](docs/install.md).
 
+Optional documentation and column-alignment conventions can be enabled in your
+project's root `AGENTS.md`. Formatter configuration changes are separately
+configurable. Keep the [setup README and example](.agents/skills/README.md) beside
+manually copied skills. It is documentation for the installer; the payload
+contains no `AGENTS.md` that could activate project instructions accidentally.
+
 ## Updating from the larger catalog
 
 `ub-workflow` and `ub-governance` are retired. Use the native host planner and
@@ -99,6 +105,8 @@ documentation links. They do not attempt to infer test quality from test names
 or assertion spellings. See [the simplification record](maintenance/simplification/README.md)
 for dated research and review calibration, and [the results](maintenance/simplification/RESULTS.md)
 for the bounded pilot, installation checks, and their limitations.
+The [optional conventions record](maintenance/project-conventions/README.md)
+documents the later documentation/alignment settings and their focused Astra checks.
 
 ## License
 

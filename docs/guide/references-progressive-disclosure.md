@@ -9,6 +9,11 @@ knowledge, while a local type annotation may not. Python Ruff scaffolding matter
 when configuration is requested, not every time a Python file changes. Authoring
 script resources matters when packaging a script, not every metadata edit.
 
+Project instructions can also enable conditional guidance. For source edits and
+reviews, `ub-quality` reads its documentation and alignment guides only when the
+corresponding project convention is enabled or explicitly requested. Enabling
+documentation alone does not load alignment. See [project setup](../install.md#project-conventions).
+
 References are conditional detail, not a reading checklist. Sibling skills are
 independent capabilities, not a mandatory chain. This reduces irrelevant context
 while retaining the guidance needed for difficult cases.

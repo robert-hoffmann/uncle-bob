@@ -1,6 +1,6 @@
 ---
 name: ub-quality
-description: Review code quality, simplify designs, and choose meaningful validation. Use for implementation tradeoffs, refactoring, maintainability reviews, and test quality; combine with relevant language or framework guidance.
+description: Review code quality, simplify designs, choose meaningful validation, and apply project documentation or alignment conventions. Use for implementation tradeoffs, refactoring, maintainability, and test reviews.
 ---
 
 # UB Quality
@@ -8,6 +8,25 @@ description: Review code quality, simplify designs, and choose meaningful valida
 Keep changes correct, understandable, and proportionate to the problem. Inspect
 the affected behavior, callers, project conventions, and existing checks before
 choosing an approach.
+
+## Project conventions
+
+Read settings from applicable project instructions, usually the root `AGENTS.md`.
+For source-code edits or reviews in their scope:
+
+- `Documentation: explicit` enables [Documentation](references/documentation.md).
+- `Alignment: columns` enables [Column alignment](references/alignment.md).
+
+`Alignment tooling: preserve` is the default. `propose` requests setup-specific
+options before tooling changes; `adapt` authorizes scoped adjustments. These
+modes apply only when column alignment is enabled; the guide defines their scope.
+
+Read the enabled guides before working on affected code. Enabled conventions
+are project requirements, not suggestions; check them in the resulting diff.
+Absent settings, `Documentation: standard`, and `Alignment: project` use the
+baseline below without loading these optional guides. Follow applicable scope
+overrides and explicit user instructions. An option does not authorize unrelated
+cleanup.
 
 ## Engineering judgment
 
@@ -20,9 +39,10 @@ choosing an approach.
 - Preserve public behavior and compatibility unless the task changes them.
   Implement against supported project versions; verify uncertain or changing
   API details in official documentation instead of prescribing upgrades.
-- Follow the project's formatter, linter, and local conventions. Keep diffs
-  focused; do not impose alignment, fold markers, file-size quotas, or a new
-  style on unrelated code.
+- Follow the project's formatter, linter, and local conventions, including
+  explicitly enabled alignment. Resolve tooling conflicts as described in the
+  enabled guide. Keep diffs focused; avoid unsolicited style changes, fold
+  markers, and file-size quotas.
 - Let names and types explain mechanics. Document contracts, domain rules,
   invariants, and non-obvious rationale. Keep meaningful TODOs; remove resolved
   notes without treating comment tags as authorization or proof of completion.

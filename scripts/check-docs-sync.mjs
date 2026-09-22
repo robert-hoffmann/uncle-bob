@@ -68,6 +68,7 @@ function getMarkdownFiles() {
   const candidates = [
     "AGENTS.md",
     "README.md",
+    ".agents/skills/README.md",
     ".github/workflows/README.md",
     ...walk("docs").filter((file) => file.endsWith(".md")),
   ];
