@@ -11,7 +11,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 def load_repo_integrity_module():
-    spec = importlib.util.spec_from_file_location("ub_governance_repo_integrity", SCRIPT_DIR / "_repo_integrity.py")
+    spec = importlib.util.spec_from_file_location("ub_repo_integrity", SCRIPT_DIR / "_repo_integrity.py")
     if spec is None or spec.loader is None:
         raise ImportError("Unable to load _repo_integrity.py")
     module = importlib.util.module_from_spec(spec)
@@ -22,7 +22,7 @@ def load_repo_integrity_module():
 REPO_INTEGRITY = load_repo_integrity_module()
 collect_skill_names = REPO_INTEGRITY.collect_skill_names
 parse_frontmatter = REPO_INTEGRITY.parse_frontmatter
-unresolved_local_reference_targets = REPO_INTEGRITY.unresolved_local_reference_targets
+local_reference_errors = REPO_INTEGRITY.local_reference_errors
 write_payload = REPO_INTEGRITY.write_payload
 
 
@@ -80,8 +80,13 @@ def main() -> int:
                     f"{skill_name}: frontmatter field 'context' must be one of: {allowed_values}"
                 )
 
-        unresolved = unresolved_local_reference_targets(skill_dir, body)
-        errors.extend(f"{skill_name}: unresolved local reference '{target}'" for target in unresolved)
+        for source in sorted(skill_dir.rglob("*.md")):
+            content = body if source == skill_path else source.read_text(encoding="utf-8")
+            label = skill_name if source == skill_path else f"{skill_name}/{source.relative_to(skill_dir)}"
+            errors.extend(
+                f"{label}: {error}"
+                for error in local_reference_errors(skill_dir, source, content)
+            )
 
     payload = {
         "status": "fail" if errors else "pass",

@@ -23,24 +23,8 @@ const STATIC_ASSET_EXTENSIONS = new Set([
 const INSTALL_DOC                    = "docs/install.md";
 const DOCS_AGENTS                    = "docs/AGENTS.md";
 const VITEPRESS_CONFIG               = "docs/.vitepress/config.ts";
-const GENERATED_PATH_REFERENCES      = new Set([
-  "docs/adr/registry.json",
-]);
 const INSTALL_COMMAND                = "npx skills add robert-hoffmann/uncle-bob";
 const PROGRESSIVE_DISCLOSURE_DOC     = "docs/guide/references-progressive-disclosure.md";
-const REQUIRED_SKILL_DOC_SECTIONS    = [
-  "## Core Principles",
-  "## Behavior In Practice",
-  "## Reference Highlights",
-  "## Progressive Disclosure",
-  "## Common Invocation Examples",
-  "## Boundaries",
-  "## Tradeoffs",
-];
-const REQUIRED_SKILL_DEEP_DIVE_LINKS = new Map([
-  ["ub-workflow", "/deep-dives/ub-workflow"],
-  ["ub-governance", "/deep-dives/ub-governance"],
-]);
 const failures                       = [];
 
 function toPosix(filePath) {
@@ -177,10 +161,10 @@ function checkMarkdownLinks() {
 
 function checkSidebarRouteLinks() {
   const content = read(VITEPRESS_CONFIG);
-  const links   = [...content.matchAll(/link:\s*"([^"]+)"/g)].map((match) => match[1]);
+  const links = [...content.matchAll(/\blink\s*:\s*["']([^"']+)["']/g)].map((match) => match[1]);
   for (const link of links) {
     if (!link.startsWith("/")) continue;
-    const candidates = resolveDocsRouteCandidates(link);
+    const candidates = resolveDocsRouteCandidates(sanitizeLinkTarget(link));
     if (!checkPathExistsAny(candidates)) {
       recordFailure(
         `${VITEPRESS_CONFIG}: sidebar/nav link \`${link}\` has no matching doc page (checked: ${candidates.join(", ")}).`,
@@ -208,7 +192,6 @@ function checkExplicitPathCodeReferences() {
   const allowedPrefixes = [
     ".agents/",
     ".github/",
-    ".ub-workflows/",
     "AGENTS.md",
     "README.md",
     "Taskfile.yml",
@@ -231,7 +214,6 @@ function checkExplicitPathCodeReferences() {
       if (/\s/.test(token)) continue;
 
       const cleaned = token.replace(/[),.:;]+$/, "");
-      if (GENERATED_PATH_REFERENCES.has(cleaned)) continue;
       if (!fs.existsSync(path.resolve(ROOT, cleaned))) {
         recordFailure(`${file}: references missing path \`${cleaned}\`.`);
       }
@@ -254,20 +236,11 @@ function checkSkillDocs() {
     if (!docs.includes(`.agents/skills/${skillName}/SKILL.md`)) {
       recordFailure(`${docsPath}: must reference its source skill path.`);
     }
-    for (const section of REQUIRED_SKILL_DOC_SECTIONS) {
-      if (!docs.includes(section)) {
-        recordFailure(`${docsPath}: missing required section \`${section}\`.`);
-      }
-    }
     if (
-      fs.existsSync(path.resolve(ROOT, `.agents/skills/${skillName}/references`)) &&
+      walk(`.agents/skills/${skillName}/references`).length > 0 &&
       !docs.includes(`.agents/skills/${skillName}/references/`)
     ) {
       recordFailure(`${docsPath}: must highlight at least one source reference path.`);
-    }
-    const requiredDeepDive = REQUIRED_SKILL_DEEP_DIVE_LINKS.get(skillName);
-    if (requiredDeepDive && !docs.includes(requiredDeepDive)) {
-      recordFailure(`${docsPath}: missing required deep-dive link \`${requiredDeepDive}\`.`);
     }
     if (!docsIndex.includes(`./${skillName}`)) {
       recordFailure(`docs/skills/index.md: missing catalog link for \`${skillName}\`.`);
@@ -286,18 +259,17 @@ function checkSkillDocs() {
 
 function checkDocsPlatformConfig() {
   const content = read(VITEPRESS_CONFIG);
-  const requiredSnippets = [
-    'const base = "/uncle-bob/";',
-    'outDir     : "../dist"',
-    'srcExclude : [',
-    '"AGENTS.md"',
-    "https://github.com/robert-hoffmann/uncle-bob",
-    "/guide/references-progressive-disclosure",
+  const requiredSettings = [
+    [/(?:\bconst\s+base\s*=|\bbase\s*:)\s*["']\/uncle-bob\/["']/, "Pages base /uncle-bob/"],
+    [/\boutDir\s*:\s*["']\.\.\/dist["']/, "output directory ../dist"],
+    [/\bsrcExclude\s*:\s*\[[^\]]*["']AGENTS\.md["']/s, "exclude docs/AGENTS.md"],
+    [/https:\/\/github\.com\/robert-hoffmann\/uncle-bob/, "repository link"],
+    [/\/guide\/references-progressive-disclosure/, "progressive disclosure guide link"],
   ];
 
-  for (const snippet of requiredSnippets) {
-    if (!content.includes(snippet)) {
-      recordFailure(`${VITEPRESS_CONFIG}: missing required config snippet \`${snippet}\`.`);
+  for (const [pattern, description] of requiredSettings) {
+    if (!pattern.test(content)) {
+      recordFailure(`${VITEPRESS_CONFIG}: missing required setting (${description}).`);
     }
   }
 
@@ -392,9 +364,6 @@ function checkRequiredDocs() {
     PROGRESSIVE_DISCLOSURE_DOC,
     "docs/guide/portability-model.md",
     "docs/skills/index.md",
-    "docs/deep-dives/ub-workflow.md",
-    "docs/deep-dives/ub-governance.md",
-    "docs/deep-dives/workflow-governance.md",
   ];
 
   for (const docsPath of requiredDocs) {

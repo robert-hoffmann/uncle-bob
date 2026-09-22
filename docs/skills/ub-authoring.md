@@ -1,69 +1,26 @@
-# UB Authoring
+# ub-authoring: Create and improve skills
 
-Source: `.agents/skills/ub-authoring/SKILL.md`
+This skill owns all skill work: descriptions, instruction bodies, references,
+scripts, assets, moves, and removal. It preserves useful domain knowledge and
+constraints while cutting redundant instructions and unnecessary reading.
 
-`ub-authoring` shapes reusable, installable skill guidance. It treats skill
-descriptions as routing metadata, keeps reusable guidance portable, and moves
-deeper detail into references instead of bloating the main skill file.
+Activation descriptions should identify the task clearly. Essential constraints
+stay in the body; conditional detail gets a focused reference and a specific
+read condition. Instructions distinguish genuine invariants from choices where
+several implementations are valid. A narrow description edit should remain narrow.
 
-## Core Principles
+“Use `ub-authoring` to improve this skill's routing without expanding its scope.”
+“Package this conversion script as a skill with a tested invocation.”
 
-- Write descriptions for routing, not marketing.
-- Make non-use boundaries explicit when misrouting is likely or costly.
-- Prefer concrete examples and acceptance boundaries over vague advice.
-- Keep `SKILL.md` lean and move deeper reusable guidance into references.
-- Keep shared conventions portable across installed skill payloads.
-- Use shared choice-question UX where path selection matters.
+The resources reference covers executable helpers and output assets: runtime
+requirements, paths relative to the installed package, explicit effects, repeat
+execution, and meaningful success/failure verification. It does not load for
+pure wording changes.
 
-## Behavior In Practice
+Hook or MCP configuration belongs to `ub-customizations`. Calling an existing
+tool from a skill does not itself require integration guidance. Significant
+instruction changes benefit from representative usage cases and independent
+review against outcomes, not a contest for the shortest wording.
 
-- Rewrites descriptions so they behave like activation rules: concrete task
-  triggers, clear owned surfaces, and explicit exclusions when another skill
-  should win.
-- Adds "when not to use" guidance where misrouting would be expensive, such
-  as confusing reusable skill authoring with normal app implementation.
-- Moves deep reusable guidance into targeted references, but keeps the main
-  skill strong enough to work without loading the whole catalog.
-- Favors concrete examples, output expectations, and acceptance boundaries
-  over vague words like "improve" or "handle better".
-- Normalizes naming so skill ids, file names, and generated surfaces are
-  predictable for both humans and routing systems.
-- Reuses the shared choice-question contract for prompts that affect path
-  selection, so users see a short, comparable set of options instead of an
-  open-ended interview.
-- Keeps optional adoption bundles and config-aware scaffolding separate from
-  the core skill contract so installed skills stay portable.
-
-## Reference Highlights
-
-- `.agents/skills/ub-authoring/references/authoring-conventions.md`: routing
-  descriptions, non-use boundaries, output expectations, concrete examples,
-  naming, anti-pattern notes, progressive disclosure, config-aware
-  scaffolding, optional adoption bundles, and shared choice-question behavior.
-
-## Progressive Disclosure
-
-Most authoring tasks only need the main skill. The authoring conventions
-reference becomes important when the work changes shared patterns such as
-description style, routing quality, naming, reusable references, or
-multiple-choice user prompts.
-
-## Common Invocation Examples
-
-- “Use `ub-authoring` to improve this skill description.”
-- “Check whether this guidance belongs in the skill or in repo docs.”
-- “Add non-use boundaries so this skill does not trigger for normal code work.”
-- “Make this reusable reference portable for installed skill users.”
-
-## Boundaries
-
-Do not use it for ordinary app implementation. Use `ub-customizations` when the
-task is building a full skill, hook, MCP config, or bundle.
-
-## Tradeoffs
-
-Strength: improves skill activation quality and keeps reusable guidance
-portable.
-
-Cost: it can expose ambiguity between reusable skill guidance and local
-repository documentation, which may require a deliberate placement decision.
+Source: `.agents/skills/ub-authoring/SKILL.md`.
+Conditional detail: `.agents/skills/ub-authoring/references/resources.md`.

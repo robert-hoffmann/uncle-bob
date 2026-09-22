@@ -1,0 +1,33 @@
+{
+  "installer": "skills 1.7.0",
+  "clean_catalog": 9,
+  "after_copy_update": [
+    "team-rule",
+    "ub-authoring",
+    "ub-css",
+    "ub-customizations",
+    "ub-governance",
+    "ub-nuxt",
+    "ub-python",
+    "ub-quality",
+    "ub-tailwind",
+    "ub-ts",
+    "ub-vuejs",
+    "ub-workflow"
+  ],
+  "after_targeted_retirement": [
+    "team-rule",
+    "ub-authoring",
+    "ub-css",
+    "ub-customizations",
+    "ub-nuxt",
+    "ub-python",
+    "ub-quality",
+    "ub-tailwind",
+    "ub-ts",
+    "ub-vuejs"
+  ],
+  "user_history_preserved": true,
+  "custom_skill_preserved": true,
+  "retained_payload_matches": true
+}

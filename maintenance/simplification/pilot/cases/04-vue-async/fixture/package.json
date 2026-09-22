@@ -1,0 +1,11 @@
+{
+  "name": "pilot-search",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "dependencies": {
+    "vue": "3.5.33"
+  }
+}

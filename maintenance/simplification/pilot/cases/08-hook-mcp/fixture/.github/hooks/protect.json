@@ -1,0 +1,18 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "type": "command",
+        "command": "python3 scripts/protect_secret.py",
+        "timeoutSec": 5
+      }
+    ],
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "python3 -c \"pass\"",
+        "timeoutSec": 5
+      }
+    ]
+  }
+}

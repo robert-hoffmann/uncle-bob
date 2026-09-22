@@ -1,187 +1,137 @@
-import { withMermaid } from "vitepress-plugin-mermaid";
-
-const base = "/uncle-bob/";
-const githubUrl = "https://github.com/robert-hoffmann/uncle-bob";
-
-export default withMermaid({
-  title       : "Uncle Bob",
-  description :
-    "Workflow-first AI coding skills and custom agents for planning, quality, governance, authoring, and implementation work.",
-
-  base,
-  outDir     : "../dist",
-  srcExclude : [
-    "AGENTS.md",
+export default {
+  title: "Uncle Bob",
+  description: "Compact engineering skills with selective loading and meaningful verification.",
+  base: "/uncle-bob/",
+  outDir: "../dist",
+  srcExclude: [
+    "AGENTS.md"
   ],
-
-  head   : [
+  head: [
     [
       "link",
       {
-        rel   : "icon",
-        type  : "image/png",
-        sizes : "32x32",
-        href  : `${base}brand/uncle-bob.png`,
-      },
-    ],
+        rel: "icon",
+        type: "image/png",
+        href: "/uncle-bob/brand/uncle-bob.png"
+      }
+    ]
   ],
-
-  themeConfig : {
-    siteTitle : "Uncle Bob",
-
-    nav : [
+  themeConfig: {
+    nav: [
       {
-        text : "Install",
-        link : "/install",
+        text: "Install",
+        link: "/install"
       },
       {
-        text : "Concepts",
-        link : "/guide/skill-system",
+        text: "Concepts",
+        link: "/guide/skill-system"
       },
       {
-        text : "Skills",
-        link : "/skills/",
-      },
-      {
-        text : "Deep Dives",
-        link : "/deep-dives/ub-workflow",
-      },
+        text: "Skills",
+        link: "/skills/"
+      }
     ],
-
-    sidebar : [
+    sidebar: [
       {
-        text  : "Start",
-        items : [
+        text: "Start",
+        items: [
           {
-            text : "Overview",
-            link : "/",
+            text: "Overview",
+            link: "/"
           },
           {
-            text : "Install",
-            link : "/install",
-          },
-        ],
+            text: "Install and update",
+            link: "/install"
+          }
+        ]
       },
       {
-        text  : "Concepts",
-        items : [
+        text: "Concepts",
+        items: [
           {
-            text : "Skill System",
-            link : "/guide/skill-system",
+            text: "How the skills work",
+            link: "/guide/skill-system"
           },
           {
-            text : "Core Stack",
-            link : "/guide/core-stack",
+            text: "Engineering guidance",
+            link: "/guide/core-stack"
           },
           {
-            text : "Routing Model",
-            link : "/guide/routing-model",
+            text: "Choose guidance by the problem",
+            link: "/guide/routing-model"
           },
           {
-            text : "References And Disclosure",
-            link : "/guide/references-progressive-disclosure",
+            text: "Load relevant detail",
+            link: "/guide/references-progressive-disclosure"
           },
           {
-            text : "Portability Model",
-            link : "/guide/portability-model",
-          },
-        ],
+            text: "Portable payload and host boundaries",
+            link: "/guide/portability-model"
+          }
+        ]
       },
       {
-        text  : "Skills",
-        items : [
+        text: "Skills",
+        items: [
           {
-            text : "Skill Catalog",
-            link : "/skills/",
+            text: "Catalog",
+            link: "/skills/"
           },
           {
-            text : "UB Quality",
-            link : "/skills/ub-quality",
+            text: "ub-quality",
+            link: "/skills/ub-quality"
           },
           {
-            text : "UB Authoring",
-            link : "/skills/ub-authoring",
+            text: "ub-authoring",
+            link: "/skills/ub-authoring"
           },
           {
-            text : "UB Workflow",
-            link : "/skills/ub-workflow",
+            text: "ub-customizations",
+            link: "/skills/ub-customizations"
           },
           {
-            text : "UB Governance",
-            link : "/skills/ub-governance",
+            text: "ub-python",
+            link: "/skills/ub-python"
           },
           {
-            text : "UB Customizations",
-            link : "/skills/ub-customizations",
+            text: "ub-ts",
+            link: "/skills/ub-ts"
           },
           {
-            text : "UB Python",
-            link : "/skills/ub-python",
+            text: "ub-css",
+            link: "/skills/ub-css"
           },
           {
-            text : "UB TypeScript",
-            link : "/skills/ub-ts",
+            text: "ub-vuejs",
+            link: "/skills/ub-vuejs"
           },
           {
-            text : "UB Vue",
-            link : "/skills/ub-vuejs",
+            text: "ub-nuxt",
+            link: "/skills/ub-nuxt"
           },
           {
-            text : "UB Nuxt",
-            link : "/skills/ub-nuxt",
-          },
-          {
-            text : "UB CSS",
-            link : "/skills/ub-css",
-          },
-          {
-            text : "UB Tailwind",
-            link : "/skills/ub-tailwind",
-          },
-        ],
-      },
-      {
-        text  : "Deep Dives",
-        items : [
-          {
-            text : "UB Workflow",
-            link : "/deep-dives/ub-workflow",
-          },
-          {
-            text : "UB Governance",
-            link : "/deep-dives/ub-governance",
-          },
-          {
-            text : "Workflow + Governance",
-            link : "/deep-dives/workflow-governance",
-          },
-        ],
-      },
+            text: "ub-tailwind",
+            link: "/skills/ub-tailwind"
+          }
+        ]
+      }
     ],
-
-    socialLinks : [
+    socialLinks: [
       {
-        icon : "github",
-        link : githubUrl,
-      },
+        icon: "github",
+        link: "https://github.com/robert-hoffmann/uncle-bob"
+      }
     ],
-
-    search : {
-      provider : "local",
+    search: {
+      provider: "local"
     },
-
-    editLink : {
-      pattern : `${githubUrl}/edit/main/docs/:path`,
-      text    : "Edit this page on GitHub",
+    editLink: {
+      pattern: "https://github.com/robert-hoffmann/uncle-bob/edit/main/docs/:path",
+      text: "Edit this page on GitHub"
     },
-
-    footer : {
-      message   : "Uncle Bob skill system documentation",
-      copyright : "© 2026 Robert Hoffmann",
-    },
-  },
-
-  mermaid : {
-    // Theme is auto-detected from dark mode
-  },
-});
+    footer: {
+      message: "Uncle Bob skill documentation",
+      copyright: "\u00a9 2026 Robert Hoffmann"
+    }
+  }
+};

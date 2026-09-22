@@ -1,0 +1,18 @@
+{
+  "servers": {
+    "catalog": {
+      "type": "http",
+      "url": "https://catalog.invalid/mcp",
+      "headers": {
+        "Authorization": "Bearer example-only-not-secret"
+      }
+    },
+    "notes": {
+      "type": "stdio",
+      "command": "python3",
+      "args": [
+        "scripts/notes_server.py"
+      ]
+    }
+  }
+}

@@ -6,7 +6,6 @@ vars:
   UV: uv run
   YAML_TARGETS: >-
     Taskfile.yml .pre-commit-config.yaml .yamllint.yaml .github/workflows/*.yml
-    .agents/skills/ub-governance/references/high-risk-paths.yaml
 
 tasks:
   sync:
@@ -47,10 +46,6 @@ tasks:
     desc: Run skill frontmatter and local-reference integrity check
     cmd: "{{.UV}} python scripts/repo-maintenance/check_skill_schema.py"
 
-  test-governance-integrity:
-    desc: Run governance-surface repo-maintenance checks
-    cmd: "{{.UV}} python scripts/repo-maintenance/check_skill_integrity.py"
-
   test-integrity:
     desc: Run repository integrity baseline checks
     deps:
@@ -59,14 +54,7 @@ tasks:
         test-package-metadata,
         test-repo-paths,
         test-skill-schema,
-        test-governance-integrity,
       ]
-
-  test-governance:
-    desc: Run governance script regression tests
-    cmd: >
-      {{.UV}} python -m unittest discover -s tests/skills/ub-governance -p
-      'test_*.py' -v
 
   test-repo-maintenance:
     desc: Run repo-maintenance script regression tests
@@ -74,11 +62,9 @@ tasks:
       {{.UV}} python -m unittest discover -s tests/repo_maintenance -p
       'test_*.py' -v
 
-  test-workflow:
-    desc: Run workflow scaffold regression tests
-    cmd: >
-      {{.UV}} python -m unittest discover -s tests/skills/ub-workflow -p
-      'test_*.py' -v
+  test-docs-sync:
+    desc: Run documentation link-check regression tests
+    cmd: node --test tests/repo_maintenance/check-docs-sync.test.mjs
 
   docs-sync:
     desc: Run deterministic documentation drift checks
@@ -96,9 +82,8 @@ tasks:
     desc: Run local test checks
     deps:
       - test-integrity
-      - test-governance
       - test-repo-maintenance
-      - test-workflow
+      - test-docs-sync
 
   check:
     desc: Run lint + test (closest local CI parity)

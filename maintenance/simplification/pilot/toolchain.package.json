@@ -1,0 +1,12 @@
+{
+  "name": "uncle-bob-pilot-toolchain",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "typescript": "5.9.3",
+    "vue": "3.5.33",
+    "vite": "5.4.21",
+    "tailwindcss": "4.1.18",
+    "@tailwindcss/vite": "4.1.18"
+  }
+}

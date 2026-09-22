@@ -29,14 +29,8 @@ jobs:
             target: test-repo-paths
           - name: Skill Schema
             target: test-skill-schema
-          - name: Governance Integrity
-            target: test-governance-integrity
-          - name: Governance Regression
-            target: test-governance
           - name: Repo Maintenance Regression
             target: test-repo-maintenance
-          - name: Workflow Regression
-            target: test-workflow
 
     steps:
       - uses: actions/checkout@v5
@@ -58,3 +52,17 @@ jobs:
 
       - name: Run ${{ matrix.target }}
         run: task ${{ matrix.target }}
+
+  docs-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Test documentation link checks
+        run: node --test tests/repo_maintenance/check-docs-sync.test.mjs
+      - run: npm run check:docs-sync
+      - run: npm run docs:build

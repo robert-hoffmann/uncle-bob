@@ -1,0 +1,116 @@
+{
+  "baseline": {
+    "skills": {
+      "ub-authoring": {
+        "entry_words": 467,
+        "markdown_words": 2560,
+        "markdown_files": 2
+      },
+      "ub-css": {
+        "entry_words": 1148,
+        "markdown_words": 1926,
+        "markdown_files": 3
+      },
+      "ub-customizations": {
+        "entry_words": 1677,
+        "markdown_words": 5970,
+        "markdown_files": 7
+      },
+      "ub-governance": {
+        "entry_words": 1372,
+        "markdown_words": 7152,
+        "markdown_files": 18
+      },
+      "ub-nuxt": {
+        "entry_words": 1276,
+        "markdown_words": 2925,
+        "markdown_files": 5
+      },
+      "ub-python": {
+        "entry_words": 2256,
+        "markdown_words": 5147,
+        "markdown_files": 5
+      },
+      "ub-quality": {
+        "entry_words": 1361,
+        "markdown_words": 7073,
+        "markdown_files": 7
+      },
+      "ub-tailwind": {
+        "entry_words": 1121,
+        "markdown_words": 2578,
+        "markdown_files": 4
+      },
+      "ub-ts": {
+        "entry_words": 1393,
+        "markdown_words": 3440,
+        "markdown_files": 5
+      },
+      "ub-vuejs": {
+        "entry_words": 1239,
+        "markdown_words": 2316,
+        "markdown_files": 3
+      },
+      "ub-workflow": {
+        "entry_words": 1960,
+        "markdown_words": 12326,
+        "markdown_files": 20
+      }
+    },
+    "entry_words": 15270,
+    "markdown_words": 53413,
+    "markdown_files": 79
+  },
+  "candidate": {
+    "skills": {
+      "ub-authoring": {
+        "entry_words": 457,
+        "markdown_words": 781,
+        "markdown_files": 2
+      },
+      "ub-css": {
+        "entry_words": 358,
+        "markdown_words": 358,
+        "markdown_files": 1
+      },
+      "ub-customizations": {
+        "entry_words": 281,
+        "markdown_words": 866,
+        "markdown_files": 3
+      },
+      "ub-nuxt": {
+        "entry_words": 355,
+        "markdown_words": 617,
+        "markdown_files": 2
+      },
+      "ub-python": {
+        "entry_words": 360,
+        "markdown_words": 532,
+        "markdown_files": 2
+      },
+      "ub-quality": {
+        "entry_words": 441,
+        "markdown_words": 874,
+        "markdown_files": 2
+      },
+      "ub-tailwind": {
+        "entry_words": 317,
+        "markdown_words": 737,
+        "markdown_files": 3
+      },
+      "ub-ts": {
+        "entry_words": 362,
+        "markdown_words": 833,
+        "markdown_files": 3
+      },
+      "ub-vuejs": {
+        "entry_words": 378,
+        "markdown_words": 378,
+        "markdown_files": 1
+      }
+    },
+    "entry_words": 3309,
+    "markdown_words": 5976,
+    "markdown_files": 19
+  }
+}

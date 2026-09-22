@@ -1,102 +1,49 @@
-# Framework Recipes
+# Tailwind setup by environment
 
-Use this document to choose the correct modern Tailwind setup path for the target runtime.
+Read only when adding or repairing integration. Check installed versions and
+existing plugins first; these are CSS-first setup patterns, not instructions
+to upgrade a project using an older supported integration.
 
-## 1) Standalone HTML (CDN)
+## Vite and Nuxt
 
-Use this path for plain HTML files without a build pipeline.
+Install `tailwindcss` and `@tailwindcss/vite` through the project's package
+manager. Register the plugin once. For a plain Vite app, use its Vite config
+and import the main stylesheet from the app entry point.
 
-### Pattern
+For Nuxt, register the Vite plugin and stylesheet in `nuxt.config`:
 
-- Load Tailwind using the current CDN script pattern.
-- Keep customization minimal and page-local.
-- Avoid build-plugin instructions in this mode.
+```ts
+import tailwindcss from "@tailwindcss/vite";
 
-### Use When
+export default defineNuxtConfig({
+  css: ["~/assets/css/main.css"],
+  vite: {
+    plugins: [tailwindcss()],
+  },
+});
+```
 
-- The user asks for a quick prototype.
-- The project has no `package.json`, Vite, or Nuxt markers.
+Place the stylesheet under the actual app source directory's `assets/css`.
+It contains `@import "tailwindcss";`. Do not also add a Nuxt Tailwind module
+unless that separate integration is intentionally chosen and compatible.
 
-### Guardrails
+For an SFC style block that uses shared utilities or theme context:
 
-- Do not inject Vite/Nuxt setup steps into CDN-only projects.
-- Keep examples simple and avoid migration-heavy build guidance.
+```css
+@reference "../assets/css/main.css";
+```
 
-## 2) Vue + Vite
+Adapt the relative path to the component. If only the default Tailwind theme
+is needed, `@reference "tailwindcss";` can supply that context.
 
-Use this path for Vue projects using Vite bundling.
+## Other build environments
 
-### Pattern
+Use `@tailwindcss/postcss` when integrating with PostCSS or
+`@tailwindcss/cli` for a CLI build. Choose the existing pipeline where possible.
+The browser CDN is useful for prototypes and development; use a build output
+for production delivery.
 
-- Add the Tailwind Vite plugin (`@tailwindcss/vite`).
-- Register the plugin in the Vite config plugin list.
-- Create or update a main stylesheet with `@import "tailwindcss"`.
-- Import that stylesheet from the app entry point.
-- Keep design tokens in `@theme` for maintainability.
-
-### Component-Scoped Styles
-
-If a Vue SFC style block uses `@apply` or `@variant`, add `@reference` to the main stylesheet context.
-
-### Guardrails
-
-- Do not add PostCSS as a default requirement.
-- Do not introduce legacy `@config` or `@plugin` unless compatibility is explicitly required.
-
-## 3) Nuxt
-
-Use this path for Nuxt applications.
-
-### Pattern
-
-Use this exact official sequence for modern Nuxt setup:
-
-1. Install Tailwind module via Nuxt tooling:
-
-   ```bash
-   npx nuxi@latest module add tailwindcss
-   ```
-
-2. Wire the Tailwind Vite plugin in `nuxt.config.ts`:
-
-   ```ts
-   import tailwindcss from "@tailwindcss/vite";
-
-   export default defineNuxtConfig({
-     css: ["~/assets/css/main.css"],
-     vite: {
-       plugins: [tailwindcss()],
-     },
-   });
-   ```
-
-3. Create `app/assets/css/main.css` with:
-
-   ```css
-   @import "tailwindcss";
-   ```
-
-4. Keep token and utility extensions in modern CSS-first style (`@theme`, `@utility`, `@variant`, `@custom-variant`).
-
-### Known Differences vs Vue + Vite
-
-- Nuxt wiring belongs in `nuxt.config.*`, not a standalone Vue `vite.config.*` file.
-- Global CSS registration is done through Nuxt `css` config.
-- Nuxt apps should use app-source stylesheet placement (`app/assets/css/main.css`) with `~/assets/css/main.css` registration.
-
-### Guardrails
-
-- Do not scaffold Vue-only `vite.config.*` plugin wiring for Nuxt projects.
-- Do not present `@nuxtjs/tailwindcss` as the default path for new modern Tailwind Nuxt setup.
-- Do not mix Nuxt and Vue+Vite setup instructions in the same recipe unless compatibility constraints are explicitly requested.
-
-## Quick Environment Detection
-
-Use this order before writing setup instructions:
-
-1. Check project markers (`nuxt.config.*`, `vite.config.*`, `package.json`).
-2. Check existing CSS entrypoints and how global styles are loaded.
-3. Confirm whether the user wants quick prototype mode (CDN) or production app wiring.
-4. For Nuxt, confirm stylesheet placement and registration pair (`app/assets/css/main.css` + `~/assets/css/main.css`).
-
-If signals conflict, ask for clarification instead of merging incompatible setup paths.
+Official sources: [Vite](https://tailwindcss.com/docs/installation/using-vite),
+[Nuxt](https://tailwindcss.com/docs/installation/framework-guides/nuxt),
+[PostCSS](https://tailwindcss.com/docs/installation/using-postcss), and
+[browser CDN](https://tailwindcss.com/docs/installation/play-cdn).

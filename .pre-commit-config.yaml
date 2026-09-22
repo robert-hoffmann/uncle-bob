@@ -18,18 +18,16 @@ repos:
         pass_filenames: false
         always_run: true
 
-      - id: governance-integrity
-        name: Governance integrity checks
+      - id: repository-integrity
+        name: Repository integrity checks
         language: system
-        entry: uv run python scripts/repo-maintenance/check_skill_integrity.py
+        entry: task test-integrity
         pass_filenames: false
         always_run: true
 
-      - id: governance-regression
-        name: Governance script regression tests
+      - id: repository-regression
+        name: Repository maintenance regression tests
         language: system
-        entry: >
-          uv run python -m unittest discover -s tests/skills/ub-governance -p
-          'test_*.py' -v
+        entry: task test-repo-maintenance
         pass_filenames: false
         always_run: true

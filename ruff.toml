@@ -50,10 +50,6 @@ select = [
 
 ignore = [
     "E501",  # line-too-long          — handled by line-length setting
-    "E221",  # multiple spaces before op  — required for separator-column alignment
-    "E241",  # multiple spaces after ','  — required for separator-column alignment
-    "E251",  # spaces around kw default   — required for aligned keyword arguments
-    "E203",  # whitespace before ':'      — required for type-annotation alignment
 ]
 
 # Allow fixing everything that is auto-fixable
@@ -68,23 +64,6 @@ unfixable = []
     "S603",  # subprocess calls are safe in test harness
     "S607",  # partial executable paths OK in tests
 ]
-
-# ── Formatting ────────────────────────────────────────────────────────────────
-#
-# `ruff format` is DISABLED for this project.
-#
-# Reason: our ub-quality standard (formatting-alignment.md) mandates
-# separator-column alignment — e.g.
-#
-#   name  : str      = Field(...)
-#   email : EmailStr
-#   role  : UserRole = UserRole.VIEWER
-#
-# ruff format (Black-based) unconditionally strips extra whitespace and
-# has no configuration flag to preserve column alignment.
-#
-# Use `ruff check --fix` for auto-fixable lint/import issues only.
-# Do NOT run `ruff format` on this project.
 
 # ── isort ────────────────────────────────────────────────────────────────────
 

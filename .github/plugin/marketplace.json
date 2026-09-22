@@ -5,24 +5,22 @@
     "email": "robert-hoffmann@users.noreply.github.com"
   },
   "metadata": {
-    "description": "Workflow-first AI coding skills and custom agents for planning, quality, governance, authoring, and framework-specific implementation work.",
+    "description": "Compact engineering skills for design, verification, skill authoring, host integrations, and framework-specific implementation.",
     "version": "1.0.0",
     "pluginRoot": "."
   },
   "plugins": [
     {
       "name": "uncle-bob",
-      "description": "11 domain skills (workflow, quality, authoring, governance, customizations, CSS, Tailwind, TypeScript, Python, Vue, Nuxt) and 1 custom agent (teacher).",
+      "description": "9 domain skills (quality, authoring, customizations, CSS, Tailwind, TypeScript, Python, Vue, Nuxt) and 1 custom agent (teacher).",
       "version": "1.0.0",
       "author": {
         "name": "robert-hoffmann",
         "url": "https://github.com/robert-hoffmann"
       },
-      "homepage": "https://github.com/robert-hoffmann/itech-agents",
+      "homepage": "https://github.com/robert-hoffmann/uncle-bob",
       "keywords": [
-        "workflow",
         "quality",
-        "governance",
         "typescript",
         "python",
         "vue",
@@ -35,7 +33,7 @@
         "best-practices"
       ],
       "license": "MIT",
-      "repository": "https://github.com/robert-hoffmann/itech-agents",
+      "repository": "https://github.com/robert-hoffmann/uncle-bob",
       "source": "."
     }
   ]

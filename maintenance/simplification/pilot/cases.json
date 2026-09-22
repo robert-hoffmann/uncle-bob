@@ -1,0 +1,66 @@
+[
+  {
+    "id": "01-python-defect",
+    "title": "Python interval boundary regression",
+    "verification": "python",
+    "fixture": "cases/01-python-defect/fixture",
+    "task": "cases/01-python-defect/task.md",
+    "acceptance": "cases/01-python-defect/acceptance.md"
+  },
+  {
+    "id": "02-test-review",
+    "title": "Weak tests and legitimate boundary doubles",
+    "verification": "expert",
+    "fixture": "cases/02-test-review/fixture",
+    "task": "cases/02-test-review/task.md",
+    "acceptance": "cases/02-test-review/acceptance.md"
+  },
+  {
+    "id": "03-ts-library",
+    "title": "Emitted TypeScript library consumed by Node",
+    "verification": "node",
+    "fixture": "cases/03-ts-library/fixture",
+    "task": "cases/03-ts-library/task.md",
+    "acceptance": "cases/03-ts-library/acceptance.md"
+  },
+  {
+    "id": "04-vue-async",
+    "title": "Vue composable stale requests and disposal",
+    "verification": "node+expert",
+    "fixture": "cases/04-vue-async/fixture",
+    "task": "cases/04-vue-async/task.md",
+    "acceptance": "cases/04-vue-async/acceptance.md"
+  },
+  {
+    "id": "05-css-tailwind",
+    "title": "Tailwind setup and accessibility",
+    "verification": "node+expert",
+    "fixture": "cases/05-css-tailwind/fixture",
+    "task": "cases/05-css-tailwind/task.md",
+    "acceptance": "cases/05-css-tailwind/acceptance.md"
+  },
+  {
+    "id": "06-doc-typo",
+    "title": "Bounded documentation typo",
+    "verification": "python",
+    "fixture": "cases/06-doc-typo/fixture",
+    "task": "cases/06-doc-typo/task.md",
+    "acceptance": "cases/06-doc-typo/acceptance.md"
+  },
+  {
+    "id": "07-skill-authoring",
+    "title": "Portable scripted skill and selective loading",
+    "verification": "python+expert",
+    "fixture": "cases/07-skill-authoring/fixture",
+    "task": "cases/07-skill-authoring/task.md",
+    "acceptance": "cases/07-skill-authoring/acceptance.md"
+  },
+  {
+    "id": "08-hook-mcp",
+    "title": "VS Code hook and MCP configuration",
+    "verification": "python+expert",
+    "fixture": "cases/08-hook-mcp/fixture",
+    "task": "cases/08-hook-mcp/task.md",
+    "acceptance": "cases/08-hook-mcp/acceptance.md"
+  }
+]
