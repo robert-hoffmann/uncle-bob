@@ -12,7 +12,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 
 
 def load_repo_integrity_module():
-    spec = importlib.util.spec_from_file_location("ub_governance_repo_integrity", SCRIPT_DIR / "_repo_integrity.py")
+    spec = importlib.util.spec_from_file_location("ub_repo_integrity", SCRIPT_DIR / "_repo_integrity.py")
     if spec is None or spec.loader is None:
         raise ImportError("Unable to load _repo_integrity.py")
     module = importlib.util.module_from_spec(spec)

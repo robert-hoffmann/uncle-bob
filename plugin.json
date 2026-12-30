@@ -1,6 +1,6 @@
 {
   "name": "uncle-bob",
-  "description": "Workflow-first AI coding skills and custom agents for planning, quality, governance, authoring, and framework-specific implementation work.",
+  "description": "Compact engineering skills for design, verification, skill authoring, host integrations, and framework-specific implementation.",
   "version": "1.0.0",
   "skills": ".agents/skills/",
   "agents": ".github/agents/"

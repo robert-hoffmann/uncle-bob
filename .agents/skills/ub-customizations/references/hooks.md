@@ -1,209 +1,37 @@
-# Hooks Reference
+# Hooks
 
-## When to Use Hooks
+Hooks depend on the host's lifecycle and execution environment. Read the
+relevant official documentation before choosing events or copying a schema:
 
-Use hooks when deterministic lifecycle automation is required — behavior that **must run no matter what** before or after specific events. Hooks are for **enforcement**, not guidance.
+- VS Code or Copilot in VS Code: [Agent hooks](https://code.visualstudio.com/docs/agent-customization/hooks).
+- Claude Code: [Hooks reference](https://code.claude.com/docs/en/hooks).
+- Another host: discover its supported mechanism and current official schema;
+  do not assume VS Code or Claude Code compatibility.
 
-**Good use cases:**
+## Contract and scope
 
-- Run Prettier or ESLint after file edits
-- Block destructive shell commands
-- Require approval before infrastructure changes
-- Log every tool invocation
-- Inject project context when sessions start
-- Run tests after code generation
-- Audit trail recording
+Identify configuration discovery and precedence, event payload, working
+directory, runtime, timeout, and exit/output semantics. Distinguish advisory
+checks from behavior intended to block execution. Confirm hooks are enabled in
+the actual host and environment; configuration alone does not establish that a
+control runs or cannot be bypassed.
 
-**Do NOT use hooks for:**
+For VS Code command hooks, structured event input arrives on stdin; do not
+invent environment variables for the payload. Verify the selected event's
+output and blocking semantics in the host reference. Similar event names in
+another host are not proof of identical behavior.
 
-- General style guidance or reusable domain procedures → use a skill or other
-  non-hook customization surface
-- Occasional user-invoked workflows → use skills
-- Domain expertise → use skills
-- External system integration → use MCP
+Use a small command for simple logic and a helper for substantial behavior.
+Parse inputs safely; treat tool arguments, filenames, and event text as data,
+not shell code. Keep protocol output separate from diagnostics. Avoid secret
+logging, broad workspace rewrites, recursive triggering, and running an
+expensive suite on every edit. A shell-command deny-list is not a security
+boundary; rely on actual permissions and sandbox controls for enforcement.
 
-## Hook Events
+## Verification
 
-VS Code supports 8 lifecycle events:
-
-| Event | When It Fires | Common Use |
-| --- | --- | --- |
-| `SessionStart` | Chat session begins | Context injection, environment setup |
-| `UserPromptSubmit` | User sends a message | Prompt transformation, context augmentation |
-| `PreToolUse` | Before a tool executes | Block dangerous tools, require approval |
-| `PostToolUse` | After a tool executes | Lint/format after edits, validation |
-| `PreCompact` | Before context compaction | Save important context |
-| `SubagentStart` | Before a subagent runs | Audit, context injection |
-| `SubagentStop` | After a subagent completes | Validation, logging |
-| `Stop` | Agent completes its turn | Final validation, summary generation |
-
-## File Format
-
-**Location**: `.github/hooks/<event-name>.json` or `.github/hooks/hooks.json` (combined).
-
-### Single-Event Hook
-
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      {
-        "type": "command",
-        "command": "node ./scripts/run-eslint-on-edits.mjs",
-        "timeout": 30
-      }
-    ]
-  }
-}
-```
-
-### Multi-Event Hook
-
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "type": "command",
-        "command": "node ./scripts/emit-session-context.mjs",
-        "timeout": 10
-      }
-    ],
-    "PreToolUse": [
-      {
-        "type": "command",
-        "command": "node ./scripts/block-destructive.mjs",
-        "timeout": 5,
-        "toolNames": ["execute/runInTerminal"]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "type": "command",
-        "command": "node ./scripts/lint-after-edit.mjs",
-        "timeout": 30,
-        "toolNames": ["edit/editFiles", "edit/createFile"]
-      }
-    ]
-  }
-}
-```
-
-### Hook Fields
-
-| Field | Required | Description |
-| --- | --- | --- |
-| `type` | Yes | Always `"command"` for VS Code hooks. |
-| `command` | Yes | Shell command or script path to execute. |
-| `timeout` | No | Max execution time in seconds. Default conservatively (10-30s). |
-| `toolNames` | No | Filter — only fire for specific tool names (PostToolUse, PreToolUse). |
-
-## Example Patterns
-
-### Pattern 1: Lint After Edits
-
-```json
-{
-  "hooks": {
-    "PostToolUse": [
-      {
-        "type": "command",
-        "command": "node ./scripts/run-eslint-on-edits.mjs",
-        "timeout": 30,
-        "toolNames": ["edit/editFiles", "edit/createFile"]
-      }
-    ]
-  }
-}
-```
-
-### Pattern 2: Block Destructive Commands
-
-```json
-{
-  "hooks": {
-    "PreToolUse": [
-      {
-        "type": "command",
-        "command": "node ./scripts/block-destructive.mjs",
-        "timeout": 5,
-        "toolNames": ["execute/runInTerminal"]
-      }
-    ]
-  }
-}
-```
-
-Example `scripts/block-destructive.mjs`:
-
-```js
-const blockedPatterns = /rm -rf|drop table|truncate|format c:|del \/f/i;
-const toolInput = process.env.TOOL_INPUT ?? "";
-
-if (blockedPatterns.test(toolInput)) {
-  console.error(
-    "BLOCKED: Destructive command detected. Requires manual approval.",
-  );
-  process.exit(1);
-}
-```
-
-### Pattern 3: Session Context Injection
-
-```json
-{
-  "hooks": {
-    "SessionStart": [
-      {
-        "type": "command",
-        "command": "node ./scripts/emit-session-context.mjs",
-        "timeout": 10
-      }
-    ]
-  }
-}
-```
-
-### Pattern 4: Test Validation After Generation
-
-```json
-{
-  "hooks": {
-    "Stop": [
-      {
-        "type": "command",
-        "command": "npm test -- --passWithNoTests",
-        "timeout": 60
-      }
-    ]
-  }
-}
-```
-
-## Generation Defaults
-
-- Prefer **small wrapper scripts** over giant inline shell one-liners.
-- Prefer **cross-platform wrapper languages** such as JavaScript, TypeScript,
-  or Python over Bash-specific scripts when the hook is meant to be portable.
-- Set **conservative timeouts** (10-30 seconds for most hooks).
-- Add **comments** about expected stdin/stdout behavior.
-- Make destructive blocks **explicit and reviewable**.
-- For approval hooks, default to **"ask" instead of silent allow** for sensitive operations.
-- Include a **README or inline comments** explaining what each hook does.
-
-## Preview Status Warning
-
-VS Code hook support is simpler than Claude/Gemini hook systems. Treat VS Code hooks as **command-driven lifecycle automation**, not a rich generalized agent framework. Some features (agent-scoped hooks, advanced event data) are in preview and may change.
-
-## Generation Checklist
-
-- [ ] File location: `.github/hooks/` directory
-- [ ] Correct event type chosen for the use case
-- [ ] `type: "command"` specified
-- [ ] Command is small and reviewable
-- [ ] Conservative timeout set
-- [ ] `toolNames` filter applied when hook is tool-specific
-- [ ] Helper commands or scripts are executable and tested
-- [ ] No hardcoded secrets in commands
-- [ ] Destructive blocks are explicit, not silent
-- [ ] Preview features noted where applicable
+Preserve other hooks and scope the new behavior to relevant events or paths.
+Test a matching event, an irrelevant event, and the material command failure or
+timeout case. Verify actual host behavior when it matters whether execution is
+blocked, warned about, or continued. Do not infer this from a helper's exit code
+alone. Report any lifecycle behavior that could not be exercised.

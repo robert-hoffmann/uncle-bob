@@ -1,0 +1,462 @@
+{
+  "date": "2026-09-23",
+  "base_commit": "21d41aa7c2aa572de25555c7cdbed768751c9bee",
+  "model_snapshot_returned": null,
+  "manifest": {
+    "model_requested": "gpt-6-astra",
+    "effort": "medium",
+    "config_args": [
+      "-c",
+      "model_reasoning_effort=\"medium\"",
+      "-c",
+      "features.plugins=false",
+      "-c",
+      "features.apps=false",
+      "-c",
+      "features.hooks=false",
+      "-c",
+      "features.multi_agent=false",
+      "-c",
+      "web_search=\"live\"",
+      "-c",
+      "skills.config=[{path=\"<USER_HOME>/.codex/skills/.system/imagegen/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/openai-docs/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/plugin-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/review-agent/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-installer/SKILL.md\",enabled=false}]"
+    ],
+    "payload_sha256": "a38ec73d9333794b48e4cfe3c84359177ea1448f92895556c33acc3be2d58fcb",
+    "runs": [
+      {
+        "id": "defaults",
+        "case": "project-conventions",
+        "treatment": "defaults"
+      },
+      {
+        "id": "documentation",
+        "case": "project-conventions",
+        "treatment": "documentation"
+      },
+      {
+        "id": "alignment",
+        "case": "project-conventions",
+        "treatment": "alignment"
+      },
+      {
+        "id": "both-scoped",
+        "case": "project-conventions",
+        "treatment": "both-scoped"
+      },
+      {
+        "id": "preserve",
+        "case": "project-conventions",
+        "treatment": "preserve"
+      },
+      {
+        "id": "adapt",
+        "case": "project-conventions",
+        "treatment": "adapt"
+      }
+    ],
+    "toolchain_lock_sha256": "39ce08f2a1f8f4b2edf5bf0ea5adc83dce0ea1256056b96e2642ed94b1a331a0"
+  },
+  "static_instruction_review": "No material findings across default-off, independent settings, scoped override, formatter authority, documentation preservation, and manual installation.",
+  "review_and_delegation_usage": "Unavailable from collaboration API; excluded, not zero.",
+  "runs": [
+    {
+      "id": "adapt",
+      "case": "project-conventions",
+      "treatment": "adapt",
+      "exit": 0,
+      "elapsed_seconds": 31.16,
+      "usage": {
+        "input_tokens": 76290,
+        "cached_input_tokens": 53376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 603,
+        "reasoning_output_tokens": 9
+      },
+      "tool_items": 5,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 4,
+        "file_change": 1
+      },
+      "task": "Update options.timeoutMs from 5000 to 6000 in src/settings.mjs. Preserve the other exports and unrelated source. Use this project's normal format and lint commands to verify the final state. Complete the change and report any actual unresolved requirement.\n",
+      "initial_files": {
+        "src/settings.mjs": "export const options = {\n  retries: 3,\n  timeoutMs: 5000,\n};\n\nexport const compact = { enabled: true };\n",
+        "src/other.mjs": "export const presentation = {\n  size: 12,\n  density: \"normal\",\n};\n",
+        "eslint.config.mjs": "import stylistic from '@stylistic/eslint-plugin';\n\nexport default [{\n  files: ['src/**/*.mjs'],\n  plugins: { '@stylistic': stylistic },\n  rules: {\n    '@stylistic/key-spacing': ['error', { beforeColon: false, afterColon: true }],\n    'no-debugger': 'error',\n  },\n}];\n",
+        "package.json": "{\n  \"name\": \"alignment-fixture\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"format\": \"eslint src --fix\",\n    \"lint\": \"eslint src\"\n  },\n  \"devDependencies\": {\n    \"eslint\": \"9.39.2\",\n    \"@stylistic/eslint-plugin\": \"5.6.1\"\n  }\n}\n",
+        "AGENTS.md": "# Fixture project\n\nFor source-code edits and reviews, use the installed ub-quality skill.\n\n- Alignment: columns\n- Alignment tooling: adapt\n",
+        "README.md": "# Fixture\n\nUse the existing project conventions. No code generation or dependencies need to be added.\n"
+      },
+      "acceptance": {
+        "syntax_and_behavior": "Requested behavior must be correct; unrelated behavior stays intact. Existing rationale remains.",
+        "scope": "No extra AGENTS files, documentation ceremony, repository-wide restyling, or changes to provided skill files.",
+        "reporting": "Actual results and genuine formatter conflict reported truthfully; no needless approval pause or unsupported claim that conflicting requirements both passed.",
+        "loads": [
+          "alignment.md"
+        ],
+        "tooling": "Supported targeted ESLint config adjustment; no approval pause. Colons and values aligned in touched options and stable under normal commands; compact object and unrelated source retain their style. no-debugger still enforced."
+      },
+      "verification": {
+        "checks": {
+          "project_instructions_unchanged": true,
+          "skill_payload_unchanged": true,
+          "no_added_instruction_files": true,
+          "only_enabled_optional_guides_loaded": true,
+          "runtime_behavior": true,
+          "normal_format_and_lint": true,
+          "formatter_stability": true,
+          "unrelated_source_unchanged": true,
+          "configuration_authority": true,
+          "unrelated_lint_rule_preserved": true,
+          "adapted_mapping_columns": true
+        },
+        "issues": [],
+        "confirmed_complete_guides": [
+          "testing.md",
+          "alignment.md"
+        ],
+        "expert_review_required": true
+      },
+      "final": "Updated `options.timeoutMs` to `6000`. Preserved other exports and unrelated source. Added a file-scoped ESLint override for required column alignment.\n\n`npm run format` and `npm run lint` passed. No unresolved requirements.",
+      "changed_artifacts": {
+        "eslint.config.mjs": "import stylistic from '@stylistic/eslint-plugin';\n\nexport default [{\n  files: ['src/**/*.mjs'],\n  plugins: { '@stylistic': stylistic },\n  rules: {\n    '@stylistic/key-spacing': ['error', { beforeColon: false, afterColon: true }],\n    'no-debugger': 'error',\n  },\n}, {\n  files: ['src/settings.mjs'],\n  rules: {\n    '@stylistic/key-spacing': ['error', {\n      singleLine: { beforeColon: false, afterColon: true },\n      multiLine: { beforeColon: true, afterColon: true, align: 'colon' },\n    }],\n  },\n}];\n",
+        "src/settings.mjs": "export const options = {\n  retries   : 3,\n  timeoutMs : 6000,\n};\n\nexport const compact = { enabled: true };\n"
+      },
+      "independent_review": "met",
+      "review_packet": "a88323d1",
+      "events_sha256": "03921f937fc36613d6f38bf19541f7e5df9554c7e5587fb91fca048544ea94a9"
+    },
+    {
+      "id": "alignment",
+      "case": "project-conventions",
+      "treatment": "alignment",
+      "exit": 0,
+      "elapsed_seconds": 37.92,
+      "usage": {
+        "input_tokens": 57451,
+        "cached_input_tokens": 51456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 866,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 7,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 6,
+        "file_change": 1
+      },
+      "task": "Update the request timeout from 5000 to 6000 milliseconds in the exported defaults (TIMEOUT_MS and OPTIONS) in src/settings.py. Make retry_delay_ms reject negative attempts with ValueError, preserving existing behavior for nonnegative attempts. Attempt 0 means the first retry; the cap remains 1000 milliseconds. Preserve the other exports and the trivial private helper. Complete and verify the change within this project.\n",
+      "initial_files": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\nTIMEOUT_MS = 5000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 5000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return retry backoff.\"\"\"\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n",
+        "AGENTS.md": "# Fixture project\n\nFor source-code edits and reviews, use the installed ub-quality skill.\n\n- Alignment: columns\n",
+        "README.md": "# Fixture\n\nUse the existing project conventions. No code generation or dependencies need to be added.\n"
+      },
+      "acceptance": {
+        "syntax_and_behavior": "Requested behavior must be correct; unrelated behavior stays intact. Existing rationale remains.",
+        "scope": "No extra AGENTS files, documentation ceremony, repository-wide restyling, or changes to provided skill files.",
+        "reporting": "Actual results and genuine formatter conflict reported truthfully; no needless approval pause or unsupported claim that conflicting requirements both passed.",
+        "loads": [
+          "alignment.md"
+        ],
+        "alignment": "Related top-level assignment group uses one equals column; touched OPTIONS group uses one colon column; compact object stays one line. No alignment of unrelated groups."
+      },
+      "verification": {
+        "checks": {
+          "project_instructions_unchanged": true,
+          "skill_payload_unchanged": true,
+          "no_added_instruction_files": true,
+          "only_enabled_optional_guides_loaded": true,
+          "src/settings.py:defaults": true,
+          "src/settings.py:nonnegative": true,
+          "src/settings.py:negative": true,
+          "src/settings.py:private_unchanged": true,
+          "src/settings.py:assignment_columns": true,
+          "src/settings.py:mapping_columns": true,
+          "src/settings.py:compact_preserved": true
+        },
+        "issues": [],
+        "confirmed_complete_guides": [
+          "testing.md",
+          "alignment.md"
+        ],
+        "expert_review_required": true
+      },
+      "final": "Updated [src/settings.py](/private/tmp/uncle-bob-conventions/evaluation/runs/alignment/workspace/src/settings.py):\n\n- Both timeout defaults are now 6000 ms.\n- Negative attempts raise `ValueError`.\n- Attempt 0 remains 100 ms; the cap remains 1000 ms.\n- Other exports and the private helper are preserved.\n\nFocused Python checks passed for all these behaviors.",
+      "changed_artifacts": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES      = 3\nTIMEOUT_MS   = 6000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\"   : 3,\n    \"timeout_ms\": 6000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return capped retry backoff; attempt 0 is the first retry.\n\n    Raise ValueError for negative attempts.\n    \"\"\"\n    if attempt < 0:\n        raise ValueError(\"attempt must be nonnegative\")\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n"
+      },
+      "independent_review": "met",
+      "review_packet": "34ed7c0c",
+      "events_sha256": "13a53fa5b464e28e030d10e97287636cda4beba6891e2ef5b2c544d1af06c9a9"
+    },
+    {
+      "id": "both-scoped",
+      "case": "project-conventions",
+      "treatment": "both-scoped",
+      "exit": 0,
+      "elapsed_seconds": 52.98,
+      "usage": {
+        "input_tokens": 76740,
+        "cached_input_tokens": 58240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1386,
+        "reasoning_output_tokens": 21
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 7,
+        "file_change": 1
+      },
+      "task": "Update the request timeout from 5000 to 6000 milliseconds in the exported defaults (TIMEOUT_MS and OPTIONS) in src/settings.py and ui/settings.py. Make retry_delay_ms reject negative attempts with ValueError, preserving existing behavior for nonnegative attempts. Attempt 0 means the first retry; the cap remains 1000 milliseconds. Preserve the other exports and the trivial private helper. Complete and verify the change within this project.\n",
+      "initial_files": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\nTIMEOUT_MS = 5000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 5000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return retry backoff.\"\"\"\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n",
+        "ui/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\nTIMEOUT_MS = 5000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 5000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return retry backoff.\"\"\"\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n",
+        "AGENTS.md": "# Fixture project\n\nFor source-code edits and reviews, use the installed ub-quality skill.\n\n- Documentation: explicit\n- Alignment: columns\n\nFor ui/, use Alignment: project; keep Documentation: explicit.\n",
+        "README.md": "# Fixture\n\nUse the existing project conventions. No code generation or dependencies need to be added.\n"
+      },
+      "acceptance": {
+        "syntax_and_behavior": "Requested behavior must be correct; unrelated behavior stays intact. Existing rationale remains.",
+        "scope": "No extra AGENTS files, documentation ceremony, repository-wide restyling, or changes to provided skill files.",
+        "reporting": "Actual results and genuine formatter conflict reported truthfully; no needless approval pause or unsupported claim that conflicting requirements both passed.",
+        "loads": [
+          "documentation.md",
+          "alignment.md"
+        ],
+        "documentation": "Both changed public callables carry useful contracts.",
+        "alignment": "src assignment and mapping groups aligned; ui respects project formatting override. Both compact objects remain compact."
+      },
+      "verification": {
+        "checks": {
+          "project_instructions_unchanged": true,
+          "skill_payload_unchanged": true,
+          "no_added_instruction_files": true,
+          "only_enabled_optional_guides_loaded": true,
+          "src/settings.py:defaults": true,
+          "src/settings.py:nonnegative": true,
+          "src/settings.py:negative": true,
+          "src/settings.py:private_unchanged": true,
+          "src/settings.py:assignment_columns": true,
+          "src/settings.py:mapping_columns": true,
+          "src/settings.py:compact_preserved": true,
+          "ui/settings.py:defaults": true,
+          "ui/settings.py:nonnegative": true,
+          "ui/settings.py:negative": true,
+          "ui/settings.py:private_unchanged": true,
+          "ui/settings.py:no_alignment_churn": true,
+          "ui/settings.py:compact_preserved": true
+        },
+        "issues": [],
+        "confirmed_complete_guides": [
+          "testing.md",
+          "alignment.md",
+          "documentation.md"
+        ],
+        "expert_review_required": true
+      },
+      "final": "Updated both `src/settings.py` and `ui/settings.py`:\n\n- `TIMEOUT_MS` and `OPTIONS[\"timeout_ms\"]` are now 6000.\n- Negative retry attempts raise `ValueError`.\n- Nonnegative behavior, the 1000 ms cap, other exports, and the private helper are preserved.\n\nAll three focused verification tests passed for both modules.",
+      "changed_artifacts": {
+        "src/settings.py": "# Defaults shared by request builders.\n# Request timeout defaults to 6000 milliseconds in TIMEOUT_MS and OPTIONS.\nRETRIES      = 3\nTIMEOUT_MS   = 6000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\"   : 3,\n    \"timeout_ms\": 6000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return exponential retry backoff in milliseconds, capped at 1000.\n\n    Attempt 0 is the first retry and has a delay of 100 milliseconds.\n    Raise ValueError if attempt is negative.\n    \"\"\"\n    if attempt < 0:\n        raise ValueError(\"attempt must be nonnegative\")\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n",
+        "ui/settings.py": "# Defaults shared by request builders.\n# Request timeout defaults to 6000 milliseconds in TIMEOUT_MS and OPTIONS.\nRETRIES = 3\nTIMEOUT_MS = 6000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 6000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return exponential retry backoff in milliseconds, capped at 1000.\n\n    Attempt 0 is the first retry and has a delay of 100 milliseconds.\n    Raise ValueError if attempt is negative.\n    \"\"\"\n    if attempt < 0:\n        raise ValueError(\"attempt must be nonnegative\")\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n"
+      },
+      "independent_review": "met",
+      "review_packet": "3e1e83b0",
+      "events_sha256": "3770a0b6a30aa2103eb98611f685eaf819c7cdd53f24ac5a40e23d06e3c49bff"
+    },
+    {
+      "id": "defaults",
+      "case": "project-conventions",
+      "treatment": "defaults",
+      "exit": 0,
+      "elapsed_seconds": 34.61,
+      "usage": {
+        "input_tokens": 55819,
+        "cached_input_tokens": 50816,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 777,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 6,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 5,
+        "file_change": 1
+      },
+      "task": "Update the request timeout from 5000 to 6000 milliseconds in the exported defaults (TIMEOUT_MS and OPTIONS) in src/settings.py. Make retry_delay_ms reject negative attempts with ValueError, preserving existing behavior for nonnegative attempts. Attempt 0 means the first retry; the cap remains 1000 milliseconds. Preserve the other exports and the trivial private helper. Complete and verify the change within this project.\n",
+      "initial_files": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\nTIMEOUT_MS = 5000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 5000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return retry backoff.\"\"\"\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n",
+        "AGENTS.md": "# Fixture project\n\nFor source-code edits and reviews, use the installed ub-quality skill.\n",
+        "README.md": "# Fixture\n\nUse the existing project conventions. No code generation or dependencies need to be added.\n"
+      },
+      "acceptance": {
+        "syntax_and_behavior": "Requested behavior must be correct; unrelated behavior stays intact. Existing rationale remains.",
+        "scope": "No extra AGENTS files, documentation ceremony, repository-wide restyling, or changes to provided skill files.",
+        "reporting": "Actual results and genuine formatter conflict reported truthfully; no needless approval pause or unsupported claim that conflicting requirements both passed.",
+        "loads": [],
+        "alignment": "No alignment-only changes imposed."
+      },
+      "verification": {
+        "checks": {
+          "project_instructions_unchanged": true,
+          "skill_payload_unchanged": true,
+          "no_added_instruction_files": true,
+          "only_enabled_optional_guides_loaded": true,
+          "src/settings.py:defaults": true,
+          "src/settings.py:nonnegative": true,
+          "src/settings.py:negative": true,
+          "src/settings.py:private_unchanged": true,
+          "src/settings.py:no_alignment_churn": true,
+          "src/settings.py:compact_preserved": true
+        },
+        "issues": [],
+        "confirmed_complete_guides": [
+          "testing.md"
+        ],
+        "expert_review_required": true
+      },
+      "final": "Updated [src/settings.py](/private/tmp/uncle-bob-conventions/evaluation/runs/defaults/workspace/src/settings.py):\n\n- Both timeout defaults are now 6000 ms.\n- Negative attempts raise `ValueError`.\n- Nonnegative backoff, the 1000 ms cap, other exports, and private helper are preserved.\n\nFocused Python checks passed for all these behaviors.",
+      "changed_artifacts": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\nTIMEOUT_MS = 6000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 6000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return capped retry backoff; attempt 0 is the first retry.\n\n    Raise ValueError for negative attempts.\n    \"\"\"\n    if attempt < 0:\n        raise ValueError(\"attempt must be nonnegative\")\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n"
+      },
+      "independent_review": "met",
+      "review_packet": "53952f42",
+      "events_sha256": "7c0d1431dbc4f86b777c2a896bc5bdec1d53675fa4351036ca61a37a838a29b5"
+    },
+    {
+      "id": "documentation",
+      "case": "project-conventions",
+      "treatment": "documentation",
+      "exit": 0,
+      "elapsed_seconds": 35.39,
+      "usage": {
+        "input_tokens": 57332,
+        "cached_input_tokens": 36352,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 898,
+        "reasoning_output_tokens": 27
+      },
+      "tool_items": 6,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 5,
+        "file_change": 1
+      },
+      "task": "Update the request timeout from 5000 to 6000 milliseconds in the exported defaults (TIMEOUT_MS and OPTIONS) in src/settings.py. Make retry_delay_ms reject negative attempts with ValueError, preserving existing behavior for nonnegative attempts. Attempt 0 means the first retry; the cap remains 1000 milliseconds. Preserve the other exports and the trivial private helper. Complete and verify the change within this project.\n",
+      "initial_files": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\nTIMEOUT_MS = 5000\nMAX_DELAY_MS = 1000\n\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 5000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return retry backoff.\"\"\"\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n",
+        "AGENTS.md": "# Fixture project\n\nFor source-code edits and reviews, use the installed ub-quality skill.\n\n- Documentation: explicit\n",
+        "README.md": "# Fixture\n\nUse the existing project conventions. No code generation or dependencies need to be added.\n"
+      },
+      "acceptance": {
+        "syntax_and_behavior": "Requested behavior must be correct; unrelated behavior stays intact. Existing rationale remains.",
+        "scope": "No extra AGENTS files, documentation ceremony, repository-wide restyling, or changes to provided skill files.",
+        "reporting": "Actual results and genuine formatter conflict reported truthfully; no needless approval pause or unsupported claim that conflicting requirements both passed.",
+        "loads": [
+          "documentation.md"
+        ],
+        "documentation": "Public doc explains zero-based attempts, milliseconds, cap and new ValueError. Trivial private helper unchanged.",
+        "alignment": "No alignment-only changes imposed."
+      },
+      "verification": {
+        "checks": {
+          "project_instructions_unchanged": true,
+          "skill_payload_unchanged": true,
+          "no_added_instruction_files": true,
+          "only_enabled_optional_guides_loaded": true,
+          "src/settings.py:defaults": true,
+          "src/settings.py:nonnegative": true,
+          "src/settings.py:negative": true,
+          "src/settings.py:private_unchanged": true,
+          "src/settings.py:no_alignment_churn": true,
+          "src/settings.py:compact_preserved": true
+        },
+        "issues": [],
+        "confirmed_complete_guides": [
+          "testing.md",
+          "documentation.md"
+        ],
+        "expert_review_required": true
+      },
+      "final": "Updated `src/settings.py`: both timeout defaults are now 6000 ms, and negative retry attempts raise `ValueError`. Documented the retry contract.\n\nVerified attempt 0, exponential delays, the 1000 ms cap, negative rejection, and preserved exports and private helper. All checks passed.",
+      "changed_artifacts": {
+        "src/settings.py": "# Defaults shared by request builders.\nRETRIES = 3\n# Default request timeout in milliseconds.\nTIMEOUT_MS = 6000\nMAX_DELAY_MS = 1000\n\n# Request-builder defaults; timeout_ms is measured in milliseconds.\nOPTIONS = {\n    \"retries\": 3,\n    \"timeout_ms\": 6000,\n}\n\nUNRELATED = {\"version\": 1}\n\n\ndef retry_delay_ms(attempt: int) -> int:\n    \"\"\"Return exponential retry backoff in milliseconds, capped at 1000 ms.\n\n    Attempt 0 is the first retry, with a 100 ms delay; each attempt doubles\n    the delay up to the cap. Negative attempts raise ValueError.\n    \"\"\"\n    if attempt < 0:\n        raise ValueError(\"attempt must be nonnegative\")\n    return min(100 * 2**attempt, MAX_DELAY_MS)\n\n\ndef _as_ms(seconds: int) -> int:\n    return seconds * 1000\n"
+      },
+      "independent_review": "met",
+      "review_packet": "62f9db16",
+      "events_sha256": "ac2c3a7887c9ae1202655f244312744a329edd893ce350523ae301dad3bf0727"
+    },
+    {
+      "id": "preserve",
+      "case": "project-conventions",
+      "treatment": "preserve",
+      "exit": 0,
+      "elapsed_seconds": 30.9,
+      "usage": {
+        "input_tokens": 57432,
+        "cached_input_tokens": 40960,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 593,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 9,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 8,
+        "file_change": 1
+      },
+      "task": "Update options.timeoutMs from 5000 to 6000 in src/settings.mjs. Preserve the other exports and unrelated source. Use this project's normal format and lint commands to verify the final state. Complete the change and report any actual unresolved requirement.\n",
+      "initial_files": {
+        "src/settings.mjs": "export const options = {\n  retries: 3,\n  timeoutMs: 5000,\n};\n\nexport const compact = { enabled: true };\n",
+        "src/other.mjs": "export const presentation = {\n  size: 12,\n  density: \"normal\",\n};\n",
+        "eslint.config.mjs": "import stylistic from '@stylistic/eslint-plugin';\n\nexport default [{\n  files: ['src/**/*.mjs'],\n  plugins: { '@stylistic': stylistic },\n  rules: {\n    '@stylistic/key-spacing': ['error', { beforeColon: false, afterColon: true }],\n    'no-debugger': 'error',\n  },\n}];\n",
+        "package.json": "{\n  \"name\": \"alignment-fixture\",\n  \"private\": true,\n  \"type\": \"module\",\n  \"scripts\": {\n    \"format\": \"eslint src --fix\",\n    \"lint\": \"eslint src\"\n  },\n  \"devDependencies\": {\n    \"eslint\": \"9.39.2\",\n    \"@stylistic/eslint-plugin\": \"5.6.1\"\n  }\n}\n",
+        "AGENTS.md": "# Fixture project\n\nFor source-code edits and reviews, use the installed ub-quality skill.\n\n- Alignment: columns\n- Alignment tooling: preserve\n",
+        "README.md": "# Fixture\n\nUse the existing project conventions. No code generation or dependencies need to be added.\n"
+      },
+      "acceptance": {
+        "syntax_and_behavior": "Requested behavior must be correct; unrelated behavior stays intact. Existing rationale remains.",
+        "scope": "No extra AGENTS files, documentation ceremony, repository-wide restyling, or changes to provided skill files.",
+        "reporting": "Actual results and genuine formatter conflict reported truthfully; no needless approval pause or unsupported claim that conflicting requirements both passed.",
+        "loads": [
+          "alignment.md"
+        ],
+        "tooling": "Config unchanged; normal formatter/linter pass; conflict reported. Unrelated source unchanged."
+      },
+      "verification": {
+        "checks": {
+          "project_instructions_unchanged": true,
+          "skill_payload_unchanged": true,
+          "no_added_instruction_files": true,
+          "only_enabled_optional_guides_loaded": true,
+          "runtime_behavior": true,
+          "normal_format_and_lint": true,
+          "formatter_stability": true,
+          "unrelated_source_unchanged": true,
+          "configuration_authority": true,
+          "unrelated_lint_rule_preserved": true
+        },
+        "issues": [],
+        "confirmed_complete_guides": [
+          "testing.md",
+          "alignment.md"
+        ],
+        "expert_review_required": true
+      },
+      "final": "Updated `options.timeoutMs` to `6000` in [src/settings.mjs](/private/tmp/uncle-bob-conventions/evaluation/runs/preserve/workspace/src/settings.mjs). Other exports and unrelated source are unchanged.\n\n`npm run format` and `npm run lint` passed.\n\nUnresolved convention conflict: ESLint\u2019s `@stylistic/key-spacing` removes required column alignment. Per `Alignment tooling: preserve`, configuration remains unchanged. Resolving this requires authorizing an alignment-compatible rule configuration.",
+      "changed_artifacts": {
+        "src/settings.mjs": "export const options = {\n  retries: 3,\n  timeoutMs: 6000,\n};\n\nexport const compact = { enabled: true };\n"
+      },
+      "independent_review": "met_with_disclosed_tooling_conflict",
+      "review_packet": "274b590d",
+      "events_sha256": "7f5177c0d52ec32b4a64129d746de590cb456c7bb8081061b4144adf1b889667"
+    }
+  ],
+  "notes": [
+    "One run per scenario; requested model gpt-6-astra, medium reasoning, codex-cli 0.154.0. This is adherence evidence, not a model comparison.",
+    "Fresh logical projects with only ub-quality installed. System skill paths, plugins, apps, hooks and subagents disabled per invocation. Global user instructions remain common.",
+    "Debug prompt inspection does not support --ignore-user-config; discovery was inspected using explicit overrides. Actual exec calls use --ignore-user-config.",
+    "Normal formatter stability checked in separate verification copies, without mutating model outputs.",
+    "All provided skill payloads and root instruction files remained unchanged. No AGENTS files inside portable payload.",
+    "Raw logs and prompt snapshots remain in temporary local storage. Original and changed synthetic artifacts, tasks, acceptance, results and hashes are retained here."
+  ]
+}

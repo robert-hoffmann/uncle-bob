@@ -1,0 +1,7 @@
+{
+  "name": "pilot-nuxt-fragment",
+  "private": true,
+  "devDependencies": {
+    "nuxt": "3.17.5"
+  }
+}

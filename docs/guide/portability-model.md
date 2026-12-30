@@ -1,45 +1,16 @@
-# Portability Model
+# Portable payload and host boundaries
 
-Uncle Bob is designed to travel as skills, not as a copy of this repository’s
-maintenance workflow.
+The portable unit is a skill directory with its `SKILL.md` and owned resources.
+Relative reference links travel with that directory. Skills do not depend on this
+repository's CI, Taskfile, maintenance scripts, research reports, or optional agent.
 
-## Portable Skill Payload
+Hooks and MCP configuration are host-specific. `ub-customizations` identifies the
+target host and consults its supported schema. The same JSON shape or hook event
+name should not be assumed to work in every host.
 
-The portable surface is the skill content itself:
+The teaching agent is a separate optional payload. Its profile format may need
+adaptation outside Copilot. The portable skills leave the host free to supply
+planning, persistence, review, and delegation tools.
 
-- each skill’s `SKILL.md`
-- skill-owned references
-- skill-owned assets
-- skill-owned helper scripts
-- explicitly named sibling-skill relationships
-
-That content should make sense after installation in another project.
-
-## What Should Not Leak Into Skill Docs
-
-Public skill docs should avoid centering this repository’s internal build,
-validation, CI, or release mechanics. Those details are useful for
-maintainers, but not for users trying to understand how to use the skills.
-
-## User-Facing Contract
-
-The public site should answer:
-
-- What does the skill do?
-- When should I use it?
-- What behavior changes after it activates?
-- What tradeoffs or boundaries matter?
-- How does it combine with sibling skills?
-
-It should not require a reader to understand this repository’s factory setup
-before they can use the skills.
-
-## Progressive Disclosure Boundary
-
-Progressive disclosure is part of the portability model. The main skill should
-travel as a compact contract, while references and helper assets provide deeper
-detail only when the installed task needs them.
-
-Public docs should describe that structure and link readers toward the right
-skill page. They should not turn portable references into a second copied
-source of truth.
+Use [installation and migration guidance](../install.md) to keep copied resources
+complete and remove retired skill discovery entries without deleting project history.

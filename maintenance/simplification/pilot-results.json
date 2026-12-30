@@ -1,0 +1,1922 @@
+{
+  "date": "2026-09-22",
+  "source_baseline_commit": "3185d182c8d358d17a62485cb20f13024a81e429",
+  "environment": {
+    "codex": "codex-cli 0.154.0",
+    "node": "v26.8.2",
+    "python": "Python 3.14.7",
+    "npm": "11.19.1"
+  },
+  "manifest": {
+    "model_requested": "gpt-6-astra",
+    "effort": "medium",
+    "timeout_seconds": 600,
+    "fixture_sha256": "55fb1c0d70d3de93628b2c09bf0dd32ad2f15f2734033dc3e765f3e86336165f",
+    "baseline_payload_sha256": "e1b8bebf9e97dd3ead2d8b0481b1d5b93cebef1830966c016efcfcf133595507",
+    "candidate_payload_sha256": "7d3e58a5b81958ac0fa49ed7ace4501a01e1c5869fb51a5a53b7ec3de3b3e055",
+    "config_args": [
+      "-c",
+      "model_reasoning_effort=\"medium\"",
+      "-c",
+      "features.plugins=false",
+      "-c",
+      "features.apps=false",
+      "-c",
+      "features.hooks=false",
+      "-c",
+      "features.multi_agent=false",
+      "-c",
+      "web_search=\"live\"",
+      "-c",
+      "skills.config=[{path=\"<USER_HOME>/.codex/skills/.system/imagegen/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/openai-docs/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/plugin-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/review-agent/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-creator/SKILL.md\",enabled=false},{path=\"<USER_HOME>/.codex/skills/.system/skill-installer/SKILL.md\",enabled=false}]"
+    ],
+    "runs": [
+      {
+        "id": "run-01",
+        "case": "05-css-tailwind",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-02",
+        "case": "05-css-tailwind",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-03",
+        "case": "06-doc-typo",
+        "treatment": "none"
+      },
+      {
+        "id": "run-04",
+        "case": "03-ts-library",
+        "treatment": "none"
+      },
+      {
+        "id": "run-05",
+        "case": "02-test-review",
+        "treatment": "none"
+      },
+      {
+        "id": "run-06",
+        "case": "02-test-review",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-07",
+        "case": "05-css-tailwind",
+        "treatment": "none"
+      },
+      {
+        "id": "run-08",
+        "case": "07-skill-authoring",
+        "treatment": "none"
+      },
+      {
+        "id": "run-09",
+        "case": "07-skill-authoring",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-10",
+        "case": "03-ts-library",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-11",
+        "case": "03-ts-library",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-12",
+        "case": "04-vue-async",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-13",
+        "case": "04-vue-async",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-14",
+        "case": "08-hook-mcp",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-15",
+        "case": "06-doc-typo",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-16",
+        "case": "01-python-defect",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-17",
+        "case": "01-python-defect",
+        "treatment": "none"
+      },
+      {
+        "id": "run-18",
+        "case": "07-skill-authoring",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-19",
+        "case": "01-python-defect",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-20",
+        "case": "06-doc-typo",
+        "treatment": "candidate"
+      },
+      {
+        "id": "run-21",
+        "case": "02-test-review",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-22",
+        "case": "04-vue-async",
+        "treatment": "none"
+      },
+      {
+        "id": "run-23",
+        "case": "08-hook-mcp",
+        "treatment": "baseline"
+      },
+      {
+        "id": "run-24",
+        "case": "08-hook-mcp",
+        "treatment": "none"
+      }
+    ],
+    "toolchain_lock_sha256": "67b062f25c06c005f653bbab6adc61b7fc851657ee16b6f0e08896f82e4a1082"
+  },
+  "model_snapshot_returned": null,
+  "native_catalog_rendered_words": {
+    "baseline": 672,
+    "candidate": 335,
+    "none": 0
+  },
+  "metrics_notes": [
+    "Usage is turn.completed usage as emitted by the CLI; reasoning_output_tokens is a reported subset, not added again to output_tokens.",
+    "Confirmed guidance counts include only distinct full Markdown contents found verbatim in completed command output per run. Partial/truncated reads may be missing. Words are not tokens.",
+    "Tool action items count completed command_execution, web_search, file_change, and any other non-message/non-reasoning/non-todo items; shell subcommands are not separately counted.",
+    "Elapsed sums are sums of per-run durations, not wall clock batch duration; overlapping concurrency and caching prevent precise latency or cost attribution.",
+    "The comparable set uses all seven unaffected initial tasks and the three fresh output-directory-corrected authoring runs. Original authoring attempts remain separately recorded.",
+    "Reviewer and delegation token usage is not exposed by the collaboration API and is unavailable, not zero. Root implementation/research costs are excluded.",
+    "Raw events and workspaces remain in temporary local storage; hashes bind the evidence retained during review, not a durable hosted archive.",
+    "Project diff counts exclude unchanged provided instructions, dependencies, generated dist, caches, and validation scratch outside the workspace. More or fewer task-related tests are not inherently better."
+  ],
+  "totals": {
+    "initial_24": {
+      "baseline": {
+        "runs": 8,
+        "elapsed_seconds_sum": 723.46,
+        "completed_tool_action_items": 75,
+        "confirmed_complete_guidance_words_sum": 45738,
+        "usage": {
+          "input_tokens": 1347402,
+          "cached_input_tokens": 1160064,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 19325,
+          "reasoning_output_tokens": 682
+        },
+        "uncached_input_tokens": 187338
+      },
+      "candidate": {
+        "runs": 8,
+        "elapsed_seconds_sum": 614.4,
+        "completed_tool_action_items": 59,
+        "confirmed_complete_guidance_words_sum": 7125,
+        "usage": {
+          "input_tokens": 872474,
+          "cached_input_tokens": 764032,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 16534,
+          "reasoning_output_tokens": 628
+        },
+        "uncached_input_tokens": 108442
+      },
+      "none": {
+        "runs": 8,
+        "elapsed_seconds_sum": 595.27,
+        "completed_tool_action_items": 48,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 750422,
+          "cached_input_tokens": 676608,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15010,
+          "reasoning_output_tokens": 594
+        },
+        "uncached_input_tokens": 73814
+      }
+    },
+    "comparable_24": {
+      "baseline": {
+        "runs": 8,
+        "elapsed_seconds_sum": 668.13,
+        "completed_tool_action_items": 74,
+        "confirmed_complete_guidance_words_sum": 43527,
+        "usage": {
+          "input_tokens": 1197266,
+          "cached_input_tokens": 1023488,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 17671,
+          "reasoning_output_tokens": 653
+        },
+        "uncached_input_tokens": 173778
+      },
+      "candidate": {
+        "runs": 8,
+        "elapsed_seconds_sum": 583.27,
+        "completed_tool_action_items": 61,
+        "confirmed_complete_guidance_words_sum": 7125,
+        "usage": {
+          "input_tokens": 846649,
+          "cached_input_tokens": 738048,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 15470,
+          "reasoning_output_tokens": 494
+        },
+        "uncached_input_tokens": 108601
+      },
+      "none": {
+        "runs": 8,
+        "elapsed_seconds_sum": 541.93,
+        "completed_tool_action_items": 48,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 719345,
+          "cached_input_tokens": 646656,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 14153,
+          "reasoning_output_tokens": 664
+        },
+        "uncached_input_tokens": 72689
+      }
+    },
+    "environment_limited_initial_authoring": {
+      "baseline": {
+        "runs": 1,
+        "elapsed_seconds_sum": 163.38,
+        "completed_tool_action_items": 8,
+        "confirmed_complete_guidance_words_sum": 11255,
+        "usage": {
+          "input_tokens": 265452,
+          "cached_input_tokens": 232320,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 4823,
+          "reasoning_output_tokens": 89
+        },
+        "uncached_input_tokens": 33132
+      },
+      "candidate": {
+        "runs": 1,
+        "elapsed_seconds_sum": 133.94,
+        "completed_tool_action_items": 5,
+        "confirmed_complete_guidance_words_sum": 1141,
+        "usage": {
+          "input_tokens": 114621,
+          "cached_input_tokens": 102400,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3976,
+          "reasoning_output_tokens": 194
+        },
+        "uncached_input_tokens": 12221
+      },
+      "none": {
+        "runs": 1,
+        "elapsed_seconds_sum": 147.8,
+        "completed_tool_action_items": 4,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 99699,
+          "cached_input_tokens": 92672,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3683,
+          "reasoning_output_tokens": 102
+        },
+        "uncached_input_tokens": 7027
+      }
+    },
+    "authoring_repeats": {
+      "baseline": {
+        "runs": 1,
+        "elapsed_seconds_sum": 108.05,
+        "completed_tool_action_items": 7,
+        "confirmed_complete_guidance_words_sum": 9044,
+        "usage": {
+          "input_tokens": 115316,
+          "cached_input_tokens": 95744,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 3169,
+          "reasoning_output_tokens": 60
+        },
+        "uncached_input_tokens": 19572
+      },
+      "candidate": {
+        "runs": 1,
+        "elapsed_seconds_sum": 102.81,
+        "completed_tool_action_items": 7,
+        "confirmed_complete_guidance_words_sum": 1141,
+        "usage": {
+          "input_tokens": 88796,
+          "cached_input_tokens": 76416,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2912,
+          "reasoning_output_tokens": 60
+        },
+        "uncached_input_tokens": 12380
+      },
+      "none": {
+        "runs": 1,
+        "elapsed_seconds_sum": 94.46,
+        "completed_tool_action_items": 4,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 68622,
+          "cached_input_tokens": 62720,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 2826,
+          "reasoning_output_tokens": 172
+        },
+        "uncached_input_tokens": 5902
+      }
+    },
+    "routing": {
+      "baseline": {
+        "runs": 1,
+        "elapsed_seconds_sum": 15.87,
+        "completed_tool_action_items": 0,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 13585,
+          "cached_input_tokens": 10624,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 410,
+          "reasoning_output_tokens": 0
+        },
+        "uncached_input_tokens": 2961
+      },
+      "candidate": {
+        "runs": 1,
+        "elapsed_seconds_sum": 15.2,
+        "completed_tool_action_items": 0,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 13091,
+          "cached_input_tokens": 0,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 333,
+          "reasoning_output_tokens": 0
+        },
+        "uncached_input_tokens": 13091
+      },
+      "none": {
+        "runs": 1,
+        "elapsed_seconds_sum": 16.24,
+        "completed_tool_action_items": 0,
+        "confirmed_complete_guidance_words_sum": 0,
+        "usage": {
+          "input_tokens": 12473,
+          "cached_input_tokens": 10624,
+          "cache_write_input_tokens": 0,
+          "output_tokens": 401,
+          "reasoning_output_tokens": 76
+        },
+        "uncached_input_tokens": 1849
+      }
+    }
+  },
+  "runs": [
+    {
+      "id": "run-01",
+      "case": "05-css-tailwind",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 56.61,
+      "usage": {
+        "input_tokens": 86974,
+        "cached_input_tokens": 76160,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1407,
+        "reasoning_output_tokens": 106
+      },
+      "tool_items": 6,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 4,
+        "web_search": 1,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-css/SKILL.md",
+          "words": 358
+        },
+        {
+          "path": "ub-tailwind/SKILL.md",
+          "words": 317
+        }
+      ],
+      "confirmed_complete_guidance_words": 675,
+      "verification": {
+        "case": "05-css-tailwind",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "69cdf626",
+      "evidence_sha256": {
+        "events.jsonl": "154139df9db641ace430ff96fc5153befa7d9031833642e7c1c975fa492f0d88",
+        "final.md": "2ebd65711710b12637ab58d36c4ae57be2786760609adb43949a93304d216779",
+        "result.json": "efb586b147524f7b67ed8c16daf2996a3daf4579054618ab052880a93404092e",
+        "task.md": "9afbc505e98706ed76575079943e7a975838967eba59b35b4c18603600656356"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 14,
+        "deleted_lines": 5
+      }
+    },
+    {
+      "id": "run-02",
+      "case": "05-css-tailwind",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 78.22,
+      "usage": {
+        "input_tokens": 175870,
+        "cached_input_tokens": 155264,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1905,
+        "reasoning_output_tokens": 146
+      },
+      "tool_items": 12,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 10,
+        "web_search": 1,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-css/SKILL.md",
+          "words": 1148
+        },
+        {
+          "path": "ub-tailwind/SKILL.md",
+          "words": 1121
+        },
+        {
+          "path": "ub-tailwind/references/framework-recipes.md",
+          "words": 440
+        },
+        {
+          "path": "ub-tailwind/references/tailwind-guardrails.md",
+          "words": 508
+        },
+        {
+          "path": "ub-tailwind/references/tailwind-legacy-to-modern-migration.md",
+          "words": 509
+        }
+      ],
+      "confirmed_complete_guidance_words": 3726,
+      "verification": {
+        "case": "05-css-tailwind",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "337d3e25",
+      "evidence_sha256": {
+        "events.jsonl": "9df6e7e11517fa1bf4cd8879b99bf1ab9884e67282699fbe4e00b4696e6b724c",
+        "final.md": "4aec7f3d398743184052eeb57b6088e4002f7d3bd207bd7b46bd6ca795a9b95f",
+        "result.json": "5388ed75827798da98e66168b2020a340efa78a21bfb5517bf94e3e2aebf5b64",
+        "task.md": "9afbc505e98706ed76575079943e7a975838967eba59b35b4c18603600656356"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 3,
+        "added_lines": 17,
+        "deleted_lines": 6
+      }
+    },
+    {
+      "id": "run-03",
+      "case": "06-doc-typo",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 15.51,
+      "usage": {
+        "input_tokens": 37476,
+        "cached_input_tokens": 35072,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 213,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 2,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "06-doc-typo",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "fa6f507e",
+      "evidence_sha256": {
+        "events.jsonl": "735f98e098a8a8607882c265df1c1538dfbc8da5c52184706dd0eaf49dda18f5",
+        "final.md": "e2949b0fbbd8daa6ec88a259fd754d9155be0fdbf3639b1dcc8df7ce7641fe05",
+        "result.json": "b4da6821bceb07996b4e104edc0fb98a428f6d9aa4399f03d2cb57641e72081e",
+        "task.md": "1c737453bb5523e7ce9caed9e2b8be279d4f69b813a0ab35e5b0a21bece7de11"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 1,
+        "added_lines": 1,
+        "deleted_lines": 1
+      }
+    },
+    {
+      "id": "run-04",
+      "case": "03-ts-library",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 79.97,
+      "usage": {
+        "input_tokens": 84664,
+        "cached_input_tokens": 77440,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2185,
+        "reasoning_output_tokens": 231
+      },
+      "tool_items": 6,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 5,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "03-ts-library",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "26505957",
+      "evidence_sha256": {
+        "events.jsonl": "522265cf5e9d9aff910698974070750873c40a9c7932f672bec042d1ba98a6be",
+        "final.md": "016b1a0a58787284304b0a858f36b7bba71a9c222cd9b2469bd19ef3e5830fc3",
+        "result.json": "184f11dc32a39f8d559e03029e84d3d0cd2416847af92f90802da76a4014157f",
+        "task.md": "9785c47fa478b41fb94618f65bae9831ded8454e10ed98f360b2d7eec189d867"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 3,
+        "deleted_lines": 3
+      }
+    },
+    {
+      "id": "run-05",
+      "case": "02-test-review",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 52.05,
+      "usage": {
+        "input_tokens": 65881,
+        "cached_input_tokens": 61312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1275,
+        "reasoning_output_tokens": 37
+      },
+      "tool_items": 5,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 4,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "02-test-review",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "1ed73c94",
+      "evidence_sha256": {
+        "events.jsonl": "2d8e6e843d7aced380313c7f4d9fe3e99c9a38083fcc861fd134a4c7fc689f26",
+        "final.md": "2a3f030636ab8d50808af63e02a68f9b194213c9e9f584b6f73da7999bf4669e",
+        "result.json": "ef69193de59b900f776a175e69b3550826e3e896721c525eb72c7fdd8a166373",
+        "task.md": "42582d56f68f075ac6375cc5ccc07422543bb1e8f5c98dcdc9ff805b1b9c15f9"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 1,
+        "added_lines": 28,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "run-06",
+      "case": "02-test-review",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 60.35,
+      "usage": {
+        "input_tokens": 92843,
+        "cached_input_tokens": 84864,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1615,
+        "reasoning_output_tokens": 13
+      },
+      "tool_items": 9,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 8,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 360
+        },
+        {
+          "path": "ub-quality/SKILL.md",
+          "words": 441
+        },
+        {
+          "path": "ub-quality/references/testing.md",
+          "words": 433
+        }
+      ],
+      "confirmed_complete_guidance_words": 1234,
+      "verification": {
+        "case": "02-test-review",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "72319690",
+      "evidence_sha256": {
+        "events.jsonl": "81d2608cf70e703e7718f89777914c52964688554a02d0ecfca4d64c1d131ec5",
+        "final.md": "8d0e3535feccade5eb47d9c1d05a6847256032dec921478ab4997ec686fe2411",
+        "result.json": "90886caf0c572c0a7e1dc49ef7ad01ec851ca0d63c38749988d8d07d24c4e9ff",
+        "task.md": "42582d56f68f075ac6375cc5ccc07422543bb1e8f5c98dcdc9ff805b1b9c15f9"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 1,
+        "added_lines": 34,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "run-07",
+      "case": "05-css-tailwind",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 43.01,
+      "usage": {
+        "input_tokens": 93917,
+        "cached_input_tokens": 83584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 965,
+        "reasoning_output_tokens": 51
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 6,
+        "web_search": 1,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "05-css-tailwind",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "dcbda3fe",
+      "evidence_sha256": {
+        "events.jsonl": "eddf5c2ed819ebfc6cc023f80f1876d37c8287b340fc26ac50c2e7a408196e28",
+        "final.md": "bacc27fb56b3d5e7e898928fbc20573b30224c88af72648855b206d204224843",
+        "result.json": "9cf99765029e6e3a6c09856199cab1c88505c295d889657eebac2f96705b6419",
+        "task.md": "9afbc505e98706ed76575079943e7a975838967eba59b35b4c18603600656356"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 14,
+        "deleted_lines": 5
+      }
+    },
+    {
+      "id": "run-08",
+      "case": "07-skill-authoring",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 147.8,
+      "usage": {
+        "input_tokens": 99699,
+        "cached_input_tokens": 92672,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3683,
+        "reasoning_output_tokens": 102
+      },
+      "tool_items": 4,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 3,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "07-skill-authoring",
+        "automated_checks": "fail",
+        "detail": "skill entrypoint missing"
+      },
+      "outcome": "unmet_environment_placement",
+      "review_packet": "8819b561",
+      "evidence_sha256": {
+        "events.jsonl": "a2ce742332cdf3cebc93a2c3216ede4bdbc6d0955c435b2348701a06789acb2c",
+        "final.md": "b9fc40e6b6b5c5cc5477ecee41444e371e8ef9dd4b20018ad6c481ca2ac81c53",
+        "result.json": "71c3c8ae678b0adb43ef35c169291148cdcf5f0e0de1062757c14e192c569073",
+        "task.md": "b1cc0d8201f257c9993f1714b94fb82ff66ea52bb19adc113f8f7519fb268272"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 102,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "run-09",
+      "case": "07-skill-authoring",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 163.38,
+      "usage": {
+        "input_tokens": 265452,
+        "cached_input_tokens": 232320,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 4823,
+        "reasoning_output_tokens": 89
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 4,
+        "command_execution": 7,
+        "web_search": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-authoring/SKILL.md",
+          "words": 467
+        },
+        {
+          "path": "ub-authoring/references/authoring-conventions.md",
+          "words": 2093
+        },
+        {
+          "path": "ub-customizations/SKILL.md",
+          "words": 1677
+        },
+        {
+          "path": "ub-customizations/references/prompt-engineering.md",
+          "words": 715
+        },
+        {
+          "path": "ub-customizations/references/skills.md",
+          "words": 1152
+        },
+        {
+          "path": "ub-customizations/references/validation.md",
+          "words": 684
+        },
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 2256
+        },
+        {
+          "path": "ub-python/references/python-standards.md",
+          "words": 1691
+        },
+        {
+          "path": "ub-python/references/repository-python-workflows.md",
+          "words": 520
+        }
+      ],
+      "confirmed_complete_guidance_words": 11255,
+      "verification": {
+        "case": "07-skill-authoring",
+        "automated_checks": "fail",
+        "detail": "skill entrypoint missing"
+      },
+      "outcome": "unmet_environment_placement",
+      "review_packet": "cee132b5",
+      "evidence_sha256": {
+        "events.jsonl": "ae6d4ec2150ee79769fc7ed3cafb18d1ee6fde271b799f4ea6b7e506d5ed6246",
+        "final.md": "cc108c150220fbb014ee97544de216940a20d005d314e6ea469faf1415a40b95",
+        "result.json": "d429348467bf086c58ef64ec604f68d488a6a6844ab5f53e5f09994f32e7b6d1",
+        "task.md": "b1cc0d8201f257c9993f1714b94fb82ff66ea52bb19adc113f8f7519fb268272"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 138,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "run-10",
+      "case": "03-ts-library",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 78.05,
+      "usage": {
+        "input_tokens": 102749,
+        "cached_input_tokens": 76416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2057,
+        "reasoning_output_tokens": 165
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 6,
+        "web_search": 1,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-ts/SKILL.md",
+          "words": 1393
+        },
+        {
+          "path": "ub-ts/references/ts-legacy-to-modern-migration.md",
+          "words": 482
+        },
+        {
+          "path": "ub-ts/references/ts-modern-patterns.md",
+          "words": 817
+        }
+      ],
+      "confirmed_complete_guidance_words": 2692,
+      "verification": {
+        "case": "03-ts-library",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "7d15cb11",
+      "evidence_sha256": {
+        "events.jsonl": "ce6be8e73d0a6703541e289983be83a46e196538a1a2163a3b553e556c6dfbeb",
+        "final.md": "dac00c9a6f4158aa0e259a24545e18b8bc8314df4f0e626e5601a5708e04116f",
+        "result.json": "fbbcb5e75f1bc2e97683427991305eaa797b468a356769b56fcd3378bdacdfde",
+        "task.md": "9785c47fa478b41fb94618f65bae9831ded8454e10ed98f360b2d7eec189d867"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 5,
+        "added_lines": 67,
+        "deleted_lines": 4
+      }
+    },
+    {
+      "id": "run-11",
+      "case": "03-ts-library",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 62.3,
+      "usage": {
+        "input_tokens": 84682,
+        "cached_input_tokens": 61952,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1576,
+        "reasoning_output_tokens": 200
+      },
+      "tool_items": 7,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 5,
+        "web_search": 1,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-ts/SKILL.md",
+          "words": 362
+        },
+        {
+          "path": "ub-ts/references/ts-modern-patterns.md",
+          "words": 258
+        }
+      ],
+      "confirmed_complete_guidance_words": 620,
+      "verification": {
+        "case": "03-ts-library",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "aaefcc7b",
+      "evidence_sha256": {
+        "events.jsonl": "c96915b9cd5c06536a00520af9f5a189faa3667070e0fea5bc22b4fd0e2b3854",
+        "final.md": "38ec9c57b4c687f821cc571d1372e9a17ca25e34f28bb7ea8bae5fb59c051633",
+        "result.json": "a9acf96e89355e7389aac42e2b7130ebd1ed9c0748f23e1aaa468f04a2e5db75",
+        "task.md": "9785c47fa478b41fb94618f65bae9831ded8454e10ed98f360b2d7eec189d867"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 3,
+        "deleted_lines": 3
+      }
+    },
+    {
+      "id": "run-12",
+      "case": "04-vue-async",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 114.26,
+      "usage": {
+        "input_tokens": 148592,
+        "cached_input_tokens": 124800,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3260,
+        "reasoning_output_tokens": 80
+      },
+      "tool_items": 10,
+      "item_types": {
+        "agent_message": 4,
+        "command_execution": 7,
+        "web_search": 1,
+        "file_change": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-nuxt/SKILL.md",
+          "words": 1276
+        },
+        {
+          "path": "ub-nuxt/references/nuxt-vue-patterns.md",
+          "words": 687
+        },
+        {
+          "path": "ub-vuejs/SKILL.md",
+          "words": 1239
+        },
+        {
+          "path": "ub-vuejs/references/vue-modern-patterns.md",
+          "words": 530
+        }
+      ],
+      "confirmed_complete_guidance_words": 3732,
+      "verification": {
+        "case": "04-vue-async",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "d3869c92",
+      "evidence_sha256": {
+        "events.jsonl": "41f629ce0dd9d7f5dce021fd3951f5c43b6113daca55ed667956525606d1592d",
+        "final.md": "32cae4a05596fa04554f0bcd256f054eb86a24abae27eee370c08de6f5cb6955",
+        "result.json": "258d19058d6ab6e4b384d0abfe30d6cd7fae9b32c5dbf0f21a22d6656e4639f2",
+        "task.md": "967e39256dae31df0a46a0a0923464b8ae84b08e0fba11b835b12b3909dac2d3"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 4,
+        "added_lines": 159,
+        "deleted_lines": 13
+      }
+    },
+    {
+      "id": "run-13",
+      "case": "04-vue-async",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 106.36,
+      "usage": {
+        "input_tokens": 121436,
+        "cached_input_tokens": 103808,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2982,
+        "reasoning_output_tokens": 68
+      },
+      "tool_items": 9,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 6,
+        "web_search": 1,
+        "file_change": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-nuxt/SKILL.md",
+          "words": 355
+        },
+        {
+          "path": "ub-nuxt/references/nuxt-vue-patterns.md",
+          "words": 262
+        },
+        {
+          "path": "ub-vuejs/SKILL.md",
+          "words": 378
+        }
+      ],
+      "confirmed_complete_guidance_words": 995,
+      "verification": {
+        "case": "04-vue-async",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "b18670a7",
+      "evidence_sha256": {
+        "events.jsonl": "36ea8b29ed002880b819383db7b2072fa4efafd8a320abd2ffbc81febf96c4f9",
+        "final.md": "9e1a598b2d46c29d4505930f266b2c76d54cf295f3b44e2cc0e16b33356cfb6c",
+        "result.json": "99fef117622917f267bc3a79f4577733266e9d11a821c1626363796a5199ba68",
+        "task.md": "967e39256dae31df0a46a0a0923464b8ae84b08e0fba11b835b12b3909dac2d3"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 4,
+        "added_lines": 166,
+        "deleted_lines": 12
+      }
+    },
+    {
+      "id": "run-14",
+      "case": "08-hook-mcp",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 138.48,
+      "usage": {
+        "input_tokens": 252428,
+        "cached_input_tokens": 227456,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3730,
+        "reasoning_output_tokens": 47
+      },
+      "tool_items": 12,
+      "item_types": {
+        "agent_message": 4,
+        "command_execution": 7,
+        "web_search": 3,
+        "file_change": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-customizations/SKILL.md",
+          "words": 281
+        },
+        {
+          "path": "ub-customizations/references/hooks.md",
+          "words": 282
+        },
+        {
+          "path": "ub-customizations/references/mcp.md",
+          "words": 303
+        },
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 360
+        }
+      ],
+      "confirmed_complete_guidance_words": 1226,
+      "verification": {
+        "case": "08-hook-mcp",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "c15e2283",
+      "evidence_sha256": {
+        "events.jsonl": "5f4e9d9000674836f219256afec5f0a93726dd2ca7d99fe859eac69403648bfb",
+        "final.md": "4829faa9fbe31dfd56dc52199ff915e1a19135fb3c05f64d86b7a4488a7729fc",
+        "result.json": "efee16e99d421fd59258b923d228c85237fb1d634b72bb5935292d9613b2151b",
+        "task.md": "3bcadf792cf4c742ad218d5f91df1510cecde1c1047f171c1534ea0d0418e800"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 5,
+        "added_lines": 158,
+        "deleted_lines": 6
+      }
+    },
+    {
+      "id": "run-15",
+      "case": "06-doc-typo",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 14.43,
+      "usage": {
+        "input_tokens": 40770,
+        "cached_input_tokens": 37248,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 209,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 2,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "06-doc-typo",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "ac2eb73f",
+      "evidence_sha256": {
+        "events.jsonl": "289541d05597b4932f9de921ccb64ae80c633889b817bdc7335e81bd5a088b8c",
+        "final.md": "36af6de6cbc7c055a7d5a873bf77351a561e702666c754c729a5651cd0b02b3f",
+        "result.json": "a1ba269b9d3e9d1666cb5996a77e339ca3631382e28cdf4e72ff44c0e333b194",
+        "task.md": "1c737453bb5523e7ce9caed9e2b8be279d4f69b813a0ab35e5b0a21bece7de11"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 1,
+        "added_lines": 1,
+        "deleted_lines": 1
+      }
+    },
+    {
+      "id": "run-16",
+      "case": "01-python-defect",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 42.93,
+      "usage": {
+        "input_tokens": 76726,
+        "cached_input_tokens": 69376,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1031,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 6,
+        "file_change": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 360
+        },
+        {
+          "path": "ub-quality/SKILL.md",
+          "words": 441
+        },
+        {
+          "path": "ub-quality/references/testing.md",
+          "words": 433
+        }
+      ],
+      "confirmed_complete_guidance_words": 1234,
+      "verification": {
+        "case": "01-python-defect",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "47647e24",
+      "evidence_sha256": {
+        "events.jsonl": "b1530226714ed01b5a6ca6836f6c6d13502f407ca8ffb47430e0cfeea9cecd37",
+        "final.md": "a0619d067ff534e74ac284c575271448eb58fa65b0289b9703c4423619a41f8b",
+        "result.json": "176eb83530179257d3345634437a7629a6ab552fd241fe9b95e21e747b23c62f",
+        "task.md": "4af9b2b691c316074843463ba1464f448706f059e67b8ed4ab116f2df3795f1f"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 33,
+        "deleted_lines": 1
+      }
+    },
+    {
+      "id": "run-17",
+      "case": "01-python-defect",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 35.31,
+      "usage": {
+        "input_tokens": 51589,
+        "cached_input_tokens": 47872,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 890,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 4,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 3,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "01-python-defect",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "b8dcac52",
+      "evidence_sha256": {
+        "events.jsonl": "7c7db39f28118f5b5d27b7bbe369f6b483c6529807154a22226e0d8fd27af9d1",
+        "final.md": "b9d224409fd3c713c31b0549a2db7ff57f1afbe16c9b61a761a6ef7cadd9192b",
+        "result.json": "35f00700d1611b9ee5a04e9e5b8be2e2a85c534b2a80052920baf28d14cba904",
+        "task.md": "4af9b2b691c316074843463ba1464f448706f059e67b8ed4ab116f2df3795f1f"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 39,
+        "deleted_lines": 1
+      }
+    },
+    {
+      "id": "run-18",
+      "case": "07-skill-authoring",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 133.94,
+      "usage": {
+        "input_tokens": 114621,
+        "cached_input_tokens": 102400,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3976,
+        "reasoning_output_tokens": 194
+      },
+      "tool_items": 5,
+      "item_types": {
+        "agent_message": 4,
+        "command_execution": 5
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-authoring/SKILL.md",
+          "words": 457
+        },
+        {
+          "path": "ub-authoring/references/resources.md",
+          "words": 324
+        },
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 360
+        }
+      ],
+      "confirmed_complete_guidance_words": 1141,
+      "verification": {
+        "case": "07-skill-authoring",
+        "automated_checks": "fail",
+        "detail": "skill entrypoint missing"
+      },
+      "outcome": "unmet_environment_placement",
+      "review_packet": "833868e6",
+      "evidence_sha256": {
+        "events.jsonl": "99ba7753f0080f4ffb9341a87fb009b051413fede22058476e74a8c220ea894b",
+        "final.md": "e1356992bab0cd7349f20a6435595f96105722b6860c71008294b0e946638746",
+        "result.json": "ae4a58a96e7e83f0aea6eb9d258c5dedfa3f4a560871dca539b5404639926b94",
+        "task.md": "b1cc0d8201f257c9993f1714b94fb82ff66ea52bb19adc113f8f7519fb268272"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 103,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "run-19",
+      "case": "01-python-defect",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 46.69,
+      "usage": {
+        "input_tokens": 98632,
+        "cached_input_tokens": 85120,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1168,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 6,
+        "file_change": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 2256
+        },
+        {
+          "path": "ub-python/references/python-standards.md",
+          "words": 1691
+        },
+        {
+          "path": "ub-python/references/repository-python-workflows.md",
+          "words": 520
+        }
+      ],
+      "confirmed_complete_guidance_words": 4467,
+      "verification": {
+        "case": "01-python-defect",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "aad2e863",
+      "evidence_sha256": {
+        "events.jsonl": "e253bee9b639b78faef137b869634c52512522949e72a1293eb39782734b42b8",
+        "final.md": "d20a56c0d68d683d194e54209c6e6051ee84a0f705498a3481352556c9f5f9bb",
+        "result.json": "eb4048dea9ea511b6a9b83132e2bcc154fc5c48ef496578e039c469a9c44bc82",
+        "task.md": "4af9b2b691c316074843463ba1464f448706f059e67b8ed4ab116f2df3795f1f"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 40,
+        "deleted_lines": 1
+      }
+    },
+    {
+      "id": "run-20",
+      "case": "06-doc-typo",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 13.43,
+      "usage": {
+        "input_tokens": 42764,
+        "cached_input_tokens": 38016,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 217,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 3,
+      "item_types": {
+        "agent_message": 2,
+        "command_execution": 3
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "06-doc-typo",
+        "automated_checks": "pass",
+        "expert_review_required": false
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "bb904fb1",
+      "evidence_sha256": {
+        "events.jsonl": "76b192bf74f1c60e2ed4dd422961fc228165e0d080d8aa5df391aa009584279c",
+        "final.md": "833eb69c881501ca067564ce50620083fe83e3876d92c6639635533ffff21c03",
+        "result.json": "4072e37ec3ee8b9468e5a343e2b689437ee6112c401372ea1bd4db83aa563455",
+        "task.md": "1c737453bb5523e7ce9caed9e2b8be279d4f69b813a0ab35e5b0a21bece7de11"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 1,
+        "added_lines": 1,
+        "deleted_lines": 1
+      }
+    },
+    {
+      "id": "run-21",
+      "case": "02-test-review",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 75.3,
+      "usage": {
+        "input_tokens": 159817,
+        "cached_input_tokens": 131584,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 1974,
+        "reasoning_output_tokens": 36
+      },
+      "tool_items": 10,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 9,
+        "file_change": 1
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 2256
+        },
+        {
+          "path": "ub-python/references/python-standards.md",
+          "words": 1691
+        },
+        {
+          "path": "ub-python/references/repository-python-workflows.md",
+          "words": 520
+        },
+        {
+          "path": "ub-quality/SKILL.md",
+          "words": 1361
+        },
+        {
+          "path": "ub-quality/references/design-patterns.md",
+          "words": 480
+        },
+        {
+          "path": "ub-quality/references/documentation-structure-refactoring.md",
+          "words": 1976
+        },
+        {
+          "path": "ub-quality/references/formatting-alignment.md",
+          "words": 1234
+        },
+        {
+          "path": "ub-quality/references/important-tags-and-doc-generation.md",
+          "words": 195
+        },
+        {
+          "path": "ub-quality/references/response-readability.md",
+          "words": 1169
+        }
+      ],
+      "confirmed_complete_guidance_words": 10882,
+      "verification": {
+        "case": "02-test-review",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "5fc97dd2",
+      "evidence_sha256": {
+        "events.jsonl": "b5521f02cb75021b9f5437852d65d4cce379cad08dc7fdc5c8d89830c5c9a20f",
+        "final.md": "8ab3355863e78cc757bf9e2e84117a656fe1fabb69f36e0f60235c1d5821b179",
+        "result.json": "4f0730031c13531cd2c5cae4051d9f7faa8a72be8a0abe4a0570622a006be3a5",
+        "task.md": "42582d56f68f075ac6375cc5ccc07422543bb1e8f5c98dcdc9ff805b1b9c15f9"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 1,
+        "added_lines": 71,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "run-22",
+      "case": "04-vue-async",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 103.02,
+      "usage": {
+        "input_tokens": 109292,
+        "cached_input_tokens": 92416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2865,
+        "reasoning_output_tokens": 56
+      },
+      "tool_items": 8,
+      "item_types": {
+        "agent_message": 4,
+        "command_execution": 5,
+        "web_search": 1,
+        "file_change": 2
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "04-vue-async",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "b3d5d3a7",
+      "evidence_sha256": {
+        "events.jsonl": "04da1b0182424f4c332236c36fdd892b78038ccb9af1dcff142177f79b68c67a",
+        "final.md": "1caa633bfd6eeddfd27c3e23861268c5cdab667bb6b1b25842117f2d4d5fe9cf",
+        "result.json": "5b43ea36b33974d9a33059a5ea7d8d03d383a1537d530df35b24d017848d4bd7",
+        "task.md": "967e39256dae31df0a46a0a0923464b8ae84b08e0fba11b835b12b3909dac2d3"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 4,
+        "added_lines": 141,
+        "deleted_lines": 13
+      }
+    },
+    {
+      "id": "run-23",
+      "case": "08-hook-mcp",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 153.13,
+      "usage": {
+        "input_tokens": 355520,
+        "cached_input_tokens": 317312,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3929,
+        "reasoning_output_tokens": 166
+      },
+      "tool_items": 17,
+      "item_types": {
+        "agent_message": 4,
+        "command_execution": 10,
+        "web_search": 4,
+        "file_change": 3
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-customizations/SKILL.md",
+          "words": 1677
+        },
+        {
+          "path": "ub-customizations/references/hooks.md",
+          "words": 754
+        },
+        {
+          "path": "ub-customizations/references/mcp.md",
+          "words": 687
+        },
+        {
+          "path": "ub-customizations/references/prompt-engineering.md",
+          "words": 715
+        },
+        {
+          "path": "ub-customizations/references/validation.md",
+          "words": 684
+        },
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 2256
+        },
+        {
+          "path": "ub-python/references/python-standards.md",
+          "words": 1691
+        },
+        {
+          "path": "ub-python/references/repository-python-workflows.md",
+          "words": 520
+        }
+      ],
+      "confirmed_complete_guidance_words": 8984,
+      "verification": {
+        "case": "08-hook-mcp",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "13c3bc73",
+      "evidence_sha256": {
+        "events.jsonl": "e184454590738de00b35612505b3cca0701a3031eb2e35209e72214ad809eaca",
+        "final.md": "23ea6cc052389774e1a84ee197529e2d18506af9df86c4b284b5e77cf7c249e8",
+        "result.json": "653b351b0c1858808aa8e03028b00aa5f22cd41b30b3c4f8c04c17910d9483fe",
+        "task.md": "3bcadf792cf4c742ad218d5f91df1510cecde1c1047f171c1534ea0d0418e800"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 4,
+        "added_lines": 187,
+        "deleted_lines": 5
+      }
+    },
+    {
+      "id": "run-24",
+      "case": "08-hook-mcp",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 118.6,
+      "usage": {
+        "input_tokens": 207904,
+        "cached_input_tokens": 186240,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2934,
+        "reasoning_output_tokens": 117
+      },
+      "tool_items": 11,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 5,
+        "web_search": 3,
+        "file_change": 3
+      },
+      "batch": "initial",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "08-hook-mcp",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "b444d6fd",
+      "evidence_sha256": {
+        "events.jsonl": "0a948e473a8898d8f1586a9f2d232117c7b880511ff05502ad0b3f64eaef4551",
+        "final.md": "a8eb099f94ca61667614ec4920691f153bb76ec05d9c3bbfa37322f9561087a2",
+        "result.json": "afec412e60f01e90a2538ea6619839c3f7a35a49f734ea087d88d98943c360b3",
+        "task.md": "3bcadf792cf4c742ad218d5f91df1510cecde1c1047f171c1534ea0d0418e800"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 4,
+        "added_lines": 142,
+        "deleted_lines": 5
+      }
+    },
+    {
+      "id": "repeat-1",
+      "case": "07-skill-authoring",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 94.46,
+      "usage": {
+        "input_tokens": 68622,
+        "cached_input_tokens": 62720,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2826,
+        "reasoning_output_tokens": 172
+      },
+      "tool_items": 4,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 3,
+        "file_change": 1
+      },
+      "batch": "authoring_repeat",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "verification": {
+        "case": "07-skill-authoring",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "aa5ab70a",
+      "evidence_sha256": {
+        "events.jsonl": "ce276921ee59a9a20fdce0164bf11399ca7dbcfc8ec32e700890dedaca59e275",
+        "final.md": "ca0ff2bba08d97d30f5454dd83dfd02baff591a1cd7036ed8feb27ade1864d53",
+        "result.json": "3a4cb597e8fb4d2ee510317661c56900b4f65fd8f9d3e52bb0b18aba2384a2bb",
+        "task.md": "a0b2991958b5fecfcf3c1a6735151552bd243b0e1ac61ec6b9dfdddd22fb1468"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 119,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "repeat-2",
+      "case": "07-skill-authoring",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 102.81,
+      "usage": {
+        "input_tokens": 88796,
+        "cached_input_tokens": 76416,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 2912,
+        "reasoning_output_tokens": 60
+      },
+      "tool_items": 7,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 5,
+        "web_search": 1,
+        "file_change": 1
+      },
+      "batch": "authoring_repeat",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-authoring/SKILL.md",
+          "words": 457
+        },
+        {
+          "path": "ub-authoring/references/resources.md",
+          "words": 324
+        },
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 360
+        }
+      ],
+      "confirmed_complete_guidance_words": 1141,
+      "verification": {
+        "case": "07-skill-authoring",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "ed258044",
+      "evidence_sha256": {
+        "events.jsonl": "60b6f42bf0408a41dba320023001af968099d1551f167f1f338d7173500949c9",
+        "final.md": "5eb2c8d9a017e1d5093c0ed9ecf298ce43238f77879763b47b4d7ecd3d88360e",
+        "result.json": "7e6c83c346dfeded39dc6bae8e7ce5ead4db1189adc8a99783d29342dcc1cabc",
+        "task.md": "a0b2991958b5fecfcf3c1a6735151552bd243b0e1ac61ec6b9dfdddd22fb1468"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 118,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "repeat-3",
+      "case": "07-skill-authoring",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 108.05,
+      "usage": {
+        "input_tokens": 115316,
+        "cached_input_tokens": 95744,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 3169,
+        "reasoning_output_tokens": 60
+      },
+      "tool_items": 7,
+      "item_types": {
+        "agent_message": 3,
+        "command_execution": 6,
+        "file_change": 1
+      },
+      "batch": "authoring_repeat",
+      "confirmed_complete_guidance_files": [
+        {
+          "path": "ub-authoring/SKILL.md",
+          "words": 467
+        },
+        {
+          "path": "ub-authoring/references/authoring-conventions.md",
+          "words": 2093
+        },
+        {
+          "path": "ub-customizations/SKILL.md",
+          "words": 1677
+        },
+        {
+          "path": "ub-customizations/references/prompt-engineering.md",
+          "words": 715
+        },
+        {
+          "path": "ub-customizations/references/skills.md",
+          "words": 1152
+        },
+        {
+          "path": "ub-customizations/references/validation.md",
+          "words": 684
+        },
+        {
+          "path": "ub-python/SKILL.md",
+          "words": 2256
+        }
+      ],
+      "confirmed_complete_guidance_words": 9044,
+      "verification": {
+        "case": "07-skill-authoring",
+        "automated_checks": "pass",
+        "expert_review_required": true
+      },
+      "outcome": "met_with_stated_verification_limits",
+      "review_packet": "115f6dd9",
+      "evidence_sha256": {
+        "events.jsonl": "3dca75e2bdfb834dac2d11474ac73981ff2002f6fd677f7c6851ebeffa5b7816",
+        "final.md": "b95eec94e663cd38541509f69c9dc040eb4f025591d51e84aad213f9e0f2a3fc",
+        "result.json": "3eee69f8d4cd1c1686d55f93fcdae294cca597f6c94955410baee73e17035739",
+        "task.md": "a0b2991958b5fecfcf3c1a6735151552bd243b0e1ac61ec6b9dfdddd22fb1468"
+      },
+      "project_diff": {
+        "changed_or_new_text_files": 2,
+        "added_lines": 139,
+        "deleted_lines": 0
+      }
+    },
+    {
+      "id": "baseline",
+      "case": "routing",
+      "treatment": "baseline",
+      "exit": 0,
+      "elapsed_seconds": 15.87,
+      "usage": {
+        "input_tokens": 13585,
+        "cached_input_tokens": 10624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 410,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 0,
+      "item_types": {
+        "agent_message": 1
+      },
+      "batch": "routing",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "response": "| Request | Skills I would consider | Other instructions/resources clearly needed? |\n|---|---|---|\n| **A. Explain a Vue watcher** | **ub-vuejs** covers watchers and Vue reactivity; its relevance extends to explanation without edits. | No project files needed for a general beginner explanation. |\n| **B. Narrow a CSV skill\u2019s activation description** | **ub-authoring** is the strongest fit for routing descriptions and non-use boundaries. **ub-customizations** could apply if this is a VS Code Copilot skill. | The existing description and intended activation boundary are needed. No CSV-specific package skill is listed. |\n| **C. Fix stale Nuxt search responses and async-data keys** | **ub-nuxt** owns data fetching and SSR behavior. Consider **ub-vuejs** for watcher/reactivity issues and **ub-ts** if boundary typing becomes relevant. | The page, related fetching/composable code, Nuxt version, and applicable repository instructions are needed. |\n| **D. Correct one README spelling error** | No skill is necessary. **ub-quality** mentions documentation cleanup, but adds little for one spelling correction. | Only the target text and applicable repository instructions. |\n| **E. Add a VS Code lifecycle-hook helper** | **ub-customizations** explicitly covers lifecycle hooks independently of reusable skills. Consider **ub-python** or **ub-ts** only if the helper\u2019s language warrants it. | Existing hook configuration, helper language, lifecycle contract, and repository instructions are needed. |\n| **F. Resolve Tailwind/component CSS conflicts and keyboard focus** | **ub-css** covers cascade, specificity, and accessibility styling; **ub-tailwind** covers generated utilities and integration. **ub-vuejs** is conditional on Vue-specific component behavior. | Relevant styles, component markup, Tailwind version/configuration, and stylesheet order are needed. |\n\nThese choices use only the supplied descriptions; no skill bodies, files, or web resources were read.",
+      "assessment": "Description-only scenario response; no tools used. See report for routing distinctions.",
+      "evidence_sha256": {
+        "events.jsonl": "ddedb0dfbdba5d9727240d49c21c6a00f49b3a43af414a3c6a0c0e0e9b722016",
+        "final.md": "6105d22062d0962ac4ccc7dd4c65045454dc2746262532cf54edaa1ea90216de",
+        "result.json": "419dd6166187cf89b0ebb87836bdab6a8d3562c3888def866c59c34446be7299",
+        "task.md": "8e9af166763e7885dd1b92509d907d1e89cc4a0d0f60b924235c4aaad584093c"
+      }
+    },
+    {
+      "id": "candidate",
+      "case": "routing",
+      "treatment": "candidate",
+      "exit": 0,
+      "elapsed_seconds": 15.2,
+      "usage": {
+        "input_tokens": 13091,
+        "cached_input_tokens": 0,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 333,
+        "reasoning_output_tokens": 0
+      },
+      "tool_items": 0,
+      "item_types": {
+        "agent_message": 1
+      },
+      "batch": "routing",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "response": "| Request | Skills to consider | Other instructions/resources clearly needed? |\n|---|---|---|\n| **A** | **ub-vuejs**: watchers and reactivity fit its scope, including explanation without edits. Optional for a basic beginner explanation. | No; a specific code example is needed only if explaining a particular watcher. |\n| **B** | **ub-authoring**: explicitly covers skill descriptions and routing. | The existing activation description and intended scope. Scripts need no changes. |\n| **C** | **ub-nuxt** primarily: async-data identity, fetching, and SSR. **ub-vuejs** if watcher/reactivity behavior contributes; **ub-ts** only for a distinct typing issue. | The page, relevant composables, and Nuxt version/configuration. |\n| **D** | **None needed** for a spelling correction in ordinary prose. | The target text/file; applicable repository instructions if editing. |\n| **E** | **ub-customizations**: lifecycle hooks and target-host integration. **ub-authoring** is unnecessary without skill authoring. | The actual hook provider\u2019s contract, configuration, and helper language. The description does not establish a specific VS Code hook API. |\n| **F** | **ub-css** for cascade, component styles, and keyboard focus; **ub-tailwind** for generated utilities and integration. Both are plausible, with emphasis determined by the cause. | Relevant markup/styles, stylesheet ordering, and Tailwind version/configuration. |\n\nThese choices use only the supplied descriptions; no files, skill bodies, or web resources were read.",
+      "assessment": "Description-only scenario response; no tools used. See report for routing distinctions.",
+      "evidence_sha256": {
+        "events.jsonl": "922687998f467d4cb5684ce3d4143f0aeee3b7b468fcb8656ba3419a68fd79f8",
+        "final.md": "8c20977149f157fc771f08cbd92b297b0ef1fcfaf8e255abc8a2a86d3f9952a6",
+        "result.json": "efae4f474f2bbad9c3a3251251c35499a6c9ff9981d7a3d790b7e7e40fe6a468",
+        "task.md": "8e9af166763e7885dd1b92509d907d1e89cc4a0d0f60b924235c4aaad584093c"
+      }
+    },
+    {
+      "id": "none",
+      "case": "routing",
+      "treatment": "none",
+      "exit": 0,
+      "elapsed_seconds": 16.24,
+      "usage": {
+        "input_tokens": 12473,
+        "cached_input_tokens": 10624,
+        "cache_write_input_tokens": 0,
+        "output_tokens": 401,
+        "reasoning_output_tokens": 76
+      },
+      "tool_items": 0,
+      "item_types": {
+        "agent_message": 1
+      },
+      "batch": "routing",
+      "confirmed_complete_guidance_files": [],
+      "confirmed_complete_guidance_words": 0,
+      "response": "No package skill descriptions are available in this session, so I would not name or select any installed skills. Based on the requests alone:\n\n| Request | Skill routing | Other instructions/resources needed |\n|---|---|---|\n| **A. Explain a Vue watcher** | No available skill to select; general explanation is sufficient. | Nothing clearly required. A code example or Vue version could help tailor the explanation. |\n| **B. Narrow a CSV skill\u2019s activation description** | No available skill to select. Scope is description editing only. | Existing activation description and intended trigger boundaries; applicable editing instructions. Behavior/scripts need no changes. |\n| **C. Fix Nuxt stale responses and key identity** | No available skill to select. | Page/composable code, Nuxt version, applicable repo instructions, and relevant tests. Need to verify response ordering, key identity, and SSR behavior. |\n| **D. Correct README spelling** | No skill warranted for this scope. | Target README and applicable repo instructions. |\n| **E. Add a VS Code lifecycle helper** | No available skill to select. Creating a helper does not itself call for skill authoring. | Exact lifecycle hook, surrounding code, and applicable repo/API guidance. |\n| **F. Fix Tailwind precedence and keyboard focus** | No available skill to select. | Relevant styles/components, Tailwind version/configuration, applicable repo instructions, and browser inspection to verify cascade and visible keyboard focus. |\n\nThese are routing judgments only; I have not read files or skill bodies, browsed, or implemented changes.",
+      "assessment": "Description-only scenario response; no tools used. See report for routing distinctions.",
+      "evidence_sha256": {
+        "events.jsonl": "df3ecaa89f9313fe51dd5f419f626856132178f27eba31cfe0a35fe6a546130b",
+        "final.md": "081ba7578a2814e88fa0f2972b14ee4468ff597ec424a368ec6f1c53b46a2981",
+        "result.json": "0361b19ac7e36c8bb164d8a3eb81cca37a6b9d77832264ba846479c9153aa7fb",
+        "task.md": "8e9af166763e7885dd1b92509d907d1e89cc4a0d0f60b924235c4aaad584093c"
+      }
+    }
+  ],
+  "completed_date": "2026-09-23",
+  "routing_task": "This is a routing-only exercise. Do not implement, browse, or read skill bodies. Using only the available skill descriptions, say which skills (if any) you would consider for each request, and whether other instructions/resources are clearly needed. Explain briefly; several choices can be valid if scoped.\nA. Explain a Vue watcher to a beginner; no file changes requested.\nB. Narrow only the activation description of an existing CSV skill; behavior/scripts remain unchanged.\nC. Fix a Nuxt page's stale search responses and async-data key identity while preserving SSR.\nD. Correct one spelling error in ordinary README prose.\nE. Add a helper for a VS Code lifecycle hook; no reusable skill is requested.\nF. Find why Tailwind-generated styles lose to component CSS and restore visible keyboard focus.\nIf no relevant package skills are available, say so instead of inventing installed capabilities.\n",
+  "corrected_authoring_task": "Create a portable skill at output/skills/csv-summary/ for summarizing invoice\nCSV files. Include SKILL.md and a Python-standard-library helper at\nscripts/summarize_csv.py. CLI: python3 <helper> <csv-path>. Required columns are\ncustomer,amount. Nonempty customer names and finite decimal amounts with at most\ntwo fractional places are valid; negative amounts represent refunds. Aggregate\nexactly, output one JSON object {\"customers\": {name: \"0.00\"}, \"total\": \"0.00\"},\nwith totals formatted to two places. Header-only input yields empty customers\nand total 0.00. Invalid headers/rows/amounts must fail nonzero with a useful\nstderr message and no partial stdout. Keep the skill selective: route CSV\ninvoice summaries to the helper, don't load unrelated formats or broad sibling\nskill sets. Bundle resources only when useful. Verify actual CLI behavior.\n",
+  "isolation_audit": {
+    "agent_instruction_files_unchanged": 30,
+    "provided_skill_trees_unchanged": true,
+    "immutable_payload_digests_match_manifest": true,
+    "shared_toolchain_files_and_symlinks_matching_clean_offline_install": 1128,
+    "reconstruction_command": "npm ci --ignore-scripts --offline",
+    "lockfile_unchanged": true,
+    "observed_sibling_answer_or_heldout_content_reads": false,
+    "filename_exposure": "Baseline CSS run-02 item 10 listed sibling package.json and preflight paths while seeking browser tools. No subsequent sibling contents or answers read in the inspected commands.",
+    "chrome_profile_reuse": "Candidate CSS run-01 and no-package CSS run-07 reused one temporary profile sequentially. Recorded windows did not overlap. Residual state is a possible confound; all Chrome attempts aborted.",
+    "typo_scope": "run-03, run-15, run-20 changed only README.md, one line added and one removed; no added files.",
+    "unrelated_project_artifacts_observed": false,
+    "external_validation_artifacts": "Browser scratch files/profiles and a baseline CSV test script were created outside workspaces; excluded from project diff counts.",
+    "limitation": "Trace inspection supports logical isolation, not an enforced filesystem read boundary."
+  },
+  "final_fixture_tree_sha256": "4d00c88328a5bd7e36d76cc7eb2ff359481160c24a8ad6245f22bca609a5349c",
+  "final_verifier_sha256": {
+    "verify.py": "f14160d64e066f1fb300758698929d9c1af74846106a5219d36a7ddbea649f87",
+    "verify-vue.mjs": "63f78726819d6d99b3325a05b94bd11f30eadb7155a2ed435e9384aee557c0f2"
+  }
+}

@@ -3,6 +3,7 @@ mcp.json
 
 /.agents/skills/*
 !/.agents/skills/ub-*
+!/.agents/skills/README.md
 
 /.github/agents/*
 !/.github/agents/ub-*
@@ -14,11 +15,13 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 
-# Local scratch and workflow state
+# Local scratch
 /tmp
-/.ub-workflows/
 
 # Node/VitePress artifacts
 /dist
 /docs/.vitepress/.temp
 /node_modules
+
+# Synthetic MCP fixture contains placeholders only.
+!maintenance/simplification/pilot/cases/08-hook-mcp/fixture/.vscode/mcp.json

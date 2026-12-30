@@ -1,90 +1,25 @@
-# UB Customizations
+# ub-customizations: Configure host integrations
 
-Source: `.agents/skills/ub-customizations/SKILL.md`
+Use this skill for hooks and MCP configuration, troubleshooting, and review.
+It identifies the actual host and execution environment, preserves unrelated
+configuration, and verifies current host-specific schemas and trust behavior.
 
-`ub-customizations` helps choose and build reusable agent customization
-artifacts: skills, hooks, MCP configs, prompts, bundles, and validation
-surfaces.
+Hooks implement lifecycle behavior; MCP exposes tools or data. The skill asks
+whether an existing capability or ordinary script already meets the need before
+adding either integration. It preserves least necessary access and uses supported
+secret mechanisms.
 
-## Core Principles
+“Use `ub-customizations` to add a formatting hook for VS Code.”
+“Review this MCP configuration for the host that will actually execute it.”
 
-- Classify the artifact before generating it.
-- Choose the smallest customization surface that solves the problem.
-- Separate reusable guidance from deterministic automation.
-- Use interviews when artifact choice materially changes the result.
-- Keep secrets and environment-specific values outside generated artifacts.
-- Validate generated skills, hooks, MCP configs, and bundles with the
-  appropriate checklist.
+Only the relevant hook or MCP reference loads. A hook helper does not trigger
+skill-authoring guidance; a task creating a reusable skill belongs to
+`ub-authoring`. Combined tasks may use both deliberately.
 
-## Behavior In Practice
+Validation distinguishes a schema check from an observed lifecycle event or
+connected tool call. Missing credentials or unavailable host features are reported
+as unverified behavior, not a successful end-to-end test.
 
-- Classifies the request before generating files: skill for reusable on-demand
-  guidance, hook for deterministic lifecycle automation, MCP config for real
-  external capabilities, and bundle only when multiple artifacts materially
-  improve the workflow.
-- Interviews only for unresolved path-changing facts: automatic lifecycle
-  events, external systems, credentials, bundled references, host portability,
-  and companion artifacts.
-- Treats hooks as automation, not advice. If the user needs guaranteed
-  behavior before or after agent lifecycle events, the skill prefers a hook
-  plus a small helper script over a long inline shell command.
-- Treats MCP as capability expansion. If the workflow needs authenticated APIs,
-  databases, browsers, remote services, or tools outside the workspace, it
-  designs explicit transports, inputs, names, and trust boundaries.
-- Keeps skills lean with progressive disclosure: the main `SKILL.md` routes
-  and orchestrates, while references, scripts, or assets carry detail only
-  when they are needed.
-- Applies least privilege by default: narrow tools, no hardcoded secrets,
-  explicit environment or input variables, and warnings for preview features
-  or third-party trust.
-- Validates generated artifacts with smoke-test prompts and portability notes
-  so users know whether a customization is VS Code-specific, Copilot-specific,
-  or broadly portable.
-
-## Reference Highlights
-
-- `.agents/skills/ub-customizations/references/skills.md`: skill anatomy,
-  metadata, routing descriptions, progressive disclosure, bundled references,
-  scripts, assets, and generation checklist.
-- `.agents/skills/ub-customizations/references/hooks.md`: hook events,
-  file structure, deterministic automation examples, wrapper-script defaults,
-  destructive-command guardrails, and preview-status warnings.
-- `.agents/skills/ub-customizations/references/mcp.md`: MCP server config,
-  stdio versus HTTP transport choices, secret inputs, sandbox support,
-  capability naming, and generation defaults.
-- `.agents/skills/ub-customizations/references/bundles.md`: when to combine
-  skills, hooks, MCP configs, and helper scripts without building a monolith.
-- `.agents/skills/ub-customizations/references/validation.md`: artifact
-  validation checklists, trigger-evaluation prompts, MCP and hook smoke tests,
-  and human review questions.
-- `.agents/skills/ub-customizations/references/prompt-engineering.md`:
-  instruction structure, routing-description formula, examples-over-advice,
-  tool guidance rules, progress patterns, and naming conventions.
-
-## Progressive Disclosure
-
-The main skill performs classification and high-level workflow. It loads the
-artifact-specific reference only after the artifact type is clear: skills for
-skill generation, hooks for lifecycle automation, MCP for external tools, and
-validation for final review.
-
-## Common Invocation Examples
-
-- “Use `ub-customizations` to decide whether this should be a skill or hook.”
-- “Create a skill for this reusable workflow.”
-- “Review this MCP config and companion skill design.”
-- “Package this as a bundle with validation guidance.”
-
-## Boundaries
-
-Do not use it for general code implementation or governance-only decisions.
-Use `ub-authoring` when the work is only reusable wording, routing quality, or
-shared authoring convention cleanup.
-
-## Tradeoffs
-
-Strength: prevents overbuilding customization systems and keeps artifact
-choice explicit.
-
-Cost: classification can require an interview before implementation when the
-right artifact is not obvious.
+Source: `.agents/skills/ub-customizations/SKILL.md`.
+Conditional detail: `.agents/skills/ub-customizations/references/hooks.md`.
+MCP detail: `.agents/skills/ub-customizations/references/mcp.md`.

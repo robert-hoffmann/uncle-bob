@@ -1,45 +1,21 @@
-# Core Stack
+# Engineering guidance
 
-The core stack is the part of Uncle Bob that applies before language or
-framework specialists matter. It gives the agent an operating model for
-quality, planning, authoring, and governance.
+`ub-quality` covers design choices, documentation, scope, and verification.
+It favors simple solutions and abstractions that represent a shared responsibility,
+while preserving public contracts and non-obvious domain constraints.
 
-## The Four Core Skills
+Testing guidance loads when choosing validation for behavior changes or reviewing
+tests. Useful tests exercise the behavior being proved. Appropriate boundary
+stubs, interaction assertions, snapshots, and crash regressions can be legitimate;
+neither test counts nor assertion syntax establish quality.
 
-- `ub-quality` keeps work readable, scoped, and reviewable.
-- `ub-authoring` keeps reusable skill guidance portable and routeable.
-- `ub-workflow` chooses the right planning surface and carries larger work
-  through durable artifacts.
-- `ub-governance` defines when evidence, gates, exceptions, and decision
-  records are needed.
+`ub-authoring` creates and edits reusable skills. `ub-customizations` configures
+hooks and MCP for a particular host. They have distinct everyday loading paths;
+a task creating both a skill and a new integration may use both.
 
-## Why This Matters
-
-For developers, the core stack reduces hidden decisions. The agent has a
-shared model for when to ask, when to plan, when to execute, and when to
-validate.
-
-For managers, the core stack makes agent work easier to govern. Planning
-depth, evidence needs, and escalation points are visible instead of implied.
-
-## Pros And Cons
-
-Pros:
-
-- repeatable operating model across projects
-- fewer ad hoc decisions hidden in chat
-- clearer handoffs after long or interrupted work
-
-Cons:
-
-- more repo surfaces to keep synchronized
-- heavier than a one-off prompt for tiny experiments
-- skill authors must preserve portability boundaries
-
-## Use The Core Stack When
-
-- the task needs planning before implementation
-- review quality matters more than raw speed
-- an agent should explain tradeoffs before choosing a path
-- work may need to stop, resume, or transfer to another operator
-- risk or evidence expectations are unclear
+For substantial work, a focused independent review can add confidence. Reviewers
+inspect the actual artifact against concrete outcomes; they can return no finding.
+Repair loops resolve material gaps and recheck affected behavior. Parallel work
+needs independent responsibilities and one owner for integration. Coupled work
+can be better served by a single owner. These are choices, not a ceremony applied
+to every change.

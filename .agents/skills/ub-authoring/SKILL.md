@@ -1,87 +1,57 @@
 ---
 name: ub-authoring
-description: >-
-  Use this skill when the task involves creating, reviewing, or refactoring
-  installable skills, shared skill references, or reusable agent-authoring
-  guidance; when the work depends on routing-quality descriptions, non-use
-  boundaries, naming, progressive disclosure, or cross-skill authoring
-  conventions; or when you want to normalize skill and guidance structure
-  without turning the task into a full customization-builder workflow. Do not
-  use it for end-to-end customization generation, normal code implementation,
-  or general repository planning.
-argument-hint: "[authoring surface] [goal]"
-user-invocable: true
-disable-model-invocation: false
+description: Create, improve, review, or remove portable skills and their descriptions, references, scripts, and assets. Use for skill routing, instruction design, packaging, and validation; use ub-customizations for hook or MCP configuration.
 ---
 
 # UB Authoring
 
-## Mission
+Own the complete skill lifecycle. Inspect the task, target host, existing
+artifacts, and immediate consumers before changing the skill's purpose or
+interfaces. Ask only about unresolved choices that materially affect the result.
 
-Use this skill to shape portable, installable authoring guidance for skills and
-related agent-behavior surfaces.
+## Content and routing
 
-This skill owns the reusable authoring conventions that should travel with the
-skill catalog itself instead of living in repo-only docs or in one
-customization-specific skill.
+- Describe the user intent that activates the skill. Add exclusions when an
+  adjacent skill is likely to activate incorrectly; do not list every unrelated
+  task. A description edit usually needs no deeper reference.
+- Keep non-obvious constraints, domain knowledge, and reliable procedures that
+  improve the task. Remove repeated host instructions, generic knowledge, and
+  requirements already enforced by project tooling. Shorter is useful only
+  while the skill preserves its essential behavior.
+- Put constraints needed on every invocation in the body. Move conditional
+  detail to a focused reference with a specific read condition. Do not make
+  those references compulsory background reading or build nested read chains.
+- Use a short example when it resolves ambiguity. Do not force identical
+  sections, interviews, answer schemas, or project documents across skills.
+- Separate portable instructions from host-specific behavior. Keep resources
+  inside the skill and use relative paths. Declare real runtime or sibling
+  dependencies; do not rely on the authoring repository's docs, CI, or scripts.
 
-## When Not To Use
+## Packaging and validation
 
-- Do not use this skill for end-to-end customization generation; defer that to
-  `ub-customizations`.
-- Do not use this skill for ordinary code implementation or framework work
-  where no shared authoring contract is being changed.
-- Do not use this skill as a substitute for repo-local maintenance docs or
-  packaging metadata that belong to a development repository rather than the
-  distributable skill payload.
+A skill needs a directory containing `SKILL.md` with YAML `name` and
+`description`. Match the name to its directory. Check the
+[Agent Skills specification](https://agentskills.io/specification) when changing
+format or compatibility details; verify host extensions against that host's
+current documentation rather than treating them as portable fields.
 
-## Embedded Contract
+When adding or changing executable helpers or output assets, read
+[Scripts and assets](references/resources.md). Pure wording changes do not need
+that reference. For hooks or MCP configuration, use `ub-customizations` only
+when the request includes that additional artifact; using an existing tool does
+not require integration guidance.
 
-These rules are the base contract of this skill and must not depend on a
-secondary document to be applied correctly.
+Check local links, packaging, and affected consumers. When moving or removing
+a skill, update dependent references and the target project's catalogues or
+docs in the same change. Do not leave an empty compatibility skill by default.
 
-1. Treat descriptions as routing metadata, not marketing copy.
-2. Add explicit non-use boundaries when wrong-skill activation is realistically
-   costly or common.
-3. Prefer concrete examples and acceptance boundaries over vague admonitions.
-4. Keep the main skill surface lean and move deeper detail into targeted
-   references.
-5. Keep shared authoring guidance portable across installed skill payloads and
-   avoid repo-local live truth in the reusable contract.
-6. Keep reusable choice-question UX contracts in shared authoring guidance
-   instead of re-encoding the same multiple-choice rules in each skill.
+Evaluate representative in-scope, adjacent, and boundary requests when changing
+routing or behavior. Check the resulting work and which references were loaded,
+not only the skill's wording. For simplification, compare baseline and candidate
+on the same tasks; preserve quality before optimizing context. Distinguish
+measured results from expectations and report only relevant validation.
 
-## Load References On Demand
-
-- Read `references/authoring-conventions.md` when shaping shared skill
-  structure, cross-skill wording, routing quality, reusable choice-question
-  UX, or other reusable authoring patterns.
-
-## Core Workflow
-
-1. Decide whether the task is changing a reusable authoring convention or a
-   single skill's local content.
-2. Keep portable shared guidance in this skill and domain-specific guidance in
-   the owning skill.
-3. Normalize descriptions, examples, non-use boundaries, and shared
-   choice-question behavior only where the changed surfaces actually benefit
-   from them.
-4. Keep reusable references installable and avoid dead links into repo-only
-   docs.
-
-## Output Requirements
-
-When producing non-trivial authoring updates, include:
-
-1. `routing_note`
-2. `boundary_note`
-3. `reference_note`
-4. `validation_note`
-
-## Completion Checklist
-
-- Shared guidance remains portable inside `.agents/skills/`.
-- Description wording reads like routing logic, not inventory prose.
-- Non-use boundaries are explicit where misrouting is realistic.
-- Examples are concrete where abstract guidance would be easy to misapply.
-- Shared references avoid repo-only assumptions unless clearly labeled as such.
+An independent reviewer is useful for substantial routing or contract changes:
+give it the artifact, representative requests, and acceptance criteria. Verify
+its findings, repair material defects, and recheck the affected cases. Avoid
+open-ended critique loops or parallel edits to the same instructions.

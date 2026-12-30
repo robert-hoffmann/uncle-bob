@@ -4,13 +4,16 @@ import json
 from pathlib import Path
 import re
 from typing import Any
+from urllib.parse import unquote
 
 import yaml
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_OUTPUT_ENCODING = "utf-8"
-LOCAL_LINK_PATTERN = re.compile(r"\[[^\]]+\]\(([^)#]+)(?:#[^)]+)?\)")
-READ_REF_PATTERN = re.compile(r"- (?:`[^`]+`\s+)?Read `([^`]+)`")
+LOCAL_LINK_PATTERN = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+BUNDLED_PATH_PATTERN = re.compile(
+    r"(?:[Rr]ead|[Ll]oad(?: and apply)?|[Rr]un)\s+`((?:(?:references|assets|scripts)/|\.\./ub-)[^`\n]+)`"
+)
 PYPROJECT_VERSION_PATTERN = re.compile(r'^version\s*=\s*"([^"]+)"$', re.MULTILINE)
 COUNT_CLAIM_PATTERN = re.compile(
     r"(?P<skills>\d+)\s+domain skills.*?and\s+(?P<agents>\d+)\s+custom agent(?:s)?",
@@ -115,25 +118,53 @@ def parse_frontmatter(path: Path) -> tuple[dict[str, Any] | None, str]:
     return data if isinstance(data, dict) else None, body
 
 
-def collect_local_reference_targets(skill_dir: Path, body: str) -> list[str]:
-    targets: list[str] = []
-    targets.extend(READ_REF_PATTERN.findall(body))
-    for match in LOCAL_LINK_PATTERN.findall(body):
-        target = match.strip()
-        if not target or "://" in target or target.startswith("#"):
+def prose_without_code_fences(markdown: str) -> str:
+    """Keep illustrative code paths out of runtime-reference validation."""
+    prose: list[str] = []
+    fence = ""
+    for line in markdown.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            delimiter = marker.group(1)
+            if not fence:
+                fence = delimiter
+            elif delimiter[0] == fence[0] and len(delimiter) >= len(fence):
+                fence = ""
             continue
-        targets.append(target)
-    unique_targets = sorted(dict.fromkeys(targets))
-    return [target for target in unique_targets if (skill_dir / target).exists() or not target.startswith("http")]
+        if not fence:
+            prose.append(line)
+    return "\n".join(prose)
 
 
-def unresolved_local_reference_targets(skill_dir: Path, body: str) -> list[str]:
-    unresolved: list[str] = []
-    for target in sorted(dict.fromkeys(READ_REF_PATTERN.findall(body) + LOCAL_LINK_PATTERN.findall(body))):
-        clean_target = target.strip()
-        if not clean_target or "://" in clean_target or clean_target.startswith("#"):
+def local_reference_targets(skill_dir: Path, source: Path, body: str) -> list[tuple[str, Path]]:
+    """Check explicit links and read/load/run directives, not illustrative code spans."""
+    prose = prose_without_code_fences(body)
+    references = [
+        (target.split()[0], skill_dir) for target in BUNDLED_PATH_PATTERN.findall(prose)
+    ]
+    references.extend((target, source.parent) for target in LOCAL_LINK_PATTERN.findall(prose))
+    targets: dict[str, Path] = {}
+    for raw_target, base in references:
+        target = raw_target.strip()
+        if target.startswith("<"):
+            target = target.partition(">")[0][1:]
+        else:
+            target = re.split(r'\s+["\']', target, maxsplit=1)[0]
+        if re.match(r"^[a-zA-Z][a-zA-Z0-9+.-]*:", target) or target.startswith("//"):
             continue
-        candidate = (skill_dir / clean_target).resolve()
-        if not candidate.exists():
-            unresolved.append(clean_target)
-    return unresolved
+        target = unquote(target.split("#", 1)[0].split("?", 1)[0])
+        if target:
+            candidate = (base / target).resolve()
+            targets[f"{target}\0{candidate}"] = candidate
+    return [(key.split("\0", 1)[0], candidate) for key, candidate in sorted(targets.items())]
+
+
+def local_reference_errors(skill_dir: Path, source: Path, body: str) -> list[str]:
+    errors: list[str] = []
+    portable_root = skill_dir.parent.resolve()
+    for target, candidate in local_reference_targets(skill_dir, source, body):
+        if not candidate.is_relative_to(portable_root):
+            errors.append(f"non-portable local reference '{target}' escapes the skills payload")
+        elif not candidate.exists():
+            errors.append(f"unresolved local reference '{target}'")
+    return errors

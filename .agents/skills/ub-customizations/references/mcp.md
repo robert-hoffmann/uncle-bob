@@ -1,228 +1,45 @@
-# MCP Server Configuration Reference
+# MCP Integration
 
-## When to Use MCP
+Detect the actual client and execution environment before choosing a config
+file, transport, authentication mechanism, or sandbox setting. Use the matching
+official host guidance:
 
-Use MCP when the model needs **tools, resources, or data outside the local workspace**. MCP (Model Context Protocol) bridges Copilot to external systems.
+- VS Code: [MCP servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers).
+- Claude Code: [MCP connections](https://code.claude.com/docs/en/mcp).
+- Another host: discover its supported configuration and current documentation.
+- Protocol questions: [MCP transport specification](https://modelcontextprotocol.io/specification/latest/basic/transports).
 
-**Good use cases:**
+## Configuration and access
 
-- Issue trackers (Jira, Linear, GitHub)
-- Databases (PostgreSQL, MongoDB, BigQuery)
-- Cloud APIs (AWS, Azure, GCP)
-- Internal APIs and services
-- Browser automation (Playwright)
-- Remote documentation services (Context7)
-- Authentication services
+Prefer an existing integration when it supplies the required capability. For a
+new server, verify its publisher, supported invocation, dependencies, transport,
+and authentication rather than copying an unverified package example.
 
-**Do NOT use MCP when:**
+Use the host's supported OAuth, secret input, or environment mechanism. Never
+commit credentials or print them during validation. Preserve unrelated servers
+and limit exposed tools, filesystem access, network access, and credentials to
+what the task needs. Starting a local server executes code; check the command
+and available sandbox controls before starting it.
 
-- The capability is fully local and simple → use a script
-- The model only needs guidance or a reusable local procedure → use a skill or
-  other non-MCP customization surface
-- A shell command is enough → use a hook or script
+Do not assume interactive secret inputs work in a background or remote host.
+For VS Code, distinguish editor configuration from the agent execution host:
+server forwarding and interactive-input support depend on that environment.
+Consult the host reference for current file locations and sandbox fields rather
+than treating a generic JSON example as portable.
 
-## Config File
+For local process transports, check executable discovery, arguments, environment,
+working directory, and protocol output. For remote transports, check endpoint,
+authentication, connection behavior, and the server's supported protocol. Keep
+logs separate from protocol messages and redact sensitive diagnostics.
 
-**Location**: `.vscode/mcp.json` (workspace) or user settings.
+## Verification
 
-## Structure
+Validate configuration and variable references, then exercise startup,
+authentication, capability discovery, and a representative authorized operation
+when available. Use a non-destructive operation where it provides adequate
+proof. Distinguish successful parsing from a functioning integration. Report
+credential, network, or host limitations without presenting an untested setup
+as working.
 
-```json
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "api-token",
-      "description": "API token for the service",
-      "password": true
-    }
-  ],
-  "servers": {
-    "server-name": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@example/mcp-server"],
-      "env": {
-        "API_TOKEN": "${input:api-token}"
-      }
-    }
-  }
-}
-```
-
-## Transport Types
-
-### stdio (Local Process)
-
-The server runs as a local child process communicating via stdin/stdout.
-
-```json
-{
-  "servers": {
-    "my-server": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["./path/to/server.js"],
-      "env": {
-        "SECRET": "${input:my-secret}"
-      }
-    }
-  }
-}
-```
-
-**Use for**: locally installed servers, development servers, npm packages.
-
-### http (Remote Server)
-
-The server runs remotely, accessed via HTTP with Server-Sent Events (SSE).
-
-```json
-{
-  "servers": {
-    "remote-api": {
-      "type": "http",
-      "url": "https://api.example.com/mcp",
-      "headers": {
-        "Authorization": "Bearer ${input:api-token}"
-      }
-    }
-  }
-}
-```
-
-**Use for**: remote services, shared team servers, SaaS integrations.
-
-## Input Variables for Secrets
-
-**Never hardcode secrets.** Use the `inputs` array to prompt the user securely:
-
-```json
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "jira-token",
-      "description": "Jira API token",
-      "password": true
-    }
-  ],
-  "servers": {
-    "jira": {
-      "type": "http",
-      "url": "https://company.atlassian.net/mcp",
-      "headers": {
-        "Authorization": "Bearer ${input:jira-token}"
-      }
-    }
-  }
-}
-```
-
-**Reference syntax**: `${input:<id>}` in `env`, `args`, `headers`, or `url` fields.
-
-## Sandbox Support
-
-On macOS and Linux, stdio servers can run in a sandbox for additional security:
-
-```json
-{
-  "servers": {
-    "sandboxed-server": {
-      "type": "stdio",
-      "command": "node",
-      "args": ["./server.js"],
-      "sandbox": true
-    }
-  }
-}
-```
-
-Use sandboxing for untrusted or third-party MCP servers.
-
-## MCP Capabilities
-
-MCP servers can expose:
-
-| Capability | Description |
-| --- | --- |
-| **Tools** | Functions the agent can call (query database, create ticket, etc.) |
-| **Resources** | Data sources the agent can read (documentation, schemas, configs) |
-| **Prompts** | Pre-built prompt templates from the server |
-
-The VS Code output should stay grounded in what VS Code surfaces clearly for end users. Tools are the most common capability.
-
-## Server Naming
-
-- Use **descriptive camelCase** names: `jiraCloud`, `postgresDb`, `playwrightBrowser`.
-- Names should indicate what the server connects to.
-- Keep names short but clear.
-
-## Template: stdio Server (npm package)
-
-```json
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "db-connection",
-      "description": "PostgreSQL connection string",
-      "password": true
-    }
-  ],
-  "servers": {
-    "postgresDb": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "@modelcontextprotocol/server-postgres"],
-      "env": {
-        "DATABASE_URL": "${input:db-connection}"
-      }
-    }
-  }
-}
-```
-
-## Template: http Server (Remote API)
-
-```json
-{
-  "inputs": [
-    {
-      "type": "promptString",
-      "id": "api-key",
-      "description": "Service API key",
-      "password": true
-    }
-  ],
-  "servers": {
-    "remoteService": {
-      "type": "http",
-      "url": "https://api.example.com/v1/mcp",
-      "headers": {
-        "Authorization": "Bearer ${input:api-key}"
-      }
-    }
-  }
-}
-```
-
-## Generation Defaults
-
-- Always use **`inputs` for secrets** — never hardcode tokens, keys, or passwords.
-- Use **descriptive camelCase** server names.
-- Favor **least privilege** — only expose tools the workflow needs.
-- Consider **sandboxing** for local stdio servers from untrusted sources.
-- Include **install/test instructions** as comments or companion documentation.
-- For development servers, include **watch/debug hints**.
-
-## Generation Checklist
-
-- [ ] File location: `.vscode/mcp.json`
-- [ ] Correct transport type: `stdio` for local, `http` for remote
-- [ ] Secrets use `inputs` with `password: true` — never hardcoded
-- [ ] Descriptive camelCase server name
-- [ ] `env` or `headers` reference inputs via `${input:id}` syntax
-- [ ] Sandbox considered for untrusted servers
-- [ ] Install and test instructions provided
-- [ ] No plaintext secrets committed to repo
+A skill that uses an already available MCP tool needs no new integration.
+Read skill-authoring guidance only when the user also needs a reusable skill.

@@ -82,10 +82,9 @@
     },
     "editor.defaultFormatter": "DavidAnson.vscode-markdownlint"
   },
-  // ruff format disabled — strips separator-column alignment (our standard).
-  // codeActionsOnSave runs lint auto-fix and import sort only.
   "[python]": {
-    "editor.formatOnSave": false,
+    "editor.defaultFormatter": "charliermarsh.ruff",
+    "editor.formatOnSave": true,
     "editor.codeActionsOnSave": {
       "source.fixAll.ruff": "explicit",
       "source.organizeImports.ruff": "explicit"

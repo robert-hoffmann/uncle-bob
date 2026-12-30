@@ -20,7 +20,7 @@ def find_repo_root() -> Path:
 PROJECT_ROOT = find_repo_root()
 SCRIPTS = PROJECT_ROOT / "scripts" / "repo-maintenance"
 PYTHON_BIN = sys.executable
-FIXTURES = PROJECT_ROOT / "tests" / "skills" / "ub-governance" / "fixtures"
+FIXTURES = PROJECT_ROOT / "tests" / "repo_maintenance" / "fixtures"
 REPO_INTEGRITY_FIXTURES = FIXTURES / "repo_integrity"
 EXPECTED_FIXTURE_SKILLS = ["alpha-skill", "beta-skill"]
 EXPECTED_FIXTURE_AGENTS = ["alpha-agent", "beta-agent"]
@@ -172,6 +172,64 @@ class RepoMaintenanceScriptRegressionTests(unittest.TestCase):
             self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
             payload = json.loads(result.stdout)
             self.assertEqual(payload["status"], "pass")
+
+    def test_skill_references_support_nested_links_siblings_and_fenced_examples(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_root = Path(tmp)
+            write_repo_integrity_fixture(repo_root, "pass")
+            skill_root = repo_root / ".agents" / "skills" / "alpha-skill"
+            (skill_root / "references" / "details.md").write_text("# Details\n", encoding="utf-8")
+            (skill_root / "references" / "example.md").write_text(
+                "Read [details](details.md#usage) and "
+                "[sibling](../../beta-skill/references/example.md).\n"
+                "Load and apply `references/details.md`.\n"
+                "See [external](https://example.com) or [section](#usage).\n"
+                "An example project may put CSS under `assets/css`.\n"
+                "Run `references/details.md ARGUMENT`.\n"
+                "```markdown\n[Illustration](missing.md)\n"
+                "Read `references/missing.md`.\n```\n",
+                encoding="utf-8",
+            )
+
+            result = run_cmd(
+                [PYTHON_BIN, str(SCRIPTS / "check_skill_schema.py"), "--repo-root", str(repo_root)]
+            )
+
+            self.assertEqual(result.returncode, 0, msg=result.stdout + result.stderr)
+
+    def test_skill_reference_checks_find_missing_links_in_nested_markdown(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_root = Path(tmp)
+            write_repo_integrity_fixture(repo_root, "pass")
+            reference = repo_root / ".agents" / "skills" / "alpha-skill" / "references" / "example.md"
+            reference.write_text(
+                "Read [removed reference](removed.md).\n"
+                "Load and apply `references/missing.md`.\n",
+                encoding="utf-8",
+            )
+
+            result = run_cmd(
+                [PYTHON_BIN, str(SCRIPTS / "check_skill_schema.py"), "--repo-root", str(repo_root)]
+            )
+
+            self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+            errors = "\n".join(json.loads(result.stdout)["errors"])
+            self.assertIn("alpha-skill/references/example.md: unresolved local reference 'removed.md'", errors)
+            self.assertIn("unresolved local reference 'references/missing.md'", errors)
+
+    def test_skill_reference_checks_reject_existing_factory_only_dependency(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo_root = Path(tmp)
+            write_repo_integrity_fixture(repo_root, "pass")
+            reference = repo_root / ".agents" / "skills" / "alpha-skill" / "references" / "example.md"
+            reference.write_text("Read [factory README](../../../../README.md).\n", encoding="utf-8")
+
+            result = run_cmd(
+                [PYTHON_BIN, str(SCRIPTS / "check_skill_schema.py"), "--repo-root", str(repo_root)]
+            )
+
+            self.assertEqual(result.returncode, 1, msg=result.stdout + result.stderr)
+            self.assertIn("escapes the skills payload", "\n".join(json.loads(result.stdout)["errors"]))
 
     def test_check_skill_schema_rejects_invalid_context(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

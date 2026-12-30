@@ -43,7 +43,6 @@ def main() -> int:
     print("1. Adapt target-version, include/exclude, and known-first-party settings.")
     print("2. Ensure Ruff is installed or declared in the target repository.")
     print("3. Run: ruff check .")
-    print("4. Optional Task adoption bundle: see references/task-bundle.md")
 
     return 0
 
